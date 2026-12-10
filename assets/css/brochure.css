@@ -111,27 +111,42 @@ button { font: inherit; color: inherit; }
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  gap: 14px;
-  padding: 18px clamp(12px, 3vw, 28px) calc(var(--br-bar) + 18px);
+  gap: 10px;
+  padding: 14px clamp(10px, 3vw, 28px) calc(var(--br-bar) + 14px);
   min-height: 0;
 }
 
-.br-book-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
-
-/* 무대 — StPageFlip이 이 안에서 1350:1910 비율을 지켜 책을 맞춘다 */
-.br-stage {
+.br-book-wrap {
   position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   width: 100%;
-  max-width: min(1180px, calc((100dvh - var(--br-hdr) - var(--br-bar) - 120px) * 1.4142));
-  margin: 0 auto;
+  min-height: 0;
 }
 
-/* StPageFlip 본체(.stf__parent). autoSize가 넣는 min-width는 무대 폭을 넘기므로 무력화한다. */
+/* 무대 — 남은 화면을 모두 차지하고, brochure.js가 이 크기에서 1350:1910 비율로 쪽 크기를 계산한다 */
+.br-stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* StPageFlip 본체(.stf__parent). width·height는 brochure.js가 size:'fixed'에 맞춰 직접 넣는다. */
 .br-book {
   position: relative;
-  min-width: 0 !important;
+  flex: none;
   border-radius: 3px;
   background: var(--br-paper);
   box-shadow:
@@ -142,6 +157,28 @@ button { font: inherit; color: inherit; }
 }
 
 .br-book .stf__wrapper { border-radius: 3px; overflow: visible; }
+
+/* 책이 만들어지기 전 — 표지 한 장만 보이게 해 두어 쪽이 우르르 쌓였다가 정리되는 깜빡임을 막는다 */
+body:not(.br-has-flip) .br-book {
+  width: min(100%, 420px) !important;
+  max-width: min(100%, 420px) !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 1350 / 1910;
+}
+body:not(.br-has-flip) .br-book .br-page {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0;
+}
+body:not(.br-has-flip) .br-book .br-page:first-child { opacity: 1; }
+
+/* 캔버스 방식(휴대폰) — 쪽 DOM은 쓰지 않는다. 캔버스 한 장이 모든 쪽을 그린다. */
+.br-canvas .br-book .br-page { display: none !important; }
+.br-canvas .br-book { background: transparent; box-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 26px 54px -18px rgba(0, 0, 0, .6); }
+.br-canvas .br-book .stf__wrapper { border-radius: 3px; }
 
 /* 쪽 한 장 — 크기·위치는 StPageFlip이 인라인으로 정한다 */
 .br-book .br-page {
@@ -162,33 +199,28 @@ button { font: inherit; color: inherit; }
 }
 
 /* 라이브러리를 못 불러왔을 때 — 8쪽을 아래로 이어 보여 준다 */
-.br-no-flip .br-stage { max-width: min(560px, 100%); }
-.br-no-flip .br-book { box-shadow: none; background: transparent; }
+.br-no-flip .br-book {
+  width: 100% !important;
+  max-width: min(560px, 100%) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto;
+  box-shadow: none;
+  background: transparent;
+}
 .br-no-flip .br-book .br-page {
   position: relative !important;
   display: block !important;
-  left: 0 !important;
-  top: 0 !important;
+  inset: auto !important;
   width: 100% !important;
   height: auto !important;
+  opacity: 1 !important;
   aspect-ratio: 1350 / 1910;
   margin: 0 0 10px;
   box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
 }
 .br-no-flip .br-book .br-page img { height: auto; aspect-ratio: 1350 / 1910; }
-
-/* 책 아래 그림자 */
-.br-stage::after {
-  content: "";
-  position: absolute;
-  left: 8%; right: 8%; bottom: -14px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 72%);
-  filter: blur(6px);
-  pointer-events: none;
-  z-index: -1;
-}
 
 /* 로딩 */
 .br-loading {
@@ -412,10 +444,6 @@ button { font: inherit; color: inherit; }
   .br-jump .jump-lbl { display: none; }
 }
 
-@media (max-width: 779.98px) {
-  /* 모바일: 1쪽씩 — 한 쪽 높이(×1.4148)가 화면 안에 들어오도록 폭을 잡는다 */
-  .br-stage { max-width: min(560px, calc((100dvh - var(--br-hdr) - var(--br-bar) - 96px) * 0.70711)); }
-}
 
 @media (max-width: 620px) {
   :root { --br-hdr: 56px; --br-bar: 104px; }

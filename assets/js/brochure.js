@@ -1,13 +1,22 @@
 /* 친절한마루닥터 — 전자브로셔 화면 동작 (StPageFlip 실물 책장 넘김)
-   · PC(780px 이상): 2쪽 펼침 + 모서리를 끌면 종이처럼 말려 넘어감
-   · 모바일(780px 미만): 1쪽씩, 손가락으로 끌어 넘김
-   · 이전·다음·처음·마지막·쪽 번호 이동
-   · 확대(배율·드래그), 전체화면, 공유(공유 시트/링크 복사), PDF 내려받기
+
+   · PC(폭 780px 초과): 쪽마다 HTML 태그(loadFromHTML) + 2쪽 펼침.
+     모서리를 끌면 종이처럼 말려 넘어가고, 앞·뒤표지는 하드커버처럼 두껍게 넘어간다.
+   · 모바일(짧은 변 700px 이하 또는 폭 780px 이하): 캔버스 한 장(loadFromImages)에
+     실제 3D 말림 메쉬를 그린다. DOM 조각을 다시 그리지 않아 끊김·조각 어긋남이 없다.
+   · 두 방식 모두 size:'fixed' + showCover:true — 무대(#stage) 크기에서 쪽 크기를 직접 계산해
+     CSS !important와 부딪히지 않는다.
+   · 이전·다음·처음·마지막·쪽 번호 이동 / 확대(배율·드래그) / 전체화면 / 공유 / PDF 내려받기
 */
 (function () {
   "use strict";
 
   var PAGE_COUNT = 8;
+  var PAGE_W = 1350;
+  var PAGE_H = 1910;
+  /* 흰 점 1개(GIF) — 캔버스 모드는 이 빈 쪽으로 시작해, 미리 받아 둔 그림을 나중에 끼운다. */
+  var BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
   var SHARE_URL = "https://marudoctor.pages.dev/brochure/";
   var SHARE_TITLE = "구들 학교전용 카탈로그 | 친절한마루닥터";
   var SHARE_TEXT = "친절한마루닥터 구들 학교전용 전자브로셔 (8쪽). 링크를 열면 바로 넘겨 볼 수 있어요.";
@@ -17,9 +26,9 @@
   var imgSrc = function (n) {
     return root + "assets/img/brochure/page-" + (n < 10 ? "0" : "") + n + ".webp";
   };
-  var imgAlt = function (n) { return "구들 학교전용 카탈로그 " + n + "쪽"; };
 
   var book = $("book");
+  var stage = $("stage");
   var countEl = $("count");
   var progressEl = $("progress-bar");
   var liveEl = $("live");
@@ -31,23 +40,36 @@
   var jumpForm = $("jump-form");
   var jumpInput = $("jump-page");
 
-  var mq = window.matchMedia("(max-width: 779.98px)");
-  function isMobile() { return mq.matches; }
-  function step() { return isMobile() ? 1 : 2; }
-
-  var base = 0;            // 지금 보이는 첫 쪽의 0부터 시작하는 번호
-  var flip = null;         // St.PageFlip 인스턴스
+  var pageEls = [];        // 쪽 DOM 8개 (HTML 방식에서 StPageFlip에 넘긴다)
+  var preloaded = [];      // 미리 받아 해독한 그림 (캔버스 방식에서 쪽에 끼운다)
+  var pageObjs = null;     // 캔버스 방식의 내부 쪽 객체 (flip.pages.pages)
+  var flip = null;
   var hasFlip = false;
+  var canvasMode = false;
 
-  var pages = book ? Array.prototype.slice.call(book.querySelectorAll(".br-page")) : [];
+  /* ── 방식 결정 ──────────────────────────────────────────────
+     휴대폰(짧은 변 700px 이하)이나 좁은 창(폭 780px 이하)은 캔버스 방식.
+     갤럭시 크롬에서 HTML 방식은 넘기는 장을 조각으로 다시 그리다 조각이 어긋나 깜빡인다. */
+  function wantCanvas() {
+    var shortSide = Math.min(window.screen ? screen.width : 9999, window.screen ? screen.height : 9999);
+    return shortSide <= 700 || window.innerWidth <= 780;
+  }
 
   /* ── 상태 계산 ─────────────────────────────────────────────── */
-  function clampBase(v) {
-    v = Math.max(0, Math.min(PAGE_COUNT - 1, v));
-    if (!isMobile()) v = v - (v % 2);
-    return v;
+  function currentIndex() {
+    if (!hasFlip || !flip) return 0;
+    var i = flip.getCurrentPageIndex();
+    return (typeof i === "number" && i >= 0) ? i : 0;
   }
-  function maxBase() { return isMobile() ? PAGE_COUNT - 1 : PAGE_COUNT - 2; }
+  function isTwoUp() {
+    try { return !!(hasFlip && flip.getOrientation() === "landscape"); } catch (err) { return false; }
+  }
+  /* 지금 화면에 보이는 쪽(0부터). 표지·뒷표지는 한 쪽, 속지는 두 쪽. */
+  function spread() {
+    var i = currentIndex();
+    if (!isTwoUp() || i === 0 || i >= PAGE_COUNT - 1) return [i];
+    return [i, i + 1];
+  }
   function busy() {
     try {
       return !!(flip && flip.getFlipController && flip.getFlipController().getState() === "flipping");
@@ -58,63 +80,241 @@
 
   /* ── 화면 상태 그리기 ──────────────────────────────────────── */
   function sync() {
-    if (flip) {
-      var idx = flip.getCurrentPageIndex();
-      if (typeof idx === "number" && idx >= 0) base = clampBase(idx);
-    }
-    var first = base + 1;
-    var mobile = isMobile();
-    var last = mobile ? first : Math.min(first + 1, PAGE_COUNT);
-    if (mobile || last === first) {
-      countEl.innerHTML = first + '<small> / ' + PAGE_COUNT + '</small>';
-      liveEl.textContent = first + "쪽, 전체 " + PAGE_COUNT + "쪽";
-    } else {
-      countEl.innerHTML = first + "-" + last + '<small> / ' + PAGE_COUNT + '</small>';
+    var pages = spread();
+    var first = pages[0] + 1;
+    var last = pages[pages.length - 1] + 1;
+    var atStart = pages[0] <= 0;
+    var atEnd = pages[pages.length - 1] >= PAGE_COUNT - 1;
+
+    if (pages.length > 1) {
+      countEl.innerHTML = first + "-" + last + '<small> / ' + PAGE_COUNT + "</small>";
       liveEl.textContent = first + "쪽부터 " + last + "쪽, 전체 " + PAGE_COUNT + "쪽";
+    } else {
+      countEl.innerHTML = first + '<small> / ' + PAGE_COUNT + "</small>";
+      liveEl.textContent = first + "쪽, 전체 " + PAGE_COUNT + "쪽";
     }
-    progressEl.style.width = (Math.min(PAGE_COUNT, base + step()) / PAGE_COUNT * 100) + "%";
-    btnPrev.disabled = base <= 0;
-    btnFirst.disabled = base <= 0;
-    btnNext.disabled = base >= maxBase();
-    btnLast.disabled = base >= maxBase();
+    progressEl.style.width = (last / PAGE_COUNT * 100) + "%";
+    btnPrev.disabled = atStart;
+    btnFirst.disabled = atStart;
+    btnNext.disabled = atEnd;
+    btnLast.disabled = atEnd;
     if (jumpInput && document.activeElement !== jumpInput) jumpInput.value = String(first);
   }
 
-  /* ── StPageFlip 초기화 ────────────────────────────────────── */
-  function initFlip() {
-    if (!book || !pages.length) { fallback(); return; }
+  /* ── 쪽 그림 미리 받기 ───────────────────────────────────────
+     넘기는 순간에 그림을 받기 시작하면 흰 쪽이 깜빡이므로 미리 받아 해독까지 해 둔다.
+     해독한 그림 객체를 계속 붙잡아 두어야 휴대폰이 메모리에서 버리지 않는다. */
+  function preload() {
+    for (var n = 1; n <= PAGE_COUNT; n++) {
+      (function (n) {
+        if (preloaded[n - 1]) return;
+        var im = new Image();
+        im.decoding = "async";
+        im.src = imgSrc(n);
+        preloaded[n - 1] = im;
+
+        var ready = function () {
+          attach(n - 1);
+          if (n === 1) hideLoader();
+        };
+        if (im.decode) im.decode().then(ready).catch(ready);
+        else { im.onload = ready; im.onerror = ready; }
+      })(n);
+    }
+  }
+
+  /* 캔버스 방식: 미리 받은 그림을 그 쪽에 끼운다 (라이브러리의 내부 쪽 객체에 직접 넣는다). */
+  function attach(i) {
+    var pg = pageObjs && pageObjs[i];
+    var im = preloaded[i];
+    if (pg && im && im.naturalWidth) { pg.image = im; pg.isLoad = true; }
+  }
+  function attachAll() {
+    for (var i = 0; i < PAGE_COUNT; i++) attach(i);
+  }
+  function refreshPageObjs() {
+    try { pageObjs = (flip && flip.pages && flip.pages.pages) || null; } catch (err) { pageObjs = null; }
+  }
+
+  /* ── StPageFlip 보정 ───────────────────────────────────────── */
+
+  /* 캔버스를 화면의 실제 픽셀 수만큼 키워 고해상도 화면에서도 글자가 흐리지 않게 한다.
+     (라이브러리 기본은 CSS 픽셀 그대로라 흐릿하다. resizeCanvas가 다시 불릴 때마다 적용) */
+  function sharpCanvas(f) {
+    var ui = f.getUI(), cv = ui && ui.getCanvas ? ui.getCanvas() : null;
+    if (!cv || !ui.resizeCanvas) return;
+    var ctx = cv.getContext("2d");
+    var orig = ui.resizeCanvas.bind(ui);
+    ui.resizeCanvas = function () {
+      orig();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);   // 2배면 충분히 선명하고 그리는 부담도 적다
+      cv.width = Math.round(cv.width * dpr);
+      cv.height = Math.round(cv.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingQuality = "high";
+    };
+    ui.resizeCanvas();
+  }
+
+  /* 한 쪽 보기에서 '이전 쪽'이 안 넘어가는 라이브러리 버그 보정.
+     라이브러리는 화면 왼쪽 끝(x=10)을 짚는데, 한 쪽 보기에서는 그 점이 쪽 모서리가 아니라 무시된다.
+     책 기준 왼쪽 모서리를 짚게 바꾼다. 버튼·화살표 키·오른쪽으로 휘젓기가 모두 이 함수를 쓴다. */
+  function fixFlipPrev(f) {
+    var fc = f.getFlipController(), r = f.getRender();
+    if (!fc || !r) return;
+    fc.flipPrev = function (corner) {
+      var b = r.getRect();
+      fc.flip({ x: b.left + 10, y: corner === "top" ? 1 : b.height - 2 });
+    };
+  }
+
+  /* HTML 방식에서 손가락으로 넘길 때 위아래 흔들림을 무시하고 좌우 움직임만 쓴다 (대각선 깜빡임 완화). */
+  var touchY = null;
+  window.addEventListener("touchstart", function (e) {
+    touchY = e.touches.length === 1 ? e.touches[0].clientY : null;
+  }, { capture: true, passive: true });
+  window.addEventListener("touchend", function () { touchY = null; }, { passive: true });
+  window.addEventListener("touchcancel", function () { touchY = null; }, { passive: true });
+
+  function lockTouchY(f) {
+    var ui = f.getUI();
+    if (!ui || !ui.getMousePos) return;
+    var orig = ui.getMousePos.bind(ui);
+    ui.getMousePos = function (x, y) {
+      return orig(x, touchY === null ? y : touchY);
+    };
+  }
+
+  /* ── 책 만들기 ────────────────────────────────────────────── */
+
+  function gatherPages() {
+    if (!pageEls.length && book) {
+      pageEls = Array.prototype.slice.call(book.querySelectorAll(".br-page"));
+    }
+    return pageEls;
+  }
+
+  /* 무대(#stage) 크기에서 한 쪽 크기를 직접 계산한다 (1350:1910 비율). */
+  function computeSize() {
+    var sw = Math.max(1, stage.clientWidth);
+    var sh = Math.max(1, stage.clientHeight);
+    var twoUp = sw / sh > 1.1;
+    var ph = sh;
+    var pw = Math.round(ph * PAGE_W / PAGE_H);
+    var maxW = twoUp ? sw / 2 : sw;
+    if (pw > maxW) { pw = Math.floor(maxW); ph = Math.round(pw * PAGE_H / PAGE_W); }
+    if (ph > sh) { ph = Math.floor(sh); pw = Math.round(ph * PAGE_W / PAGE_H); }
+    return { pw: pw, ph: ph, twoUp: twoUp };
+  }
+
+  function applyBox(sz, twoUp) {
+    var w = twoUp ? sz.pw * 2 : sz.pw;
+    var set = function (prop, v) { book.style[prop] = v + "px"; };
+    set("width", w); set("maxWidth", w); set("minWidth", w);
+    set("height", sz.ph); set("maxHeight", sz.ph); set("minHeight", sz.ph);
+  }
+
+  function build(startIndex) {
+    if (!book || !stage) return;
     if (!window.St || typeof St.PageFlip !== "function") { fallback(); return; }
+
+    var retry = build._retry || 0;
+    if (stage.clientHeight < 120 || stage.clientWidth < 120) {
+      if (retry < 8) {
+        build._retry = retry + 1;
+        setTimeout(function () { build(startIndex); }, 60);
+      } else {
+        fallback();
+      }
+      return;
+    }
+    build._retry = 0;
+
+    if (flip) {
+      try { flip.destroy(); } catch (err) { /* 이미 없어졌으면 그냥 새로 만든다 */ }
+      flip = null;
+    }
+    hasFlip = false;
+    pageObjs = null;
+
+    /* destroy()가 책(#book)까지 문서에서 떼어 내므로 무대로 되돌린다 */
+    if (book.parentNode !== stage) stage.insertBefore(book, loader && loader.parentNode === stage ? loader : null);
+
+    /* 남은 라이브러리 껍데기를 걷어내고 쪽 DOM을 책 안으로 되돌린다 */
+    var leftovers = book.querySelectorAll(".stf__wrapper");
+    for (var i = 0; i < leftovers.length; i++) {
+      if (leftovers[i].parentNode) leftovers[i].parentNode.removeChild(leftovers[i]);
+    }
+    var pages = gatherPages();
+    for (var j = 0; j < pages.length; j++) book.appendChild(pages[j]);
+
+    var sz = computeSize();
+    canvasMode = wantCanvas();
+    document.body.classList.toggle("br-canvas", canvasMode);
+    document.body.classList.toggle("br-html", !canvasMode);
+    applyBox(sz, sz.twoUp);
+
+    /* 앞·뒤표지는 하드커버처럼 (HTML 방식에서만 쓰인다) */
+    for (var k = 0; k < pages.length; k++) {
+      if (k === 0 || k === pages.length - 1) pages[k].setAttribute("data-density", "hard");
+      else pages[k].removeAttribute("data-density");
+    }
 
     try {
       flip = new St.PageFlip(book, {
-        width: 1350,
-        height: 1910,
-        size: "stretch",
-        minWidth: 500,
-        maxWidth: 1400,
-        minHeight: 240,
-        maxHeight: 3200,
+        width: sz.pw,
+        height: sz.ph,
+        size: "fixed",
+        usePortrait: !sz.twoUp,
+        showCover: true,
         drawShadow: true,
-        flippingTime: 900,
-        usePortrait: isMobile(),
-        startZIndex: 0,
-        autoSize: true,
-        maxShadowOpacity: 0.45,
-        showCover: false,
+        maxShadowOpacity: 0.4,
+        flippingTime: 700,
         mobileScrollSupport: false,
         swipeDistance: 24,
         clickEventForward: false,
         useMouseEvents: true,
         showPageCorners: true,
-        disableFlipByClick: false,
-        startPage: base
+        /* 캔버스(휴대폰)는 단순 탭으로 넘기기를 끈다 — 느린 기기에서 빠른 휘젓기가 '왼쪽 탭'으로
+           잘못 읽혀 앞쪽으로 넘어가는 것을 막는다. 휘젓기·버튼으로만 넘긴다. */
+        disableFlipByClick: canvasMode,
+        startZIndex: 0,
+        startPage: Math.max(0, Math.min(PAGE_COUNT - 1, startIndex || 0))
       });
-      flip.loadFromHTML(pages);
+
+      if (canvasMode) {
+        var blanks = [];
+        for (var b = 0; b < PAGE_COUNT; b++) blanks.push(BLANK);
+        flip.loadFromImages(blanks);
+        refreshPageObjs();
+        if (!pageObjs) {
+          /* 내부 구조가 바뀐 라이브러리라면 그림 주소를 직접 넘긴다 */
+          var urls = [];
+          for (var u = 1; u <= PAGE_COUNT; u++) urls.push(imgSrc(u));
+          flip.updateFromImages(urls);
+          refreshPageObjs();
+        }
+        sharpCanvas(flip);
+        fixFlipPrev(flip);
+        attachAll();
+      } else {
+        flip.loadFromHTML(pages);
+        lockTouchY(flip);
+      }
+
       flip.on("flip", function () { sync(); });
       flip.on("changeOrientation", function () { sync(); });
       flip.on("init", function () { hideLoader(); sync(); });
+
+      /* 라이브러리가 autoSize로 width:100%·max-width를 다시 넣기 때문에,
+         책 상자를 계산한 크기로 한 번 더 맞춰 준다 (한 쪽 보기에서 상자가 쪽보다 넓어지지 않게) */
+      applyBox(sz, sz.twoUp);
+      try { flip.getUI().update(); } catch (err) { /* 다음 그리기에서 다시 맞춰진다 */ }
+
       hasFlip = true;
       document.body.classList.add("br-has-flip");
+      document.body.classList.remove("br-no-flip");
+      sync();
     } catch (err) {
       flip = null;
       hasFlip = false;
@@ -122,11 +322,11 @@
     }
   }
 
-  /* 라이브러리를 못 불러왔을 때: 전체 쪽을 이어서 보여 준다. */
+  /* 라이브러리를 못 불러왔을 때: 8쪽을 이어서 보여 준다. */
   function fallback() {
     hasFlip = false;
-    document.body.classList.add("br-no-flip");
-    if (countEl) countEl.innerHTML = "1-" + PAGE_COUNT + '<small> / ' + PAGE_COUNT + '</small>';
+    document.body.classList.add("br-no-flip", "br-has-flip");
+    if (countEl) countEl.innerHTML = "1-" + PAGE_COUNT + '<small> / ' + PAGE_COUNT + "</small>";
     if (progressEl) progressEl.style.width = "100%";
     [btnFirst, btnPrev, btnNext, btnLast].forEach(function (b) { if (b) b.disabled = true; });
     if (jumpForm) jumpForm.hidden = true;
@@ -138,35 +338,33 @@
   function go(dir) {
     if (!hasFlip || busy()) return;
     if (dir > 0) {
-      if (base + step() > PAGE_COUNT - 1) return;
-      flip.flipNext("top");
+      if (currentIndex() >= PAGE_COUNT - 1) return;
+      flip.flipNext();
     } else {
-      if (base - step() < 0) return;
-      flip.flipPrev("top");
+      if (currentIndex() <= 0) return;
+      flip.flipPrev();
     }
   }
 
   function goToStart() {
-    if (!hasFlip || base === 0) return;
-    if (base === step()) { go(-1); return; }
+    if (!hasFlip || currentIndex() === 0) return;
     flip.turnToPage(0);
+    sync();
   }
 
   function goToEnd() {
-    if (!hasFlip || base === maxBase()) return;
-    if (maxBase() - base === step()) { go(1); return; }
+    if (!hasFlip || currentIndex() >= PAGE_COUNT - 1) return;
     flip.turnToPage(PAGE_COUNT - 1);
+    sync();
   }
 
   function jumpTo(pageNo) {
     var p = parseInt(pageNo, 10);
     if (isNaN(p)) return;
     p = Math.max(1, Math.min(PAGE_COUNT, p));
-    var nb = clampBase(p - 1);
-    if (nb === base) return;
     if (!hasFlip) return;
-    if (nb === base + step() || nb === base - step()) { go(nb > base ? 1 : -1); return; }
-    flip.turnToPage(nb);
+    if (p - 1 === currentIndex()) return;
+    flip.turnToPage(p - 1);
     sync();
     var t = book.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
     if (t) t.onfinish = function () { book.style.opacity = ""; };
@@ -182,19 +380,21 @@
 
   function buildZoom() {
     zoomInner.innerHTML = "";
-    zoomInner.classList.toggle("is-single", isMobile());
-    var first = base + 1;
-    var list = isMobile() ? [first] : [first, first + 1];
-    list.forEach(function (n) {
-      if (n > PAGE_COUNT) return;
+    var pages = hasFlip ? spread() : [0];
+    var single = pages.length === 1;
+    zoomInner.classList.toggle("is-single", single);
+    pages.forEach(function (i) {
+      if (i >= PAGE_COUNT) return;
       var img = document.createElement("img");
-      img.src = imgSrc(n);
-      img.alt = imgAlt(n);
+      img.src = imgSrc(i + 1);
+      img.alt = "구들 학교전용 카탈로그 " + (i + 1) + "쪽";
       zoomInner.appendChild(img);
     });
-    zoomTitle.textContent = (!isMobile() && first + 1 <= PAGE_COUNT)
-      ? first + "-" + (first + 1) + "쪽 / 전체 " + PAGE_COUNT + "쪽"
-      : first + "쪽 / 전체 " + PAGE_COUNT + "쪽";
+    var first = pages[0] + 1;
+    var last = pages[pages.length - 1] + 1;
+    zoomTitle.textContent = (first === last)
+      ? first + "쪽 / 전체 " + PAGE_COUNT + "쪽"
+      : first + "-" + last + "쪽 / 전체 " + PAGE_COUNT + "쪽";
   }
 
   function clampPan() {
@@ -289,6 +489,7 @@
     }
   }
   function syncFull() {
+    if (!btnFs) return;
     var on = !!fsElement();
     btnFs.setAttribute("aria-pressed", on ? "true" : "false");
     btnFs.title = on ? "전체화면 끄기" : "전체화면";
@@ -303,6 +504,7 @@
   var toastEl = $("toast");
   var toastTimer = null;
   function toast(msg) {
+    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add("is-show");
     clearTimeout(toastTimer);
@@ -317,7 +519,7 @@
   /* ── 공유 ──────────────────────────────────────────────────── */
   function copyLink() {
     var ok = function () { toast("브로셔 링크가 복사되었어요!"); };
-    var fallback = function () {
+    var fallbackCopy = function () {
       try {
         var ta = document.createElement("textarea");
         ta.value = SHARE_URL;
@@ -337,9 +539,9 @@
       }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(SHARE_URL).then(ok).catch(fallback);
+      navigator.clipboard.writeText(SHARE_URL).then(ok).catch(fallbackCopy);
     } else {
-      fallback();
+      fallbackCopy();
     }
   }
 
@@ -383,7 +585,7 @@
     var tag = (e.target && e.target.tagName) || "";
     var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 
-    if (!zoomEl.hidden) {
+    if (zoomEl && !zoomEl.hidden) {
       if (e.key === "Escape") { e.preventDefault(); closeZoom(); }
       else if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(zScale + 0.25); }
       else if (e.key === "-" || e.key === "_") { e.preventDefault(); setZoom(zScale - 0.25); }
@@ -406,83 +608,42 @@
     }
   });
 
-  /* ── 처음 로딩·미리 받기 ───────────────────────────────────── */
+  /* ── 처음 로딩 ─────────────────────────────────────────────── */
   function hideLoader() {
     if (!loader || loader.hidden) return;
     loader.classList.add("is-done");
     setTimeout(function () { loader.hidden = true; }, 400);
   }
 
-  function preload() {
-    for (var n = 1; n <= PAGE_COUNT; n++) {
-      var i = new Image();
-      i.src = imgSrc(n);
-    }
-  }
-
-  var firstImg = book ? book.querySelector("img") : null;
-  if (firstImg && firstImg.complete && firstImg.naturalWidth) hideLoader();
-  else {
-    if (firstImg) {
-      firstImg.addEventListener("load", hideLoader);
-      firstImg.addEventListener("error", hideLoader);
-    }
-    setTimeout(hideLoader, 3000);
-  }
-
-  if (document.readyState === "complete") preload();
-  else window.addEventListener("load", preload);
-
   /* ── 시작 ──────────────────────────────────────────────────── */
   if (jumpInput) jumpInput.max = String(PAGE_COUNT);
 
+  var startIndex = 0;
   if (location.hash) {
     var h = parseInt(location.hash.replace("#p", ""), 10);
-    if (!isNaN(h) && h >= 1 && h <= PAGE_COUNT) base = clampBase(h - 1);
+    if (!isNaN(h) && h >= 1 && h <= PAGE_COUNT) startIndex = h - 1;
   }
 
-  initFlip();
+  preload();
+  build(startIndex);
   sync();
+  setTimeout(hideLoader, 3000);
 
-  /* PC ↔ 모바일 전환: 2쪽 펼침 / 1쪽을 즉시 맞춘다. */
-  function rebuild() {
-    if (!hasFlip) return;
-    var keep = base;
-    try { flip.clear(); flip.destroy(); } catch (err) { /* 무시하고 새로 만든다 */ }
-    flip = null;
-    hasFlip = false;
-    base = clampBase(keep);
-    initFlip();
-    sync();
-  }
-
-  function onModeChange() {
-    if (!hasFlip) { sync(); return; }
-    var want = isMobile() ? "portrait" : "landscape";
-    try {
-      flip.getSettings().usePortrait = isMobile();
-      flip.getUI().update();
-    } catch (err) { /* 아래에서 한 번 더 확인한다 */ }
-    sync();
-    setTimeout(function () {
-      if (!hasFlip) return;
-      var mode = null;
-      try { mode = flip.getOrientation(); } catch (err) { mode = null; }
-      if (mode && mode !== want) rebuild();
-    }, 140);
-  }
-
-  if (mq.addEventListener) mq.addEventListener("change", onModeChange);
-  else if (mq.addListener) mq.addListener(onModeChange);
-
-  /* 창 크기가 바뀐 뒤(스크롤바가 생겼다 사라지는 경우 포함) 한 번 더 크기를 맞춘다. */
-  var resizeTimer = null;
+  /* 창 크기가 바뀌면 보던 쪽을 유지한 채 다시 만든다 (새로고침하지 않는다).
+     휴대폰 주소창·툴바가 접혔다 펴지는 높이 변화(화면의 25% 미만)는 무시 —
+     책을 다시 만들면 깜빡이므로. */
+  var lastW = window.innerWidth, lastH = window.innerHeight, resizeTimer = null;
   window.addEventListener("resize", function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < lastH * 0.25) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (!hasFlip) return;
-      try { flip.getUI().update(); } catch (err) { /* 무시 */ }
+      lastW = window.innerWidth;
+      lastH = window.innerHeight;
+      if (!book || !stage) return;
+      var keep = hasFlip ? currentIndex() : 0;
+      build(keep);
       sync();
-    }, 220);
+    }, 250);
   });
 })();

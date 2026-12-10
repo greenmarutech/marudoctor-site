@@ -794,12 +794,14 @@ BROCHURE_VENDOR_V = "2.0.7"
 
 
 def br_pages_html():
-    """StPageFlip에 넘길 쪽 이미지 8장(1쪽=표지). 1350×1910 비율 고정."""
+    """StPageFlip에 넘길 쪽 이미지 8장(1쪽=표지). 1350×1910 비율 고정.
+    앞·뒤표지는 data-density="hard"로 하드커버처럼 두껍게 넘어간다."""
     out = []
     for n in range(1, BROCHURE_PAGES + 1):
         pre = ' fetchpriority="high"' if n == 1 else ""
+        hard = ' data-density="hard"' if n == 1 or n == BROCHURE_PAGES else ""
         out.append(
-            f'      <div class="br-page"><img src="../assets/img/brochure/page-{n:02d}.webp" '
+            f'      <div class="br-page"{hard}><img src="../assets/img/brochure/page-{n:02d}.webp" '
             f'alt="구들 학교전용 카탈로그 {n}쪽" width="1350" height="1910"{pre} decoding="async"></div>'
         )
     return "\n".join(out)
