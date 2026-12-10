@@ -76,6 +76,13 @@ PHONE_ICON = (
     '0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>'
 )
 
+BOOK_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 6.6C10.4 5.4 8.4 4.8 5.6 4.8H4.2v13.4h1.4c2.8 0 4.8.6 6.4 1.8 1.6-1.2 3.6-1.8 6.4-1.8h1.4V4.8h-1.4c-2.8 0-4.8.6-6.4 1.8z"/>'
+    '<path d="M12 6.6v13.4"/></svg>'
+)
+
 GLASS_ICON = (
     '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
     'stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
@@ -158,6 +165,15 @@ def call_button(extra_class=""):
     <a class="call-btn {extra_class}" href="tel:{TEL}">
       <span><span class="cb-label">{esc(PHONE['cta'])}</span><span class="cb-num">{esc(TEL_DISPLAY)}</span></span>
       <span class="cb-icon" aria-hidden="true">{PHONE_ICON}</span>
+    </a>"""
+
+
+def brochure_button(root):
+    return f"""
+    <a class="hero-brochure" href="{root}brochure/">
+      <span class="hb-icon" aria-hidden="true">{BOOK_ICON}</span>
+      <span class="hb-label">{esc(SITE['hero']['brochure_cta'])}</span>
+      <span class="hb-arrow" aria-hidden="true">→</span>
     </a>"""
 
 
@@ -261,7 +277,7 @@ def hero_section(root):
     <p class="eyebrow">{esc(h['eyebrow'])}</p>
     <h1 id="hero-title">{lines}</h1>
     {call_button()}
-    <p class="hero-note">{esc(h['note'])}</p>
+    {brochure_button(root)}
   </div>
   <figure class="hero-media">
     <img src="{root}{h['image']}" alt="{a_esc(h['image_alt'])}" width="1440" height="1080" fetchpriority="high" decoding="async">
