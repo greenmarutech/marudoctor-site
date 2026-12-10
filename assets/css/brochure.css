@@ -79,13 +79,13 @@ button { font: inherit; color: inherit; }
 }
 .br-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .br-mark {
-  width: 34px; height: 34px; flex: none;
-  display: grid; place-items: center;
-  border-radius: 9px;
-  background: linear-gradient(160deg, #E3B47A, var(--br-accent-deep));
-  color: #2a1d0f;
-  font-weight: 800;
-  font-size: 17px;
+  width: 38px; height: 38px; flex: none;
+  display: block;
+  padding: 3px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  object-fit: contain;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .30);
 }
 .br-brand-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .br-brand-txt b { font-size: 16px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
@@ -463,7 +463,7 @@ button { font: inherit; color: inherit; }
   .br-home { padding: 0 12px; height: 34px; font-size: 12.5px; }
   .br-home .home-txt { display: none; }
   .br-brand-txt b { font-size: 14.5px; }
-  .br-mark { width: 30px; height: 30px; font-size: 15px; }
+  .br-mark { width: 30px; height: 30px; border-radius: 8px; }
   .br-main { padding-top: 12px; gap: 10px; }
   .br-bar { padding-top: 6px; }
   .br-progress { margin-bottom: 6px; }

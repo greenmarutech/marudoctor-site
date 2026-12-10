@@ -117,7 +117,7 @@ def header(active, root):
 <header class="hdr" id="top">
   <div class="hdr-in">
     <a class="brand" href="{root}" aria-label="{a_esc(BRAND['name'])} 홈">
-      <span class="brand-mark" aria-hidden="true">마</span>
+      <img class="brand-mark" src="{root}assets/img/logo-symbol.webp" alt="" width="44" height="44" decoding="async">
       <span class="brand-txt"><b>{esc(BRAND['name'])}</b><small>{esc(BRAND['sub'])}</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">{nav}</nav>
@@ -501,8 +501,8 @@ def shell(seo, path, root, active, content, graph, og_extra=""):
 <meta name="theme-color" content="#194B38">
 <meta name="format-detection" content="telephone=no">
 {og}
-<link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{root}assets/img/favicon.svg">
+<link rel="icon" href="{root}assets/img/favicon.png" type="image/png" sizes="128x128">
+<link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="{root}{SITE['hero']['image']}"{pre}>
@@ -846,8 +846,8 @@ def build_brochure():
 <meta name="twitter:description" content="{a_esc('구들 전기온돌마루 학교전용 전자브로셔 8쪽. 넘겨 보기·확대·공유·PDF 내려받기.')}">
 <meta name="twitter:image" content="{a_esc(og_img)}">
 {pages}
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/img/favicon.svg">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="128x128">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/css/brochure.css?v={BR_V}">
@@ -860,7 +860,7 @@ def build_brochure():
 
 <header class="br-hdr">
   <a class="br-brand" href="../" aria-label="{a_esc(BRAND['name'])} 홈페이지">
-    <span class="br-mark" aria-hidden="true">마</span>
+    <img class="br-mark" src="../assets/img/logo-symbol.webp" alt="" width="38" height="38" decoding="async">
     <span class="br-brand-txt"><b>{esc(BRAND['name'])}</b><small>구들 학교전용 카탈로그</small></span>
   </a>
   <span class="br-hdr-sp"></span>

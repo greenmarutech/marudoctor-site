@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#194B38"/>
-  <path d="M14 40c6-6 10-9 18-9s12 3 18 9" fill="none" stroke="#C89D6C" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-  <path d="M14 47c6-6 10-9 18-9s12 3 18 9" fill="none" stroke="#C89D6C" stroke-width="3" stroke-linecap="round" opacity=".4"/>
-  <text x="32" y="34" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">마</text>
-</svg>

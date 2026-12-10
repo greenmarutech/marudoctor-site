@@ -124,14 +124,11 @@ table { border-collapse: collapse; width: 100%; }
 }
 .brand { display: flex; align-items: center; gap: 12px; flex: none; }
 .brand-mark {
-  width: 38px; height: 38px;
-  display: grid; place-items: center;
-  border-radius: 10px;
-  background: var(--green);
-  color: #fff;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0;
+  width: 44px; height: 44px;
+  flex: none;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(28, 34, 30, .10));
 }
 .brand-txt { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-txt b { font-size: 22px; letter-spacing: -.03em; }
@@ -1004,7 +1001,7 @@ dialog.case-dialog::backdrop { background: rgba(16, 26, 21, .55); backdrop-filte
 @media (max-width: 560px) {
   .wrap { padding-inline: 18px; }
   .brand-txt b { font-size: 17px; }
-  .brand-mark { width: 32px; height: 32px; font-size: 17px; }
+  .brand-mark { width: 34px; height: 34px; }
   .phone-chip { padding: 0; width: 44px; justify-content: center; }
   .phone-chip span { display: none; }
   .hero h1 { font-size: 32px; }
