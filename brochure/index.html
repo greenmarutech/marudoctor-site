@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/css/brochure.css?v=e979b829">
+<link rel="stylesheet" href="../assets/css/brochure.css?v=bcfe77ca">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,17 +92,20 @@
 
 <main class="br-main">
   <div class="br-book-wrap">
-    <div class="br-book is-spread" id="book" role="group" aria-label="구들 학교전용 카탈로그 전자브로셔">
-      <div class="br-page" id="page-left"><img id="img-left" src="../assets/img/brochure/page-01.webp" alt="구들 학교전용 카탈로그 1쪽" width="1350" height="1910" fetchpriority="high" decoding="async"></div>
-      <div class="br-page" id="page-right"><img id="img-right" src="../assets/img/brochure/page-02.webp" alt="구들 학교전용 카탈로그 2쪽" width="1350" height="1910" decoding="async"></div>
-      <span class="br-spine" aria-hidden="true"></span>
-      <div class="br-sheet" id="sheet" aria-hidden="true">
-        <div class="br-face br-front"><img id="sheet-front" alt=""></div>
-        <div class="br-face br-back"><img id="sheet-back" alt=""></div>
+    <div class="br-stage" id="stage">
+      <div class="br-book" id="book" role="group" aria-label="구들 학교전용 카탈로그 전자브로셔">
+      <div class="br-page"><img src="../assets/img/brochure/page-01.webp" alt="구들 학교전용 카탈로그 1쪽" width="1350" height="1910" fetchpriority="high" decoding="async"></div>
+      <div class="br-page"><img src="../assets/img/brochure/page-02.webp" alt="구들 학교전용 카탈로그 2쪽" width="1350" height="1910" decoding="async"></div>
+      <div class="br-page"><img src="../assets/img/brochure/page-03.webp" alt="구들 학교전용 카탈로그 3쪽" width="1350" height="1910" decoding="async"></div>
+      <div class="br-page"><img src="../assets/img/brochure/page-04.webp" alt="구들 학교전용 카탈로그 4쪽" width="1350" height="1910" decoding="async"></div>
+      <div class="br-page"><img src="../assets/img/brochure/page-05.webp" alt="구들 학교전용 카탈로그 5쪽" width="1350" height="1910" decoding="async"></div>
+      <div class="br-page"><img src="../assets/img/brochure/page-06.webp" alt="구들 학교전용 카탈로그 6쪽" width="1350" height="1910" decoding="async"></div>
+      <div class="br-page"><img src="../assets/img/brochure/page-07.webp" alt="구들 학교전용 카탈로그 7쪽" width="1350" height="1910" decoding="async"></div>
+      <div class="br-page"><img src="../assets/img/brochure/page-08.webp" alt="구들 학교전용 카탈로그 8쪽" width="1350" height="1910" decoding="async"></div>
       </div>
       <div class="br-loading" id="loader"><span class="br-spin" role="status" aria-label="카탈로그를 불러오는 중"></span></div>
     </div>
-    <p class="br-caption"><b>구들 학교전용 카탈로그</b><span class="dot" aria-hidden="true"></span>8쪽<span class="dot" aria-hidden="true"></span>좌우로 넘겨 보세요</p>
+    <p class="br-caption"><b>구들 학교전용 카탈로그</b><span class="dot" aria-hidden="true"></span>8쪽<span class="dot" aria-hidden="true"></span>모서리를 끌어 넘겨 보세요</p>
   </div>
   <p class="sr-only" id="live" role="status" aria-live="polite"></p>
 </main>
@@ -152,6 +155,7 @@
 
 <div class="br-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/js/brochure.js?v=e979b829" defer></script>
+<script src="../assets/js/page-flip.browser.js?v=2.0.7" defer></script>
+<script src="../assets/js/brochure.js?v=bcfe77ca" defer></script>
 </body>
 </html>

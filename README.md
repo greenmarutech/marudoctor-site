@@ -110,11 +110,14 @@ canonical·OG·sitemap·robots·llms가 한꺼번에 바뀝니다.
 `attachments/2026-12-10/카탈로그(학교전용)-*.pdf` 8쪽을 화면에서 넘겨 보는 페이지입니다.
 
 - 쪽 이미지: PyMuPDF로 1350×1910 WebP 변환(`assets/img/brochure/page-01~08.webp`), 원본 PDF는 `assets/docs/goodle-school-catalog.pdf`
-- PC(780 px 이상): 2쪽 펼침 + 3D 책장 넘김 / 모바일: 1쪽 + 스와이프·좌우 화살표
+- 넘김 엔진: `StPageFlip`(`page-flip` 2.0.7, MIT) 로컬 번들 `assets/js/page-flip.browser.js` — 모서리를 끌면 종이가 말려 넘어가는 입체 애니메이션(`drawShadow`, `showCover:false`로 1-2 / 3-4 펼침)
+- PC(780 px 이상): 2쪽 펼침 / 모바일: 1쪽 — 둘 다 손가락·마우스 드래그와 좌우 화살표, 하단 버튼으로 넘김
 - 조작: 처음·이전·다음·마지막, 쪽 번호 이동, 확대(배율·드래그·ESC), 전체화면
 - 공유: 모바일은 `navigator.share`(카톡·문자), PC는 링크 복사 + "브로셔 링크가 복사되었어요!" 토스트
 - OG: `assets/img/brochure/og-brochure.jpg`(1200×630), `og:url` = `https://marudoctor.pages.dev/brochure/`
 - 카탈로그를 바꾸려면 PNG/PDF를 새로 넣고 위 페이지 이미지 8장을 같은 이름으로 교체합니다(빌드 불필요).
+
+`page-flip.browser.js`는 jsDelivr(`page-flip@2.0.7`)에서 받아 저장했고, 스크립트 주소에 `?v=2.0.7`을 붙여 캐시를 갱신합니다. 쪽 수를 바꾸면 `build.py`의 `BROCHURE_PAGES`도 함께 고칩니다.
 
 검증(2026-12-10, 라이브 https://marudoctor.pages.dev): 홈 메뉴 `카탈로그` → `/brochure/` 이동, 8쪽 이미지 200·naturalWidth 1350,
 1-2 → 3-4 → (쪽 이동) 7-8 → 1-2, 확대 125%·닫기, 공유 토스트, PDF 200(application/pdf), 전체화면 진입·해제, 390×844 모바일 1쪽 넘김 확인.

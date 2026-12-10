@@ -783,6 +783,22 @@ def br_asset_version():
     return h.hexdigest()[:8]
 
 
+BROCHURE_VENDOR = "assets/js/page-flip.browser.js"
+BROCHURE_VENDOR_V = "2.0.7"
+
+
+def br_pages_html():
+    """StPageFlip에 넘길 쪽 이미지 8장(1쪽=표지). 1350×1910 비율 고정."""
+    out = []
+    for n in range(1, BROCHURE_PAGES + 1):
+        pre = ' fetchpriority="high"' if n == 1 else ""
+        out.append(
+            f'      <div class="br-page"><img src="../assets/img/brochure/page-{n:02d}.webp" '
+            f'alt="구들 학교전용 카탈로그 {n}쪽" width="1350" height="1910"{pre} decoding="async"></div>'
+        )
+    return "\n".join(out)
+
+
 def build_brochure():
     """학교전용 카탈로그 PDF를 넘겨 보는 전자브로셔 페이지."""
     BR_V = br_asset_version()
@@ -869,17 +885,13 @@ def build_brochure():
 
 <main class="br-main">
   <div class="br-book-wrap">
-    <div class="br-book is-spread" id="book" role="group" aria-label="구들 학교전용 카탈로그 전자브로셔">
-      <div class="br-page" id="page-left"><img id="img-left" src="../assets/img/brochure/page-01.webp" alt="구들 학교전용 카탈로그 1쪽" width="1350" height="1910" fetchpriority="high" decoding="async"></div>
-      <div class="br-page" id="page-right"><img id="img-right" src="../assets/img/brochure/page-02.webp" alt="구들 학교전용 카탈로그 2쪽" width="1350" height="1910" decoding="async"></div>
-      <span class="br-spine" aria-hidden="true"></span>
-      <div class="br-sheet" id="sheet" aria-hidden="true">
-        <div class="br-face br-front"><img id="sheet-front" alt=""></div>
-        <div class="br-face br-back"><img id="sheet-back" alt=""></div>
+    <div class="br-stage" id="stage">
+      <div class="br-book" id="book" role="group" aria-label="구들 학교전용 카탈로그 전자브로셔">
+{br_pages_html()}
       </div>
       <div class="br-loading" id="loader"><span class="br-spin" role="status" aria-label="카탈로그를 불러오는 중"></span></div>
     </div>
-    <p class="br-caption"><b>구들 학교전용 카탈로그</b><span class="dot" aria-hidden="true"></span>8쪽<span class="dot" aria-hidden="true"></span>좌우로 넘겨 보세요</p>
+    <p class="br-caption"><b>구들 학교전용 카탈로그</b><span class="dot" aria-hidden="true"></span>8쪽<span class="dot" aria-hidden="true"></span>모서리를 끌어 넘겨 보세요</p>
   </div>
   <p class="sr-only" id="live" role="status" aria-live="polite"></p>
 </main>
@@ -929,6 +941,7 @@ def build_brochure():
 
 <div class="br-toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../{BROCHURE_VENDOR}?v={BROCHURE_VENDOR_V}" defer></script>
 <script src="../assets/js/brochure.js?v={BR_V}" defer></script>
 </body>
 </html>

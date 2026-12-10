@@ -1,7 +1,8 @@
-/* 친절한마루닥터 — 전자브로셔 화면 동작
-   · PC: 2쪽 펼침 + 책장 넘김(3D) / 모바일: 1쪽 + 밀어 넘기기
+/* 친절한마루닥터 — 전자브로셔 화면 동작 (StPageFlip 실물 책장 넘김)
+   · PC(780px 이상): 2쪽 펼침 + 모서리를 끌면 종이처럼 말려 넘어감
+   · 모바일(780px 미만): 1쪽씩, 손가락으로 끌어 넘김
    · 이전·다음·처음·마지막·쪽 번호 이동
-   · 확대(배율·드래그), 전체화면, 공유(모바일 공유 시트 / PC 링크 복사), PDF 내려받기
+   · 확대(배율·드래그), 전체화면, 공유(공유 시트/링크 복사), PDF 내려받기
 */
 (function () {
   "use strict";
@@ -19,13 +20,6 @@
   var imgAlt = function (n) { return "구들 학교전용 카탈로그 " + n + "쪽"; };
 
   var book = $("book");
-  var pageLeft = $("page-left");
-  var pageRight = $("page-right");
-  var imgLeft = $("img-left");
-  var imgRight = $("img-right");
-  var sheet = $("sheet");
-  var sheetFront = $("sheet-front");
-  var sheetBack = $("sheet-back");
   var countEl = $("count");
   var progressEl = $("progress-bar");
   var liveEl = $("live");
@@ -37,46 +31,48 @@
   var jumpForm = $("jump-form");
   var jumpInput = $("jump-page");
 
-  var mq = window.matchMedia("(min-width: 780px)");
-  var isSpread = mq.matches;
-  var base = 0;          // 지금 보이는 첫 쪽의 0부터 시작하는 번호
-  var lock = false;
+  var mq = window.matchMedia("(max-width: 779.98px)");
+  function isMobile() { return mq.matches; }
+  function step() { return isMobile() ? 1 : 2; }
+
+  var base = 0;            // 지금 보이는 첫 쪽의 0부터 시작하는 번호
+  var flip = null;         // St.PageFlip 인스턴스
+  var hasFlip = false;
+
+  var pages = book ? Array.prototype.slice.call(book.querySelectorAll(".br-page")) : [];
 
   /* ── 상태 계산 ─────────────────────────────────────────────── */
-  function step() { return isSpread ? 2 : 1; }
-  function maxBase() { return isSpread ? PAGE_COUNT - 2 : PAGE_COUNT - 1; }
   function clampBase(v) {
-    if (isSpread) v = v - (v % 2);
-    return Math.max(0, Math.min(maxBase(), v));
+    v = Math.max(0, Math.min(PAGE_COUNT - 1, v));
+    if (!isMobile()) v = v - (v % 2);
+    return v;
+  }
+  function maxBase() { return isMobile() ? PAGE_COUNT - 1 : PAGE_COUNT - 2; }
+  function busy() {
+    try {
+      return !!(flip && flip.getFlipController && flip.getFlipController().getState() === "flipping");
+    } catch (err) {
+      return false;
+    }
   }
 
-  /* ── 그리기 ────────────────────────────────────────────────── */
-  function render() {
+  /* ── 화면 상태 그리기 ──────────────────────────────────────── */
+  function sync() {
+    if (flip) {
+      var idx = flip.getCurrentPageIndex();
+      if (typeof idx === "number" && idx >= 0) base = clampBase(idx);
+    }
     var first = base + 1;
-    if (isSpread) {
-      imgLeft.src = imgSrc(first);
-      imgLeft.alt = imgAlt(first);
-      var second = base + 2;
-      if (second <= PAGE_COUNT) {
-        pageRight.classList.remove("is-empty");
-        imgRight.src = imgSrc(second);
-        imgRight.alt = imgAlt(second);
-      } else {
-        pageRight.classList.add("is-empty");
-        imgRight.removeAttribute("src");
-        imgRight.alt = "";
-      }
-      countEl.innerHTML = first + "-" + Math.min(second, PAGE_COUNT) +
-        '<small> / ' + PAGE_COUNT + '</small>';
-      liveEl.textContent = first + "쪽부터 " + Math.min(second, PAGE_COUNT) + "쪽, 전체 " + PAGE_COUNT + "쪽";
-      progressEl.style.width = (Math.min(second, PAGE_COUNT) / PAGE_COUNT * 100) + "%";
-    } else {
-      imgLeft.src = imgSrc(first);
-      imgLeft.alt = imgAlt(first);
+    var mobile = isMobile();
+    var last = mobile ? first : Math.min(first + 1, PAGE_COUNT);
+    if (mobile || last === first) {
       countEl.innerHTML = first + '<small> / ' + PAGE_COUNT + '</small>';
       liveEl.textContent = first + "쪽, 전체 " + PAGE_COUNT + "쪽";
-      progressEl.style.width = (first / PAGE_COUNT * 100) + "%";
+    } else {
+      countEl.innerHTML = first + "-" + last + '<small> / ' + PAGE_COUNT + '</small>';
+      liveEl.textContent = first + "쪽부터 " + last + "쪽, 전체 " + PAGE_COUNT + "쪽";
     }
+    progressEl.style.width = (Math.min(PAGE_COUNT, base + step()) / PAGE_COUNT * 100) + "%";
     btnPrev.disabled = base <= 0;
     btnFirst.disabled = base <= 0;
     btnNext.disabled = base >= maxBase();
@@ -84,137 +80,82 @@
     if (jumpInput && document.activeElement !== jumpInput) jumpInput.value = String(first);
   }
 
-  function setMode() {
-    isSpread = mq.matches;
-    book.classList.toggle("is-spread", isSpread);
-    book.classList.toggle("is-single", !isSpread);
-    pageRight.hidden = !isSpread;
-    base = clampBase(base);
-    render();
-  }
+  /* ── StPageFlip 초기화 ────────────────────────────────────── */
+  function initFlip() {
+    if (!book || !pages.length) { fallback(); return; }
+    if (!window.St || typeof St.PageFlip !== "function") { fallback(); return; }
 
-  /* ── 책장 넘김(PC) ─────────────────────────────────────────── */
-  function resetSheet() {
-    sheet.className = "br-sheet";
-    sheet.removeAttribute("style");
-  }
-
-  function loadInto(img, url, cb) {
-    var done = false;
-    var fin = function () { if (done) return; done = true; cb(); };
-    img.onload = fin;
-    img.onerror = fin;
-    img.src = url;
-    if (img.complete && img.naturalWidth) fin();
-    setTimeout(fin, 500);
-  }
-
-  function prepThen(pairs, cb) {
-    var left = pairs.length;
-    if (!left) { cb(); return; }
-    pairs.forEach(function (p) {
-      loadInto(p[0], p[1], function () { left -= 1; if (left === 0) cb(); });
-    });
-  }
-
-  function flipNext(done) {
-    var nb = base + 2;
-    prepThen([[sheetFront, imgSrc(base + 2)], [sheetBack, imgSrc(nb + 1)]], function () {
-      sheetFront.alt = "";
-      sheetBack.alt = "";
-      imgRight.src = imgSrc(nb + 2);
-      imgRight.alt = imgAlt(nb + 2);
-      sheet.className = "br-sheet sheet-next is-active";
-      void sheet.offsetWidth;
-      sheet.classList.add("is-run");
-      afterTransition(sheet, function () {
-        base = nb;
-        render();
-        resetSheet();
-        if (done) done();
+    try {
+      flip = new St.PageFlip(book, {
+        width: 1350,
+        height: 1910,
+        size: "stretch",
+        minWidth: 500,
+        maxWidth: 1400,
+        minHeight: 240,
+        maxHeight: 3200,
+        drawShadow: true,
+        flippingTime: 900,
+        usePortrait: isMobile(),
+        startZIndex: 0,
+        autoSize: true,
+        maxShadowOpacity: 0.45,
+        showCover: false,
+        mobileScrollSupport: false,
+        swipeDistance: 24,
+        clickEventForward: false,
+        useMouseEvents: true,
+        showPageCorners: true,
+        disableFlipByClick: false,
+        startPage: base
       });
-    });
+      flip.loadFromHTML(pages);
+      flip.on("flip", function () { sync(); });
+      flip.on("changeOrientation", function () { sync(); });
+      flip.on("init", function () { hideLoader(); sync(); });
+      hasFlip = true;
+      document.body.classList.add("br-has-flip");
+    } catch (err) {
+      flip = null;
+      hasFlip = false;
+      fallback();
+    }
   }
 
-  function flipPrev(done) {
-    var nb = base - 2;
-    prepThen([[sheetFront, imgSrc(nb + 2)], [sheetBack, imgSrc(base + 1)]], function () {
-      sheetFront.alt = "";
-      sheetBack.alt = "";
-      imgLeft.src = imgSrc(nb + 1);
-      imgLeft.alt = imgAlt(nb + 1);
-      sheet.className = "br-sheet sheet-prev is-active";
-      void sheet.offsetWidth;
-      sheet.classList.add("is-run");
-      afterTransition(sheet, function () {
-        base = nb;
-        render();
-        resetSheet();
-        if (done) done();
-      });
-    });
-  }
-
-  function afterTransition(el, cb) {
-    var fired = false;
-    var finish = function () {
-      if (fired) return;
-      fired = true;
-      el.removeEventListener("transitionend", onEnd);
-      cb();
-    };
-    var onEnd = function (e) {
-      if (e.target === el && e.propertyName === "transform") finish();
-    };
-    el.addEventListener("transitionend", onEnd);
-    setTimeout(finish, 760);
-  }
-
-  /* ── 밀어 넘김(모바일) ─────────────────────────────────────── */
-  function slide(dir, done) {
-    var nb = base + dir;
-    var outFrom = "translateX(0)", outTo = dir > 0 ? "translateX(-9%)" : "translateX(9%)";
-    var inFrom = dir > 0 ? "translateX(9%)" : "translateX(-9%)", inTo = "translateX(0)";
-    var a = pageLeft.animate(
-      [{ opacity: 1, transform: outFrom }, { opacity: 0, transform: outTo }],
-      { duration: 165, easing: "ease-out", fill: "forwards" }
-    );
-    a.onfinish = function () {
-      a.cancel();
-      base = nb;
-      render();
-      var b = pageLeft.animate(
-        [{ opacity: 0, transform: inFrom }, { opacity: 1, transform: inTo }],
-        { duration: 210, easing: "ease-out" }
-      );
-      b.onfinish = function () { if (done) done(); };
-    };
+  /* 라이브러리를 못 불러왔을 때: 전체 쪽을 이어서 보여 준다. */
+  function fallback() {
+    hasFlip = false;
+    document.body.classList.add("br-no-flip");
+    if (countEl) countEl.innerHTML = "1-" + PAGE_COUNT + '<small> / ' + PAGE_COUNT + '</small>';
+    if (progressEl) progressEl.style.width = "100%";
+    [btnFirst, btnPrev, btnNext, btnLast].forEach(function (b) { if (b) b.disabled = true; });
+    if (jumpForm) jumpForm.hidden = true;
+    hideLoader();
+    toast("책장 넘김을 불러오지 못해 전체 쪽을 이어서 보여 드려요.");
   }
 
   /* ── 이동 ──────────────────────────────────────────────────── */
   function go(dir) {
-    if (lock) return;
-    var target = base + dir * step();
-    if (target < 0 || target > maxBase()) return;
-    lock = true;
-    var unlock = function () { lock = false; };
-    if (isSpread) {
-      if (dir > 0) flipNext(unlock); else flipPrev(unlock);
+    if (!hasFlip || busy()) return;
+    if (dir > 0) {
+      if (base + step() > PAGE_COUNT - 1) return;
+      flip.flipNext("top");
     } else {
-      slide(dir, unlock);
+      if (base - step() < 0) return;
+      flip.flipPrev("top");
     }
   }
 
   function goToStart() {
-    if (lock || base === 0) return;
-    if (Math.abs(base - 0) < step() * 2) { go(-1); return; }
-    base = 0; render();
+    if (!hasFlip || base === 0) return;
+    if (base === step()) { go(-1); return; }
+    flip.turnToPage(0);
   }
 
   function goToEnd() {
-    if (lock || base === maxBase()) return;
-    if (Math.abs(maxBase() - base) < step() * 2) { go(1); return; }
-    base = maxBase(); render();
+    if (!hasFlip || base === maxBase()) return;
+    if (maxBase() - base === step()) { go(1); return; }
+    flip.turnToPage(PAGE_COUNT - 1);
   }
 
   function jumpTo(pageNo) {
@@ -223,11 +164,12 @@
     p = Math.max(1, Math.min(PAGE_COUNT, p));
     var nb = clampBase(p - 1);
     if (nb === base) return;
-    if (isSpread && Math.abs(nb - base) === 2) { go(nb > base ? 1 : -1); return; }
-    base = nb;
-    render();
+    if (!hasFlip) return;
+    if (nb === base + step() || nb === base - step()) { go(nb > base ? 1 : -1); return; }
+    flip.turnToPage(nb);
+    sync();
     var t = book.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
-    t.onfinish = function () { book.style.opacity = ""; };
+    if (t) t.onfinish = function () { book.style.opacity = ""; };
   }
 
   /* ── 확대 ──────────────────────────────────────────────────── */
@@ -240,17 +182,17 @@
 
   function buildZoom() {
     zoomInner.innerHTML = "";
-    zoomInner.classList.toggle("is-single", !isSpread);
+    zoomInner.classList.toggle("is-single", isMobile());
     var first = base + 1;
-    var pages = isSpread ? [first, first + 1] : [first];
-    pages.forEach(function (n) {
+    var list = isMobile() ? [first] : [first, first + 1];
+    list.forEach(function (n) {
       if (n > PAGE_COUNT) return;
       var img = document.createElement("img");
       img.src = imgSrc(n);
       img.alt = imgAlt(n);
       zoomInner.appendChild(img);
     });
-    zoomTitle.textContent = (isSpread && first + 1 <= PAGE_COUNT)
+    zoomTitle.textContent = (!isMobile() && first + 1 <= PAGE_COUNT)
       ? first + "-" + (first + 1) + "쪽 / 전체 " + PAGE_COUNT + "쪽"
       : first + "쪽 / 전체 " + PAGE_COUNT + "쪽";
   }
@@ -421,7 +363,7 @@
   var btnShare = $("btn-share");
   if (btnShare) btnShare.addEventListener("click", shareBrochure);
 
-  /* ── 버튼·키보드·스와이프 ──────────────────────────────────── */
+  /* ── 버튼·키보드 ──────────────────────────────────────────── */
   btnFirst.addEventListener("click", goToStart);
   btnPrev.addEventListener("click", function () { go(-1); });
   btnNext.addEventListener("click", function () { go(1); });
@@ -464,39 +406,9 @@
     }
   });
 
-  var touch = null;
-  book.addEventListener("pointerdown", function (e) {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    touch = { x: e.clientX, y: e.clientY, t: Date.now(), moved: false };
-  });
-  book.addEventListener("pointermove", function (e) {
-    if (!touch) return;
-    if (Math.abs(e.clientX - touch.x) > 8 || Math.abs(e.clientY - touch.y) > 8) touch.moved = true;
-  });
-  book.addEventListener("pointerup", function (e) {
-    if (!touch) return;
-    var dx = e.clientX - touch.x;
-    var dy = e.clientY - touch.y;
-    var quick = Date.now() - touch.t < 800;
-    var t = touch;
-    touch = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && quick) {
-      go(dx < 0 ? 1 : -1);
-      return;
-    }
-    if (!t.moved && Math.abs(dx) < 10) {
-      // 페이지를 눌러도 넘어간다(왼쪽=이전, 오른쪽=다음)
-      var r = book.getBoundingClientRect();
-      var ratio = (e.clientX - r.left) / r.width;
-      if (isSpread) go(ratio < 0.5 ? -1 : 1);
-      else go(ratio < 0.35 ? -1 : 1);
-    }
-  });
-  book.addEventListener("pointercancel", function () { touch = null; });
-
   /* ── 처음 로딩·미리 받기 ───────────────────────────────────── */
   function hideLoader() {
-    if (!loader) return;
+    if (!loader || loader.hidden) return;
     loader.classList.add("is-done");
     setTimeout(function () { loader.hidden = true; }, 400);
   }
@@ -508,10 +420,13 @@
     }
   }
 
-  if (imgLeft.complete && imgLeft.naturalWidth) hideLoader();
+  var firstImg = book ? book.querySelector("img") : null;
+  if (firstImg && firstImg.complete && firstImg.naturalWidth) hideLoader();
   else {
-    imgLeft.addEventListener("load", hideLoader);
-    imgLeft.addEventListener("error", hideLoader);
+    if (firstImg) {
+      firstImg.addEventListener("load", hideLoader);
+      firstImg.addEventListener("error", hideLoader);
+    }
     setTimeout(hideLoader, 3000);
   }
 
@@ -519,15 +434,44 @@
   else window.addEventListener("load", preload);
 
   /* ── 시작 ──────────────────────────────────────────────────── */
-  setMode();
   if (jumpInput) jumpInput.max = String(PAGE_COUNT);
-
-  var onModeChange = function () { setMode(); };
-  if (mq.addEventListener) mq.addEventListener("change", onModeChange);
-  else if (mq.addListener) mq.addListener(onModeChange);
 
   if (location.hash) {
     var h = parseInt(location.hash.replace("#p", ""), 10);
-    if (!isNaN(h) && h >= 1 && h <= PAGE_COUNT) jumpTo(h);
+    if (!isNaN(h) && h >= 1 && h <= PAGE_COUNT) base = clampBase(h - 1);
   }
+
+  initFlip();
+  sync();
+
+  /* PC ↔ 모바일 전환: 2쪽 펼침 / 1쪽을 즉시 맞춘다. */
+  function rebuild() {
+    if (!hasFlip) return;
+    var keep = base;
+    try { flip.clear(); flip.destroy(); } catch (err) { /* 무시하고 새로 만든다 */ }
+    flip = null;
+    hasFlip = false;
+    base = clampBase(keep);
+    initFlip();
+    sync();
+  }
+
+  function onModeChange() {
+    if (!hasFlip) { sync(); return; }
+    var want = isMobile() ? "portrait" : "landscape";
+    try {
+      flip.getSettings().usePortrait = isMobile();
+      flip.getUI().update();
+    } catch (err) { /* 아래에서 한 번 더 확인한다 */ }
+    sync();
+    setTimeout(function () {
+      if (!hasFlip) return;
+      var mode = null;
+      try { mode = flip.getOrientation(); } catch (err) { mode = null; }
+      if (mode && mode !== want) rebuild();
+    }, 140);
+  }
+
+  if (mq.addEventListener) mq.addEventListener("change", onModeChange);
+  else if (mq.addListener) mq.addListener(onModeChange);
 })();

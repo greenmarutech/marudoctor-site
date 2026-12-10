@@ -118,116 +118,70 @@ button { font: inherit; color: inherit; }
   min-height: 0;
 }
 
-.br-book-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+.br-book-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 
+/* 무대 — StPageFlip이 이 안에서 1350:1910 비율을 지켜 책을 맞춘다 */
+.br-stage {
+  position: relative;
+  width: 100%;
+  max-width: min(1180px, calc((100dvh - var(--br-hdr) - var(--br-bar) - 120px) * 1.4142));
+  margin: 0 auto;
+}
+
+/* StPageFlip 본체(.stf__parent). autoSize가 넣는 min-width는 무대 폭을 넘기므로 무력화한다. */
 .br-book {
   position: relative;
-  width: min(var(--br-wrap), 100%, calc((100dvh - var(--br-hdr) - var(--br-bar) - 90px) * 1.414));
-  aspect-ratio: 2 / 1.4142;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-radius: 4px;
+  min-width: 0 !important;
+  border-radius: 3px;
   background: var(--br-paper);
   box-shadow:
     0 2px 4px rgba(0, 0, 0, .3),
     0 30px 60px -18px rgba(0, 0, 0, .65),
     0 0 0 1px rgba(255, 255, 255, .06);
   touch-action: pan-y;
-  perspective: 2600px;
 }
 
-.br-book.is-single {
-  width: min(560px, 100%, calc((100dvh - var(--br-hdr) - var(--br-bar) - 130px) * .7071));
-  aspect-ratio: 1 / 1.4142;
-  grid-template-columns: 1fr;
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, .3),
-    0 22px 46px -14px rgba(0, 0, 0, .62),
-    0 0 0 1px rgba(255, 255, 255, .06);
-}
+.br-book .stf__wrapper { border-radius: 3px; overflow: visible; }
 
-.br-page {
-  position: relative;
-  overflow: hidden;
+/* 쪽 한 장 — 크기·위치는 StPageFlip이 인라인으로 정한다 */
+.br-book .br-page {
   background: var(--br-paper);
-  min-width: 0;
+  overflow: visible;
+  -webkit-user-drag: none;
 }
-.br-page img {
-  width: 100%; height: 100%;
-  object-fit: contain;
+.br-book .br-page img {
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
   background: var(--br-paper);
   user-select: none;
   -webkit-user-drag: none;
-}
-.br-page::after {
-  content: "";
-  position: absolute; inset: 0;
   pointer-events: none;
-  background: linear-gradient(to left, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, .16) 100%);
 }
-.br-book.is-single .br-page::after { display: none; }
 
-.br-page.is-empty { background: #E7E2D8; }
-.br-page.is-empty img { visibility: hidden; }
-
-.br-spine {
-  position: absolute;
-  left: 50%; top: 0; bottom: 0;
-  width: 52px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  background: linear-gradient(to right,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, .17) 38%,
-    rgba(0, 0, 0, .30) 50%,
-    rgba(0, 0, 0, .17) 62%,
-    rgba(0, 0, 0, 0) 100%);
-  z-index: 4;
+/* 라이브러리를 못 불러왔을 때 — 8쪽을 아래로 이어 보여 준다 */
+.br-no-flip .br-stage { max-width: min(560px, 100%); }
+.br-no-flip .br-book { box-shadow: none; background: transparent; }
+.br-no-flip .br-book .br-page {
+  position: relative !important;
+  display: block !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1350 / 1910;
+  margin: 0 0 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
 }
-.br-book.is-single .br-spine { display: none; }
-
-/* 책장 넘김(3D) — 오른쪽 면이 접혀 왼쪽으로 넘어간다 */
-.br-sheet {
-  position: absolute;
-  top: 0; right: 0;
-  width: 50%;
-  height: 100%;
-  z-index: 6;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  pointer-events: none;
-  display: none;
-}
-.br-sheet.is-active { display: block; }
-.br-sheet.sheet-next { transform-origin: left center; transform: rotateY(0deg); transition: transform .62s cubic-bezier(.42, .05, .25, 1); }
-.br-sheet.sheet-next.is-run { transform: rotateY(-180deg); }
-.br-sheet.sheet-prev { transform-origin: right center; transform: rotateY(180deg); transition: transform .62s cubic-bezier(.42, .05, .25, 1); }
-.br-sheet.sheet-prev.is-run { transform: rotateY(0deg); }
-
-.br-face {
-  position: absolute; inset: 0;
-  overflow: hidden;
-  background: var(--br-paper);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.br-face img { width: 100%; height: 100%; object-fit: contain; }
-.br-face.br-back { transform: rotateY(180deg); }
-.br-face::before {
-  content: "";
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(to left, rgba(0, 0, 0, .24), rgba(0, 0, 0, 0) 55%);
-}
-.br-face.br-back::before {
-  background: linear-gradient(to right, rgba(0, 0, 0, .24), rgba(0, 0, 0, 0) 55%);
-}
+.br-no-flip .br-book .br-page img { height: auto; aspect-ratio: 1350 / 1910; }
 
 /* 책 아래 그림자 */
-.br-book-wrap::after {
+.br-stage::after {
   content: "";
   position: absolute;
-  left: 8%; right: 8%; bottom: -16px;
+  left: 8%; right: 8%; bottom: -14px;
   height: 26px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 72%);
@@ -242,7 +196,7 @@ button { font: inherit; color: inherit; }
   display: grid; place-items: center;
   background: rgba(42, 41, 39, .55);
   backdrop-filter: blur(2px);
-  border-radius: 4px;
+  border-radius: 3px;
   transition: opacity .3s var(--br-ease);
 }
 .br-loading.is-done { opacity: 0; pointer-events: none; }
@@ -456,6 +410,11 @@ button { font: inherit; color: inherit; }
   .br-btn .lbl { display: none; }
   .br-btn.is-primary .lbl { display: inline; }
   .br-jump .jump-lbl { display: none; }
+}
+
+@media (max-width: 779.98px) {
+  /* 모바일: 1쪽씩 — 한 쪽 높이(×1.4148)가 화면 안에 들어오도록 폭을 잡는다 */
+  .br-stage { max-width: min(560px, calc((100dvh - var(--br-hdr) - var(--br-bar) - 96px) * 0.70711)); }
 }
 
 @media (max-width: 620px) {
