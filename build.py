@@ -1,0 +1,782 @@
+#!/usr/bin/env python3
+"""친절한마루닥터 정적 사이트 빌드.
+
+content/*.json  →  index.html · cases/index.html · faq/index.html
+                   robots.txt · sitemap.xml · llms.txt
+
+사용법
+    cd work/marudoctor-site
+    python3 build.py
+
+외부 라이브러리 없이 파이썬 3만 있으면 됩니다.
+"""
+import json
+import os
+import html
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def load(rel):
+    with open(ROOT / "content" / rel, encoding="utf-8") as f:
+        return json.load(f)
+
+
+SITE = load("site.json")
+SHORTS = load("shorts.json")
+CASES = load("cases.json")["items"]
+FAQ = load("faq.json")
+FAQ_ITEMS = FAQ["items"]
+
+BASE = SITE["urls"]["base"].rstrip("/")
+PHONE = SITE["phone"]
+BRAND = SITE["brand"]
+URLS = SITE["urls"]
+UPDATED = "2026-12-10"
+
+# 가격·문의는 전화 하나. 문자·폼·회사 정보 링크는 만들지 않는다.
+TEL = PHONE["tel"]
+TEL_DISPLAY = PHONE["display"]
+
+COLOR_SWATCH = {
+    "스위트오크": ("#B07A4E", "#8A5B36"),
+    "오크스트립": ("#C6A379", "#A17C54"),
+    "그레이쏘컷": ("#A8A59E", "#86847E"),
+    "내추럴오크": ("#D8BE95", "#B5976B"),
+}
+
+
+def esc(s):
+    return html.escape(str(s), quote=False)
+
+
+def a_esc(s):
+    return html.escape(str(s), quote=True)
+
+
+# ── 아이콘 ────────────────────────────────────────────────────────────────
+PHONE_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+    '<path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 '
+    '1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 '
+    '0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>'
+)
+
+GLASS_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+)
+
+PLACE_ICONS = {
+    "shop": '<path d="M4 9h16M4.8 9v10.5h14.4V9M9.4 19.5v-4.6h5.2v4.6M7.6 9V6.4h8.8V9"/>',
+    "office": '<path d="M4.5 20V7.5h6.5V20M11 20V3.5h8.5V20M7 11h1.2M7 15h1.2M14.5 7.5h1.2M14.5 11.5h1.2M14.5 15.5h1.2"/>',
+    "school": '<path d="M3 9.4L12 5l9 4.4-9 4.4-9-4.4zM7.4 11.9V16c0 1.2 2.1 2.1 4.6 2.1s4.6-.9 4.6-2.1v-4.1"/>',
+    "hospital": '<path d="M5 4h14v16H5zM12 8.4v7.2M8.4 12h7.2"/>',
+    "church": '<path d="M12 3.2v4.4M10 5.4h4M6 21V11.2l6-4.4 6 4.4V21M10 21v-4.6h4V21"/>',
+    "pension": '<path d="M3.5 11.4L12 5l8.5 6.4M6 10.5V21h12V10.5M10 21v-4.8h4V21"/>',
+    "officetel": '<path d="M7 21V4h10v17M4.5 21h15M10 8h1.2M13 8h1.2M10 12h1.2M13 12h1.2M10 16h1.2M13 16h1.2"/>',
+    "gov": '<path d="M3 10.2L12 4.6l9 5.6M4.5 10.6V21M19.5 10.6V21M2.5 21h19M9.5 21v-6h5v6"/>',
+}
+
+
+# ── 공통 조각 ─────────────────────────────────────────────────────────────
+def header(active, root):
+    items = [
+        ("시공사례", f"{root}cases/", "cases"),
+        ("쇼츠", f"{root}#shorts", "shorts"),
+        ("자주 묻는 질문", f"{root}faq/", "faq"),
+    ]
+    links = []
+    for label, href, key in items:
+        cls = ' class="is-active"' if key == active else ""
+        links.append(f'<a href="{href}"{cls}>{esc(label)}</a>')
+    nav = "".join(links)
+    return f"""
+<header class="hdr" id="top">
+  <div class="hdr-in">
+    <a class="brand" href="{root}" aria-label="{a_esc(BRAND['name'])} 홈">
+      <span class="brand-mark" aria-hidden="true">마</span>
+      <span class="brand-txt"><b>{esc(BRAND['name'])}</b><small>{esc(BRAND['sub'])}</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">{nav}</nav>
+    <a class="phone-chip" href="tel:{TEL}" aria-label="{a_esc(TEL_DISPLAY)}로 전화 걸기">
+      {PHONE_ICON}<span>{esc(TEL_DISPLAY)}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기">
+      <span></span>
+    </button>
+  </div>
+</header>"""
+
+
+def footer(root):
+    return f"""
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <b>{esc(BRAND['name'])}</b>
+      <p>{esc(SITE['footer']['line'])}</p>
+    </div>
+    <ul class="ftr-links">
+      <li><a href="tel:{TEL}">{esc(TEL_DISPLAY)}</a></li>
+      <li><a href="{a_esc(URLS['youtube'])}" target="_blank" rel="noopener">유튜브 {esc(URLS['youtube_handle'])}</a></li>
+      <li><a href="{a_esc(URLS['blog'])}" target="_blank" rel="noopener">블로그 {esc(URLS['blog_handle'])}</a></li>
+    </ul>
+    <p class="copy">{esc(SITE['footer']['copyright'])}</p>
+    <p class="ftr-note">{esc(SITE['disclaimer'])}</p>
+  </div>
+</footer>"""
+
+
+def mobile_bar():
+    return f"""
+<div class="mbar" id="mbar">
+  <a href="tel:{TEL}" aria-label="{a_esc(TEL_DISPLAY)}로 전화 걸기">
+    <span class="m-txt"><span class="m-label">{esc(PHONE['cta'])}</span><span class="m-num">{esc(TEL_DISPLAY)}</span></span>
+    {PHONE_ICON}
+  </a>
+</div>"""
+
+
+def call_button(extra_class=""):
+    return f"""
+    <a class="call-btn {extra_class}" href="tel:{TEL}">
+      <span><span class="cb-label">{esc(PHONE['cta'])}</span><span class="cb-num">{esc(TEL_DISPLAY)}</span></span>
+      <span class="cb-icon" aria-hidden="true">{PHONE_ICON}</span>
+    </a>"""
+
+
+def jsonld(graph):
+    return json.dumps({"@context": "https://schema.org", "@graph": graph},
+                      ensure_ascii=False, indent=2)
+
+
+def person_node():
+    return {
+        "@type": "Person",
+        "@id": f"{BASE}/#person",
+        "name": BRAND["name"],
+        "jobTitle": BRAND["job"],
+        "description": "구들 전기온돌강화마루를 상담하고 시공합니다. 전기판넬·전기필름을 쓰던 현장을 걷어내고 건식 바닥난방으로 바꿔 왔습니다.",
+        "telephone": "+82-10-5544-3902",
+        "url": f"{BASE}/",
+        "image": f"{BASE}/assets/img/og-image.jpg",
+        "knowsAbout": ["전기온돌강화마루", "구들 바닥난방", "건식 난방", "강화마루 시공"],
+        "areaServed": ["경기도 화성시", "경기도 수원시", "대한민국"],
+        "sameAs": [URLS["youtube"], URLS["blog"]],
+    }
+
+
+def service_node():
+    return {
+        "@type": "Service",
+        "@id": f"{BASE}/#service",
+        "serviceType": "전기온돌강화마루 바닥난방 시공",
+        "provider": {"@type": "Person", "name": BRAND["name"], "telephone": "+82-10-5544-3902"},
+        "areaServed": {"@type": "Country", "name": "대한민국"},
+        "description": "기존 바닥을 뜯지 않고 12 mm 덧시공하는 건식 바닥난방. 판넬·필름 철거 후 재시공, 학교·병원·교회·상가·주택 현장.",
+        "availableChannel": {"@type": "ServiceChannel", "servicePhone": "+82-10-5544-3902"},
+    }
+
+
+def product_node():
+    return {
+        "@type": "Product",
+        "@id": f"{BASE}/#product",
+        "name": "구들 전기온돌강화마루 (일체형 mds11 스위트오크)",
+        "brand": {"@type": "Brand", "name": "구들 GOODLE"},
+        "material": "동화자연마루 강화마루(E0 보드)",
+        "width": {"@type": "QuantitativeValue", "value": 380, "unitCode": "MMT"},
+        "depth": {"@type": "QuantitativeValue", "value": 1200, "unitCode": "MMT"},
+        "height": {"@type": "QuantitativeValue", "value": 10, "unitCode": "MMT"},
+        "additionalProperty": [
+            {"@type": "PropertyValue", "name": "소비전력", "value": "90 W"},
+            {"@type": "PropertyValue", "name": "과승방지센서", "value": "ST22 내장(60도 개별 차단)"},
+            {"@type": "PropertyValue", "name": "인증", "value": "KTR 전기안전인증, RRA 전자파 적합성"},
+        ],
+    }
+
+
+def faq_node(items):
+    return {
+        "@type": "FAQPage",
+        "@id": f"{BASE}/#faq",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": item["q"],
+                "acceptedAnswer": {"@type": "Answer", "text": " ".join(item["a"])},
+            }
+            for item in items
+        ],
+    }
+
+
+def video_nodes():
+    out = []
+    for v in SHORTS["items"]:
+        node = {
+            "@type": "VideoObject",
+            "name": f"[{v['site']}] {v['title']}",
+            "description": f"{v['site']} {v['area']} 구들 전기온돌강화마루 시공 현장 쇼츠.",
+            "thumbnailUrl": f"{BASE}/{v['thumb']}",
+            "uploadDate": v["published"] if v.get("published") else UPDATED,
+            "contentUrl": f"https://www.youtube.com/shorts/{v['id']}",
+            "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
+        }
+        out.append(node)
+    return out
+
+
+def breadcrumb_node(page_name, page_path):
+    items = [
+        {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{BASE}/"},
+        {"@type": "ListItem", "position": 2, "name": page_name, "item": f"{BASE}{page_path}"},
+    ]
+    return {"@type": "BreadcrumbList", "itemListElement": items}
+
+
+# ── 섹션 ─────────────────────────────────────────────────────────────────
+def hero_section(root):
+    h = SITE["hero"]
+    lines = " ".join(f"<span>{esc(t)}</span>" for t in h["title"])
+    return f"""
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-txt">
+    <p class="eyebrow">{esc(h['eyebrow'])}</p>
+    <h1 id="hero-title">{lines}</h1>
+    {call_button()}
+    <p class="hero-note">{esc(h['note'])}</p>
+  </div>
+  <figure class="hero-media">
+    <img src="{root}{h['image']}" alt="{a_esc(h['image_alt'])}" width="1440" height="1080" fetchpriority="high" decoding="async">
+    <figcaption>{esc(h['caption'])}</figcaption>
+  </figure>
+</section>"""
+
+
+def features_section():
+    cards = "".join(
+        f'<article class="feat"><span class="num" aria-hidden="true">{i}</span>'
+        f'<h3>{esc(f["title"])}</h3><p>{esc(f["body"])}</p></article>'
+        for i, f in enumerate(SITE["features"], 1)
+    )
+    return f"""
+<section class="sec wrap" id="features" aria-labelledby="features-title">
+  <div class="sec-head"><h2 id="features-title">구들, 이런 점이 다릅니다</h2></div>
+  <div class="features">{cards}</div>
+</section>"""
+
+
+def shorts_section(root):
+    s = SITE["shorts"]
+    cards = ""
+    for v in SHORTS["items"][:6]:
+        cards += f"""
+    <li><a class="short" href="https://www.youtube.com/shorts/{a_esc(v['id'])}" target="_blank" rel="noopener">
+      <div class="short-thumb"><img src="{root}{v['thumb']}" alt="{a_esc(v['site'] + ' ' + v['title'] + ' 시공 쇼츠')}" width="720" height="1280" loading="lazy" decoding="async">
+        <span class="play" aria-hidden="true"></span></div>
+      <h3>{esc(v['title'])}</h3>
+      <p>{esc(v['site'])} · {esc(v['area'])}</p>
+    </a></li>"""
+    return f"""
+<section class="sec shorts-sec" id="shorts" aria-labelledby="shorts-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="shorts-title">{esc(s['title'])}</h2>
+      <p class="sec-sub">{esc(s['sub'])}</p>
+      <a class="more" href="{a_esc(URLS['youtube'])}" target="_blank" rel="noopener">{esc(s['more'])}</a>
+    </div>
+    <ul class="shorts-grid">{cards}
+    </ul>
+  </div>
+</section>"""
+
+
+def case_card(item, root, show_detail_btn=True):
+    c = SITE["cases"]
+    if item.get("image"):
+        media = (f'<img src="{root}{item["image"]}" alt="{a_esc(item["image_alt"])}" '
+                 f'width="1200" height="800" loading="lazy" decoding="async">')
+    else:
+        a, b = COLOR_SWATCH.get(item["color"], ("#CFC6B6", "#A89B87"))
+        media = (f'<div class="swatch" style="--sw-a:{a};--sw-b:{b}"><span>{esc(item["color"])} 견본</span></div>')
+    meta = f'<p class="case-sum">{esc(item["summary"])}</p>'
+    btn = ""
+    if show_detail_btn:
+        btn = f'<button class="case-open" type="button" data-slug="{a_esc(item["slug"])}">자세히 보기</button>'
+    return f"""
+    <article class="case-card" data-facility="{a_esc(item['facility'])}" data-region="{a_esc(item['region_group'])}"
+             data-color="{a_esc(item['color'])}" data-slug="{a_esc(item['slug'])}">
+      <div class="case-media">
+        {media}
+        <span class="case-chip">{esc(item['facility'])}</span>
+      </div>
+      <div class="case-body">
+        <h3>{esc(item['title'])}</h3>
+        {meta}
+        <div class="case-meta">
+          <span>{esc(item['region'])}</span><span>{esc(item['scale'])}</span><span>{esc(item['color'])}</span>
+        </div>
+        {btn}
+      </div>
+    </article>"""
+
+
+def recent_cases(root):
+    c = SITE["cases"]
+    featured = [x for x in CASES if x.get("featured")][:3]
+    cards = "".join(case_card(x, root) for x in featured)
+    return f"""
+<section class="sec wrap" id="cases" aria-labelledby="cases-title">
+  <div class="sec-head">
+    <h2 id="cases-title">{esc(c['title'])}</h2>
+    <p class="sec-sub">{esc(c['sub'])}</p>
+    <a class="more" href="{root}cases/">{esc(c['more'])}</a>
+  </div>
+  <div class="cases-grid">{cards}
+  </div>
+</section>"""
+
+
+def places_section():
+    p = SITE["places"]
+    items = "".join(
+        f'<li class="place"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+        f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{PLACE_ICONS.get(i["icon"], "")}</svg>'
+        f'<span>{esc(i["label"])}</span></li>'
+        for i in p["items"]
+    )
+    return f"""
+<section class="sec wrap" id="places" aria-labelledby="places-title">
+  <div class="sec-head">
+    <h2 id="places-title">{esc(p['title'])}</h2>
+    <p class="sec-sub">{esc(p['sub'])}</p>
+  </div>
+  <ul class="places">{items}</ul>
+</section>"""
+
+
+def faq_accordion(items, root, with_category=False, start_id=0):
+    out = ""
+    for n, item in enumerate(items, start_id + 1):
+        cat = f'<span class="acc-cat">{esc(item["category"])}</span>' if with_category else ""
+        body = "".join(f"<p>{esc(p)}</p>" for p in item["a"])
+        out += f"""
+    <div class="acc-item" data-category="{a_esc(item['category'])}">
+      <h3 class="acc-h"><button class="acc-btn" type="button" id="faq-b-{n}" aria-expanded="false" aria-controls="faq-p-{n}">
+        <span class="acc-q">{esc(item['q'])}</span>{cat}
+        <span class="acc-ico" aria-hidden="true"></span>
+      </button></h3>
+      <div class="acc-panel" id="faq-p-{n}" role="region" aria-labelledby="faq-b-{n}" hidden>{body}</div>
+    </div>"""
+    return f'<div class="acc" id="faq-acc">{out}\n  </div>'
+
+
+def faq_home_section(root):
+    ids = SITE["faq_home"]
+    items = [x for i in ids for x in FAQ_ITEMS if x["id"] == i]
+    return f"""
+<section class="sec wrap" id="faq" aria-labelledby="faq-title">
+  <div class="sec-head">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <p class="sec-sub">전기료 · 화재 · 시공 · 철거 · A/S</p>
+    <a class="more" href="{root}faq/">20문항 전체 보기</a>
+  </div>
+  {faq_accordion(items, root, start_id=100)}
+</section>"""
+
+
+def electricity_section():
+    e = SITE["electricity"]
+    rows = ""
+    for r in e["rows"]:
+        pct = int(round(r["ratio"] * 100))
+        rows += f"""
+      <div class="elec-row">
+        <span class="lbl">{esc(r['label'])}</span>
+        <p class="val">{esc(r['value'])}</p>
+        <p class="sub2">{esc(r['base_fee'])} · {esc(r['rate'])}</p>
+        <div class="bar" role="img" aria-label="{a_esc(r['label'] + ' ' + r['value'] + ' (최대 대비 ' + str(pct) + '%)')}"><i style="width:{pct}%"></i></div>
+      </div>"""
+    return f"""
+<section class="sec wrap" id="electricity" aria-labelledby="elec-title">
+  <div class="elec">
+    <h2 id="elec-title">{esc(e['title'])}</h2>
+    <p class="elec-sub">{esc(e['sub'])}</p>
+    <div class="elec-rows">{rows}
+    </div>
+    <p class="note">{esc(e['note'])}</p>
+  </div>
+</section>"""
+
+
+def contact_section():
+    c = SITE["contact"]
+    return f"""
+<section class="contact wrap" id="contact" aria-labelledby="contact-title">
+  <div class="contact-box">
+    <div class="contact-txt">
+      <h2 id="contact-title">{esc(c['title'])}</h2>
+      <p>{esc(c['sub'])}</p>
+    </div>
+    <a class="phone-big" href="tel:{TEL}" aria-label="{a_esc(TEL_DISPLAY)}로 전화 걸기">{esc(TEL_DISPLAY)}</a>
+  </div>
+</section>"""
+
+
+def case_dialog_assets(root):
+    """사례 상세 모달 + 모달이 읽을 데이터(홈·사례 페이지 공통)."""
+    keys = ("slug", "title", "facility", "region", "scale", "color", "date", "summary", "detail", "photos", "video")
+    data = [{k: c.get(k) for k in keys} for c in CASES]
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return f"""
+<dialog class="case-dialog" id="case-dialog" aria-labelledby="dlg-title"
+        data-root="{root}" data-tel="{TEL}" data-tel-text="{a_esc(TEL_DISPLAY)}">
+  <div class="dlg-head"><button class="dlg-close" type="button" aria-label="닫기">×</button></div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+<script type="application/json" id="case-data">{payload}</script>"""
+
+
+# ── 페이지 셸 ────────────────────────────────────────────────────────────
+def shell(seo, path, root, active, content, graph, og_extra=""):
+    url = BASE + path
+    pre = ' fetchpriority="high"' if active == "home" else ""
+    og = f"""<meta property="og:type" content="website">
+<meta property="og:site_name" content="{a_esc(BRAND['name'])}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{a_esc(seo['og_title'])}">
+<meta property="og:description" content="{a_esc(seo['description'])}">
+<meta property="og:url" content="{a_esc(url)}">
+<meta property="og:image" content="{BASE}/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{a_esc(BRAND['name'] + ' — 바닥난방공사, 한 번에 제대로')}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{a_esc(seo['og_title'])}">
+<meta name="twitter:description" content="{a_esc(seo['description'])}">
+<meta name="twitter:image" content="{BASE}/assets/img/og-image.jpg">{og_extra}"""
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(seo['title'])}</title>
+<meta name="description" content="{a_esc(seo['description'])}">
+<link rel="canonical" href="{a_esc(url)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="{a_esc(BRAND['name'])}">
+<meta name="theme-color" content="#194B38">
+<meta name="format-detection" content="telephone=no">
+{og}
+<link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}assets/img/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="{root}{SITE['hero']['image']}"{pre}>
+<link rel="stylesheet" href="{root}assets/css/style.css">
+<script type="application/ld+json">
+{jsonld(graph)}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+{header(active, root)}
+<main id="main">
+{content}
+</main>
+{footer(root)}
+{mobile_bar()}
+<script src="{root}assets/js/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+# ── 홈 ───────────────────────────────────────────────────────────────────
+def build_home():
+    seo = SITE["seo"]["home"]
+    ROOTDIR = './'
+    content = f"""
+{hero_section('./')}
+{features_section()}
+{shorts_section('./')}
+{recent_cases('./')}
+{places_section()}
+{faq_home_section('./')}
+{electricity_section()}
+{contact_section()}
+{case_dialog_assets(ROOTDIR)}"""
+    graph = [
+        {"@type": "WebSite", "@id": f"{BASE}/#website", "url": f"{BASE}/",
+         "name": BRAND["name"], "inLanguage": "ko-KR"},
+        person_node(),
+        service_node(),
+        product_node(),
+        faq_node([x for i in SITE["faq_home"] for x in FAQ_ITEMS if x["id"] == i]),
+        *video_nodes(),
+        breadcrumb_node("홈", "/"),
+    ]
+    html_out = shell(seo, "/", "./", "home", content, graph)
+    (ROOT / "index.html").write_text(html_out, encoding="utf-8")
+    print("index.html", len(html_out), "bytes")
+
+
+# ── 시공사례 ─────────────────────────────────────────────────────────────
+def build_cases():
+    seo = SITE["seo"]["cases"]
+    c = SITE["cases"]
+    facilities = sorted({x["facility"] for x in CASES}, key=lambda s: s)
+    regions = ["서울", "경기", "충남", "강원", "경남", "부산", "울산"]
+    regions = [r for r in regions if any(x["region_group"] == r for x in CASES)]
+    colors = ["스위트오크", "오크스트립", "그레이쏘컷", "내추럴오크"]
+
+    def opts(values):
+        return "".join(f'<option value="{a_esc(v)}">{esc(v)}</option>' for v in values)
+
+    cards = "".join(case_card(x, "../") for x in CASES)
+    ROOTDIR = '../'
+    content = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치"><a href="../">홈</a><span>시공사례</span></nav>
+  <div class="page-head">
+    <h1>시공사례</h1>
+    <p class="lead">{esc(c['page_lead'])}</p>
+  </div>
+</div>
+
+<section class="sec wrap" aria-labelledby="cases-list-title">
+  <h2 class="sr-only" id="cases-list-title">시공사례 목록</h2>
+  <div class="filters">
+    <div class="filter-field">
+      <label for="f-facility">시설</label>
+      <span class="select-wrap"><select id="f-facility"><option value="">전체</option>{opts(facilities)}</select></span>
+    </div>
+    <div class="filter-field">
+      <label for="f-region">지역</label>
+      <span class="select-wrap"><select id="f-region"><option value="">전체</option>{opts(regions)}</select></span>
+    </div>
+    <div class="filter-field">
+      <label for="f-color">색상</label>
+      <span class="select-wrap"><select id="f-color"><option value="">전체</option>{opts(colors)}</select></span>
+    </div>
+    <button class="btn-reset" type="button" id="f-reset">필터 초기화</button>
+    <p class="filter-count" id="f-count" aria-live="polite">전체 <b>{len(CASES)}</b>건</p>
+  </div>
+  <div class="cases-grid" id="case-grid">{cards}
+  </div>
+  <p class="empty" id="case-empty" hidden>조건에 맞는 사례가 없습니다. 다른 조건을 골라 보시거나 전화로 물어보세요.</p>
+</section>
+
+<section class="sec wrap" aria-label="사례 문의">
+  <div class="elec">
+    <h2>보고 싶은 현장이 있으신가요</h2>
+    <p class="elec-sub">현장 사진과 평면을 통화로 알려 주시면, 비슷한 사례를 찾아 설명해 드립니다. 통화 가능 {esc(PHONE['hours'])}</p>
+    {call_button()}
+  </div>
+</section>
+
+{contact_section()}
+{case_dialog_assets(ROOTDIR)}"""
+
+    graph = [
+        person_node(),
+        service_node(),
+        product_node(),
+        breadcrumb_node("시공사례", "/cases/"),
+    ]
+    html_out = shell(seo, "/cases/", "../", "cases", content, graph)
+    (ROOT / "cases").mkdir(exist_ok=True)
+    (ROOT / "cases" / "index.html").write_text(html_out, encoding="utf-8")
+    print("cases/index.html", len(html_out), "bytes")
+
+
+# ── FAQ ──────────────────────────────────────────────────────────────────
+def build_faq():
+    seo = SITE["seo"]["faq"]
+    cats = FAQ["categories"]
+    chips = f'<button class="chip-btn" type="button" data-cat="" aria-pressed="true">전체 <span>{len(FAQ_ITEMS)}</span></button>'
+    for cat in cats:
+        n = sum(1 for x in FAQ_ITEMS if x["category"] == cat)
+        chips += f'<button class="chip-btn" type="button" data-cat="{a_esc(cat)}" aria-pressed="false">{esc(cat)} <span>{n}</span></button>'
+
+    spec = SITE["spec"]
+    spec_head = "".join(f"<th scope=\"col\">{esc(x)}</th>" for x in spec["columns"])
+    def spec_row(r):
+        cells = ""
+        for i, v in enumerate(r):
+            cls = ' class="num"' if i >= 2 else ""
+            cells += f"<td{cls}>{esc(v)}</td>"
+        return f"<tr>{cells}</tr>"
+
+    spec_rows = "".join(spec_row(r) for r in spec["rows"])
+    certs = SITE["certs"]
+    cert_head = "".join(f"<th scope=\"col\">{esc(x)}</th>" for x in certs["columns"])
+    cert_rows = "".join("<tr>" + "".join(f"<td>{esc(v)}</td>" for v in r) + "</tr>" for r in certs["rows"])
+    safety = SITE["safety"]
+    safety_rows = "".join(
+        f'<div class="safety-item"><span class="stage">{esc(r["stage"])}</span>'
+        f'<div><p class="what">{esc(r["what"])}</p><p class="how">{esc(r["how"])}</p></div></div>'
+        for r in safety["rows"]
+    )
+    proc = SITE["process"]
+    proc_cols = "".join(
+        f'<div class="process-col"><h3>{esc(g["name"])}</h3><ol>' +
+        "".join(f"<li>{esc(s)}</li>" for s in g["steps"]) + "</ol></div>"
+        for g in proc["groups"]
+    )
+    cmp_ = SITE["compare"]
+    cmp_head = "".join(f"<th scope=\"col\">{esc(x)}</th>" for x in cmp_["columns"])
+    cmp_rows = "".join("<tr>" + "".join(f"<td>{esc(v)}</td>" for v in r) + "</tr>" for r in cmp_["rows"])
+
+    content = f"""
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치"><a href="../">홈</a><span>자주 묻는 질문</span></nav>
+  <div class="page-head">
+    <h1>자주 묻는 질문</h1>
+    <p class="lead">전기요금, 화재 걱정, 시공 기간, 철거 여부, A/S까지 20문항입니다. 통화 전에 궁금한 것을 먼저 확인하시고, 더 자세한 것은 전화로 물어보세요.</p>
+  </div>
+</div>
+
+<section class="sec wrap" aria-labelledby="faq-list-title">
+  <h2 class="sr-only" id="faq-list-title">자주 묻는 질문 20문항</h2>
+  <div class="faq-tools">
+    <div class="faq-chips" id="faq-chips">{chips}</div>
+    <div class="search-field">
+      {GLASS_ICON}
+      <label class="sr-only" for="faq-search">질문 검색</label>
+      <input id="faq-search" type="search" placeholder="검색 (예: 전기요금, 철거)" autocomplete="off">
+    </div>
+  </div>
+  {faq_accordion(FAQ_ITEMS, '../', with_category=True)}
+  <p class="empty" id="faq-empty" hidden>검색 결과가 없습니다. 다른 말로 찾아보시거나 전화로 물어보세요.</p>
+</section>
+
+<section class="sec wrap" aria-label="구들 제품 정보">
+  <div class="info-block" style="margin-top:0">
+    <h2>{esc(spec['title'])}</h2>
+    <p class="lead">{esc(spec['lead'])}</p>
+    <div class="table-wrap">
+      <table class="data"><thead><tr>{spec_head}</tr></thead><tbody>{spec_rows}</tbody></table>
+    </div>
+    <p class="table-note">{esc(spec['material'])}</p>
+  </div>
+
+  <div class="info-block">
+    <h2>{esc(certs['title'])}</h2>
+    <div class="table-wrap">
+      <table class="data"><thead><tr>{cert_head}</tr></thead><tbody>{cert_rows}</tbody></table>
+    </div>
+    <p class="table-note">인증서 원본은 상담할 때 보여 드립니다.</p>
+  </div>
+
+  <div class="info-block">
+    <h2>{esc(safety['title'])}</h2>
+    <div class="safety-list">{safety_rows}</div>
+  </div>
+
+  <div class="info-block">
+    <h2>{esc(proc['title'])}</h2>
+    <p class="lead">{esc(proc['lead'])}</p>
+    <div class="process-grid">{proc_cols}</div>
+    <p class="table-note">{esc(proc['handover'])}</p>
+  </div>
+
+  <div class="info-block">
+    <h2>{esc(cmp_['title'])}</h2>
+    <div class="table-wrap">
+      <table class="data"><thead><tr>{cmp_head}</tr></thead><tbody>{cmp_rows}</tbody></table>
+    </div>
+    <p class="table-note">카탈로그 비교표 기준입니다. 현장 조건에 따라 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+{contact_section()}"""
+
+    graph = [
+        person_node(),
+        service_node(),
+        product_node(),
+        faq_node(FAQ_ITEMS),
+        breadcrumb_node("자주 묻는 질문", "/faq/"),
+    ]
+    html_out = shell(seo, "/faq/", "../", "faq", content, graph)
+    (ROOT / "faq").mkdir(exist_ok=True)
+    (ROOT / "faq" / "index.html").write_text(html_out, encoding="utf-8")
+    print("faq/index.html", len(html_out), "bytes")
+
+
+# ── 검색·AI 크롤러용 파일 ────────────────────────────────────────────────
+def build_static():
+    robots = f"""User-agent: *
+Allow: /
+
+# AI 검색·LLM 크롤러도 막지 않습니다 (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
+Sitemap: {BASE}/sitemap.xml
+"""
+    (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
+
+    urls = [
+        ("/", "1.0"),
+        ("/cases/", "0.8"),
+        ("/faq/", "0.8"),
+    ]
+    entries = "\n".join(
+        f"""  <url>
+    <loc>{BASE}{p}</loc>
+    <lastmod>{UPDATED}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>{pr}</priority>
+  </url>"""
+        for p, pr in urls
+    )
+    sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{entries}
+</urlset>
+"""
+    (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+    llms = f"""# {BRAND['name']}
+
+> 구들 전기온돌강화마루를 상담·시공하는 개인 전문가의 안내 페이지입니다. 기존 바닥을 뜯지 않고 12 mm 덧시공하는 건식 바닥난방이며, 전기판넬·전기필름을 쓰던 현장을 걷어내고 바꿔 왔습니다.
+
+## 핵심 정보
+- 연락: {TEL_DISPLAY} (전화만 받습니다. 통화 가능 {PHONE['hours']})
+- 시공 지역: 대한민국 전국 (경기도 화성·수원 인접)
+- 제품: 구들 전기온돌강화마루 4종 (mds11 스위트오크, mdo12 오크스트립, mdg13 그레이쏘컷, mdn14 내추럴오크)
+- 바닥 높이: 마루 10 mm + 단열 2 mm = 12 mm
+- 안전: 마루별 ST22 센서(60 ℃ 개별 차단) + OTPS 조절기(60 ℃ 전체 차단) 2중 구조
+- 보증: 제조사 기준 2년, 시공계약서 100% 작성·보관, 1.5억 원 하자보증
+- 인증: KTR 전기안전인증, RRA 전자파 적합성, ST22 KTL/UL, 강화마루 친환경건축자재(HB)
+- 전기료 참고(5평·28 ℃·하루 8시간): 가정용 누진 89,500원 / 상가 일반용 저압 47,300원 / 산업용 저압 42,400원 (2026년 12월 게시 단가)
+
+## 페이지
+- [홈]({BASE}/): 히어로, 구들 3특징, 쇼츠, 최근 시공사례, 적용 공간, FAQ 5문항, 5평 전기료 표
+- [시공사례]({BASE}/cases/): {len(CASES)}건. 시설·지역·색상 필터
+- [자주 묻는 질문]({BASE}/faq/): 20문항 + 제품 제원·인증·시공 13단계·비교표
+
+## 영상
+- 유튜브 {URLS['youtube_handle']}: {URLS['youtube']}
+
+## 블로그
+- 네이버 블로그 {URLS['blog_handle']}: {URLS['blog']}
+
+## 작성·확인
+- 작성: {BRAND['name']} · 최종 확인: {UPDATED} · 근거: KTR 인증서, 시공 실적
+"""
+    (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
+    print("robots.txt / sitemap.xml / llms.txt")
+
+
+def main():
+    build_home()
+    build_cases()
+    build_faq()
+    build_static()
+
+
+if __name__ == "__main__":
+    main()

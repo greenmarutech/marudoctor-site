@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# AI 검색·LLM 크롤러도 막지 않습니다 (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
+Sitemap: https://marudoctor.pages.dev/sitemap.xml

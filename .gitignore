@@ -1,0 +1,22 @@
+# OS / 편집기 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# 파이썬 캐시
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 환경 변수·비밀값
+.env
+.env.*
+
+# 빌드·검증 중 생기는 임시 폴더
+scratch/
+*.log
+
+# 썸네일 원본(내려받기 가능) — tools/fetch_shorts.sh 로 다시 받습니다
+tools/src/shorts/_src_*.jpg

@@ -1,0 +1,39 @@
+{
+  "_readme": "홈에 거는 유튜브 쇼츠 목록입니다. 새 쇼츠는 items 맨 위에 한 줄 추가하고, 6개를 넘으면 아래에서 지우면 됩니다. `id`는 유튜브 주소 youtube.com/shorts/{id}의 그 값입니다.",
+  "channel": "https://www.youtube.com/@goodle119",
+  "channel_id": "UCcO7aDqhzR9lBHsCPqwfu8Q",
+  "items": [
+    {
+      "id": "mt3ZgPYQJS0",
+      "title": "은적당 13평 바닥난방공사",
+      "site": "천안 광덕사",
+      "area": "13평",
+      "published": "2026-12-08",
+      "thumb": "assets/img/shorts/mt3ZgPYQJS0.webp"
+    },
+    {
+      "id": "rANbf4YwblY",
+      "title": "요가원 12평 바닥난방공사",
+      "site": "창원 요가원",
+      "area": "12평",
+      "published": "2026-11-28",
+      "thumb": "assets/img/shorts/rANbf4YwblY.webp"
+    },
+    {
+      "id": "hMcGVmzBFmI",
+      "title": "돌봄교실 20평 전체 시공",
+      "site": "가평 마장초등학교",
+      "area": "20평",
+      "published": "2026-11-27",
+      "thumb": "assets/img/shorts/hMcGVmzBFmI.webp"
+    },
+    {
+      "id": "kJouapW4CTc",
+      "title": "사무실 5.2평 부분 시공",
+      "site": "파주 출판사",
+      "area": "5.2평",
+      "published": "2026-11-26",
+      "thumb": "assets/img/shorts/kJouapW4CTc.webp"
+    }
+  ]
+}
