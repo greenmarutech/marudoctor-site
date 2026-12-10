@@ -449,12 +449,13 @@ def electricity_section():
 
 def contact_section():
     c = SITE["contact"]
+    sub = c.get("sub", "").strip()
+    sub_html = f"\n      <p>{esc(sub)}</p>" if sub else ""
     return f"""
 <section class="contact wrap" id="contact" aria-labelledby="contact-title">
   <div class="contact-box">
     <div class="contact-txt">
-      <h2 id="contact-title">{esc(c['title'])}</h2>
-      <p>{esc(c['sub'])}</p>
+      <h2 id="contact-title">{esc(c['title'])}</h2>{sub_html}
     </div>
     <a class="phone-big" href="tel:{TEL}" aria-label="{a_esc(TEL_DISPLAY)}로 전화 걸기">{esc(TEL_DISPLAY)}</a>
   </div>
