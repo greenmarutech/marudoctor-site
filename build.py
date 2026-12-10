@@ -35,6 +35,18 @@ BRAND = SITE["brand"]
 URLS = SITE["urls"]
 UPDATED = "2026-12-10"
 
+
+def _asset_version():
+    """CSS·JS를 고칠 때마다 주소가 바뀌도록 짧은 해시를 붙인다(브라우저 캐시 무력화)."""
+    import hashlib
+    h = hashlib.sha1()
+    for rel in ("assets/css/style.css", "assets/js/app.js"):
+        h.update((ROOT / rel).read_bytes())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = _asset_version()
+
 # 가격·문의는 전화 하나. 문자·폼·회사 정보 링크는 만들지 않는다.
 TEL = PHONE["tel"]
 TEL_DISPLAY = PHONE["display"]
@@ -464,7 +476,7 @@ def shell(seo, path, root, active, content, graph, og_extra=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(seo['title'])}</title>
+<title>{esc(seo['title'].replace('{count}', str(len(CASES))))}</title>
 <meta name="description" content="{a_esc(seo['description'])}">
 <link rel="canonical" href="{a_esc(url)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -477,7 +489,7 @@ def shell(seo, path, root, active, content, graph, og_extra=""):
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="{root}{SITE['hero']['image']}"{pre}>
-<link rel="stylesheet" href="{root}assets/css/style.css">
+<link rel="stylesheet" href="{root}assets/css/style.css?v={ASSET_V}">
 <script type="application/ld+json">
 {jsonld(graph)}
 </script>
@@ -490,7 +502,7 @@ def shell(seo, path, root, active, content, graph, og_extra=""):
 </main>
 {footer(root)}
 {mobile_bar()}
-<script src="{root}assets/js/app.js" defer></script>
+<script src="{root}assets/js/app.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
