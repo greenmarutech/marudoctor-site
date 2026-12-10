@@ -15,10 +15,26 @@
       "image": "assets/img/case-cheonan-gwangdeoksa.webp",
       "image_alt": "천안 광덕사 은적당 건물 외경",
       "photos": [
-        { "src": "assets/img/gwangdeoksa/before.webp", "alt": "시공 전 은적당 바닥", "caption": "시공 전" },
-        { "src": "assets/img/gwangdeoksa/process.webp", "alt": "은나노 단열재와 배선 포설", "caption": "단열·배선" },
-        { "src": "assets/img/gwangdeoksa/done.webp", "alt": "내추럴오크로 마감한 은적당 바닥", "caption": "시공 후" },
-        { "src": "assets/img/gwangdeoksa/thermal.webp", "alt": "열화상 카메라로 확인한 바닥 발열", "caption": "열화상 검측" }
+        {
+          "src": "assets/img/gwangdeoksa/before.webp",
+          "alt": "시공 전 은적당 바닥",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/gwangdeoksa/process.webp",
+          "alt": "은나노 단열재와 배선 포설",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/gwangdeoksa/done.webp",
+          "alt": "내추럴오크로 마감한 은적당 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/gwangdeoksa/thermal.webp",
+          "alt": "열화상 카메라로 확인한 바닥 발열",
+          "caption": "열화상 검측"
+        }
       ],
       "detail": {
         "현장 조건": "천안 광덕사 은적당 13평 3개실. 살림(집기)이 그대로 있는 상태였습니다.",
@@ -42,9 +58,21 @@
       "image": "assets/img/case-ulsan-office.webp",
       "image_alt": "내추럴오크로 시공을 마친 울산 공장 사무실",
       "photos": [
-        { "src": "assets/img/ulsan/before.webp", "alt": "시공 전 콘크리트 바닥의 공장 사무실", "caption": "시공 전" },
-        { "src": "assets/img/ulsan/prep.webp", "alt": "은나노 단열재 포설과 온도센서 배선", "caption": "단열·배선" },
-        { "src": "assets/img/ulsan/done.webp", "alt": "시공 후 공장 사무실 바닥", "caption": "시공 후" }
+        {
+          "src": "assets/img/ulsan/before.webp",
+          "alt": "시공 전 콘크리트 바닥의 공장 사무실",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/ulsan/prep.webp",
+          "alt": "은나노 단열재 포설과 온도센서 배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/ulsan/done.webp",
+          "alt": "시공 후 공장 사무실 바닥",
+          "caption": "시공 후"
+        }
       ],
       "detail": {
         "현장 조건": "울산 공장 사무실 7평. 문 하나를 사이에 두고 작업장과 붙어 있어 겨울에 찬 공기가 들어오는 자리였습니다.",
@@ -64,9 +92,30 @@
       "date": "",
       "featured": true,
       "summary": "상담·대기·진료실 14실을 5차에 나눠 시공했습니다. 난방이 필요한 진료실은 구들, 복도·접수처는 일반 강화마루로 맞췄습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/asan-rehab-hospital/thumb.webp",
+      "image_alt": "오크스트립으로 마감한 상담실",
+      "photos": [
+        {
+          "src": "assets/img/cases/asan-rehab-hospital/01.webp",
+          "alt": "오크스트립으로 마감한 상담실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/asan-rehab-hospital/02.webp",
+          "alt": "진료실 바닥 시공 모습",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/asan-rehab-hospital/03.webp",
+          "alt": "벽 몰딩 마감 작업",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/asan-rehab-hospital/04.webp",
+          "alt": "열화상으로 확인한 진료실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {
         "현장 조건": "병원 상담실·대기실·진료실 14실을 5차로 나눠 진행했습니다.",
         "방법": "난방이 필요한 방은 구들 전기온돌강화마루, 복도·접수처는 일반 강화마루로 시공해 공간 사이 이질감을 줄였습니다."
@@ -84,9 +133,30 @@
       "date": "",
       "featured": false,
       "summary": "기숙사와 천장관 122실을 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/karts-dormitory/thumb.webp",
+      "image_alt": "내추럴오크로 마감한 기숙사 실",
+      "photos": [
+        {
+          "src": "assets/img/cases/karts-dormitory/01.webp",
+          "alt": "내추럴오크로 마감한 기숙사 실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/karts-dormitory/02.webp",
+          "alt": "기숙사 복도 바닥 시공 현장",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/karts-dormitory/03.webp",
+          "alt": "열화상으로 확인한 기숙사 바닥 발열",
+          "caption": "열화상 검측"
+        },
+        {
+          "src": "assets/img/cases/karts-dormitory/04.webp",
+          "alt": "한국예술종합대학교 천장관 건물 외경",
+          "caption": "현장 외경"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -101,9 +171,30 @@
       "date": "",
       "featured": false,
       "summary": "어린이집 17실에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/mohaf-childcare/thumb.webp",
+      "image_alt": "오크스트립으로 마감한 어린이집 보육실",
+      "photos": [
+        {
+          "src": "assets/img/cases/mohaf-childcare/01.webp",
+          "alt": "오크스트립으로 마감한 어린이집 보육실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/mohaf-childcare/02.webp",
+          "alt": "어린이집 복도 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/mohaf-childcare/03.webp",
+          "alt": "열화상으로 확인한 보육실 바닥 발열",
+          "caption": "열화상 검측"
+        },
+        {
+          "src": "assets/img/cases/mohaf-childcare/04.webp",
+          "alt": "부산 동구 해양수산부 어린이집 건물",
+          "caption": "현장 외경"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -118,9 +209,30 @@
       "date": "",
       "featured": false,
       "summary": "객실 41실에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/yeongwol-hotel/thumb.webp",
+      "image_alt": "그레이쏘컷으로 마감한 호텔 객실",
+      "photos": [
+        {
+          "src": "assets/img/cases/yeongwol-hotel/01.webp",
+          "alt": "그레이쏘컷으로 마감한 호텔 객실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/yeongwol-hotel/02.webp",
+          "alt": "객실 바닥 단열재와 배선 포설",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/yeongwol-hotel/03.webp",
+          "alt": "열화상으로 확인한 객실 바닥 발열",
+          "caption": "열화상 검측"
+        },
+        {
+          "src": "assets/img/cases/yeongwol-hotel/04.webp",
+          "alt": "야간에 촬영한 영월 어라연호텔 외경",
+          "caption": "현장 외경"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -135,9 +247,30 @@
       "date": "",
       "featured": false,
       "summary": "돌봄교실과 1학년 교실 9곳을 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/icheon-school/thumb.webp",
+      "image_alt": "내추럴오크로 마감한 교실 바닥",
+      "photos": [
+        {
+          "src": "assets/img/cases/icheon-school/01.webp",
+          "alt": "내추럴오크로 마감한 교실 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/icheon-school/02.webp",
+          "alt": "교실 바닥 마루 시공 작업",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/icheon-school/03.webp",
+          "alt": "열화상으로 확인한 교실 바닥 발열",
+          "caption": "열화상 검측"
+        },
+        {
+          "src": "assets/img/cases/icheon-school/04.webp",
+          "alt": "책상과 수납장을 제자리에 둔 교실",
+          "caption": "시공 후"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -152,9 +285,30 @@
       "date": "",
       "featured": false,
       "summary": "지식산업센터 3실에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/dongtan-w-space/thumb.webp",
+      "image_alt": "그레이쏘컷으로 마감한 사무실 복도",
+      "photos": [
+        {
+          "src": "assets/img/cases/dongtan-w-space/01.webp",
+          "alt": "그레이쏘컷으로 마감한 사무실 복도",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/dongtan-w-space/02.webp",
+          "alt": "바닥에 단열재를 깐 사무실",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/dongtan-w-space/03.webp",
+          "alt": "마루 자재를 반입한 현장",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/dongtan-w-space/04.webp",
+          "alt": "열화상으로 확인한 사무실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -169,9 +323,30 @@
       "date": "",
       "featured": false,
       "summary": "교실 2곳에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/bucheon-school/thumb.webp",
+      "image_alt": "내추럴오크로 마감한 교실",
+      "photos": [
+        {
+          "src": "assets/img/cases/bucheon-school/01.webp",
+          "alt": "내추럴오크로 마감한 교실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/bucheon-school/02.webp",
+          "alt": "교실 안쪽 놀이 공간 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/bucheon-school/03.webp",
+          "alt": "단열재를 깔고 마루를 맞추는 작업",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/bucheon-school/04.webp",
+          "alt": "열화상으로 확인한 교실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -186,9 +361,30 @@
       "date": "",
       "featured": false,
       "summary": "127평 대예배실을 2차로 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/gangdong-church/thumb.webp",
+      "image_alt": "내추럴오크로 마감한 대예배실",
+      "photos": [
+        {
+          "src": "assets/img/cases/gangdong-church/01.webp",
+          "alt": "내추럴오크로 마감한 대예배실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/gangdong-church/02.webp",
+          "alt": "예배실 중앙 통로 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/gangdong-church/03.webp",
+          "alt": "의자를 옮기고 바닥을 시공하는 현장",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/gangdong-church/04.webp",
+          "alt": "열화상으로 확인한 예배실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -203,9 +399,30 @@
       "date": "",
       "featured": false,
       "summary": "기존 전기필름을 철거한 뒤 재시공했습니다. 폐기물 처리비를 견적에 포함해 안내했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/gwangmyeong-library/thumb.webp",
+      "image_alt": "스위트오크로 마감한 도서관 바닥",
+      "photos": [
+        {
+          "src": "assets/img/cases/gwangmyeong-library/01.webp",
+          "alt": "스위트오크로 마감한 도서관 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/gwangmyeong-library/02.webp",
+          "alt": "서가 사이 통로 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/gwangmyeong-library/03.webp",
+          "alt": "기존 전기필름을 걷어낸 바닥",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/gwangmyeong-library/04.webp",
+          "alt": "열화상으로 확인한 도서관 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {
         "현장 조건": "기존에 전기필름 난방을 쓰던 도서관이었습니다.",
         "방법": "필름을 철거하고 바닥을 정리한 뒤 구들로 재시공했습니다. 철거 폐기물 처리비는 견적에 포함했습니다."
@@ -223,9 +440,30 @@
       "date": "",
       "featured": false,
       "summary": "필라테스·요가원 바닥에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/seongnam-yoga/thumb.webp",
+      "image_alt": "스위트오크로 마감한 필라테스 스튜디오",
+      "photos": [
+        {
+          "src": "assets/img/cases/seongnam-yoga/01.webp",
+          "alt": "스위트오크로 마감한 필라테스 스튜디오",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/seongnam-yoga/02.webp",
+          "alt": "필라테스 기구가 놓인 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/seongnam-yoga/03.webp",
+          "alt": "요가원 상담 공간 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/seongnam-yoga/04.webp",
+          "alt": "열화상으로 확인한 스튜디오 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -240,9 +478,30 @@
       "date": "",
       "featured": false,
       "summary": "12평 요가원 바닥에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/changwon-yoga/thumb.webp",
+      "image_alt": "내추럴오크로 마감한 요가원",
+      "photos": [
+        {
+          "src": "assets/img/cases/changwon-yoga/01.webp",
+          "alt": "내추럴오크로 마감한 요가원",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/changwon-yoga/02.webp",
+          "alt": "요가원 수업 공간 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/changwon-yoga/03.webp",
+          "alt": "요가원 바닥 마루 시공 작업",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/changwon-yoga/04.webp",
+          "alt": "열화상으로 확인한 요가원 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": "rANbf4YwblY"
     },
@@ -257,9 +516,30 @@
       "date": "",
       "featured": false,
       "summary": "전원주택·단독주택·상가주택 2실에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/yangpyeong-house/thumb.webp",
+      "image_alt": "계단과 이어지는 전원주택 거실 바닥",
+      "photos": [
+        {
+          "src": "assets/img/cases/yangpyeong-house/01.webp",
+          "alt": "계단과 이어지는 전원주택 거실 바닥",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/yangpyeong-house/02.webp",
+          "alt": "그레이쏘컷으로 마감한 거실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/yangpyeong-house/03.webp",
+          "alt": "벽면에 설치한 구들 조절기",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/yangpyeong-house/04.webp",
+          "alt": "열화상으로 확인한 거실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -274,9 +554,30 @@
       "date": "",
       "featured": false,
       "summary": "소예배실에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/gwanak-church/thumb.webp",
+      "image_alt": "스위트오크로 마감한 소예배실",
+      "photos": [
+        {
+          "src": "assets/img/cases/gwanak-church/01.webp",
+          "alt": "스위트오크로 마감한 소예배실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/gwanak-church/02.webp",
+          "alt": "예배실 바닥 시공 중인 모습",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/gwanak-church/03.webp",
+          "alt": "조절기와 배선 연결 상태",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/gwanak-church/04.webp",
+          "alt": "열화상으로 확인한 소예배실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -291,9 +592,30 @@
       "date": "",
       "featured": false,
       "summary": "119안전센터에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/nowon-119-safety/thumb.webp",
+      "image_alt": "오크스트립으로 마감한 휴게실",
+      "photos": [
+        {
+          "src": "assets/img/cases/nowon-119-safety/01.webp",
+          "alt": "오크스트립으로 마감한 휴게실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/nowon-119-safety/02.webp",
+          "alt": "시공 전 휴게실 바닥",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/nowon-119-safety/03.webp",
+          "alt": "단열재와 배선 포설",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/nowon-119-safety/04.webp",
+          "alt": "열화상으로 확인한 휴게실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -308,9 +630,30 @@
       "date": "",
       "featured": false,
       "summary": "송산 메종엘리프 타운하우스에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/hwaseong-townhouse/thumb.webp",
+      "image_alt": "오크스트립으로 마감한 다락방",
+      "photos": [
+        {
+          "src": "assets/img/cases/hwaseong-townhouse/01.webp",
+          "alt": "오크스트립으로 마감한 다락방",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/hwaseong-townhouse/02.webp",
+          "alt": "다락방 바닥 단열·시공 현장",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/hwaseong-townhouse/03.webp",
+          "alt": "단열재 위 배선 정리",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/hwaseong-townhouse/04.webp",
+          "alt": "열화상으로 확인한 다락방 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     },
@@ -325,9 +668,30 @@
       "date": "",
       "featured": false,
       "summary": "대기실과 휴게실 2실에 시공했습니다.",
-      "image": null,
-      "image_alt": "",
-      "photos": [],
+      "image": "assets/img/cases/siheung-firestation/thumb.webp",
+      "image_alt": "그레이쏘컷으로 마감한 대기실",
+      "photos": [
+        {
+          "src": "assets/img/cases/siheung-firestation/01.webp",
+          "alt": "복도 바닥에 깐 단열재",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/siheung-firestation/02.webp",
+          "alt": "대기실 자재와 공구를 둔 시공 현장",
+          "caption": "시공 중"
+        },
+        {
+          "src": "assets/img/cases/siheung-firestation/03.webp",
+          "alt": "그레이쏘컷으로 마감한 대기실",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/siheung-firestation/04.webp",
+          "alt": "열화상 카메라로 확인한 대기실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
       "detail": {},
       "video": null
     }
