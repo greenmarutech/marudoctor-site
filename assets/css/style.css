@@ -171,7 +171,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 .phone-chip:hover { background: var(--green-dark); transform: translateY(-1px); }
 .phone-chip svg { width: 19px; height: 19px; flex: none; }
-.phone-chip span { font-size: 20px; font-weight: 700; letter-spacing: .01em; }
+.phone-chip span { font-size: 20px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
 
 .nav-toggle {
   display: none;
@@ -226,6 +226,36 @@ table { border-collapse: collapse; width: 100%; }
 }
 .hero h1 span { display: block; }
 
+/* 제목 1줄: 더 짙고 두꺼운 무게로 힘을 싣는다 */
+.hero h1 .lh-strong {
+  color: #14191C;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+/* 제목 2줄: 브랜드 딥그린 + 은은한 형광펜 밑줄 */
+.hero h1 .lh-accent {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: -4px;
+  padding: 0 4px;
+  color: #1B4332;
+  font-weight: 800;
+  letter-spacing: -.032em;
+  background-image: linear-gradient(90deg,
+      rgba(198, 226, 210, 0) 0%,
+      rgba(198, 226, 210, .82) 2.5%,
+      rgba(198, 226, 210, .60) 78%,
+      rgba(226, 199, 140, .34) 90%,
+      rgba(226, 199, 140, 0) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% .46em;
+  background-position: left calc(100% - .14em);
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .call-btn {
   display: inline-grid;
   grid-template-columns: 1fr auto;
@@ -256,7 +286,9 @@ table { border-collapse: collapse; width: 100%; }
   font-size: 34px;
   font-weight: 800;
   letter-spacing: .005em;
-  line-height: 1.25;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .call-btn .cb-icon {
   width: 48px; height: 48px;
@@ -820,6 +852,8 @@ table.data td.num { font-variant-numeric: tabular-nums; }
   font-size: 32px;
   font-weight: 800;
   letter-spacing: .01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   transition: transform .2s var(--ease), box-shadow .2s var(--ease);
 }
 .phone-big:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .22); }
@@ -866,7 +900,14 @@ table.data td.num { font-variant-numeric: tabular-nums; }
   box-shadow: 0 6px 18px rgba(25, 75, 56, .22);
 }
 .mbar .m-label { font-size: 13px; font-weight: 600; color: var(--mint); line-height: 1.3; }
-.mbar .m-num { font-size: 22px; font-weight: 800; letter-spacing: .01em; line-height: 1.3; }
+.mbar .m-num {
+  font-size: clamp(1.2rem, 5.6vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .mbar .m-txt { display: flex; flex-direction: column; flex: 1; }
 .mbar svg { width: 22px; height: 22px; }
 
@@ -968,7 +1009,10 @@ dialog.case-dialog::backdrop { background: rgba(16, 26, 21, .55); backdrop-filte
   .hero { grid-template-columns: 1fr; gap: 34px; padding-block: 40px 52px; }
   .hero-media { order: 2; }
   .hero h1 { margin-bottom: 28px; }
-  .call-btn { min-width: 0; width: 100%; }
+  .call-btn { min-width: 0; width: 100%; padding: 12px 14px 12px 20px; column-gap: 16px; }
+  .call-btn .cb-label { font-size: 13px; }
+  .call-btn .cb-num { font-size: clamp(1.5rem, 5vw, 2rem); }
+  .call-btn .cb-icon { width: 42px; height: 42px; }
   .hero-brochure { width: 100%; }
   .sec { padding-block: 52px; }
   .sec-head { margin-bottom: 26px; }
@@ -987,7 +1031,7 @@ dialog.case-dialog::backdrop { background: rgba(16, 26, 21, .55); backdrop-filte
   .elec-rows { grid-template-columns: 1fr; gap: 10px; }
   .contact-box { flex-direction: column; align-items: stretch; padding: 28px 24px; gap: 18px; }
   .contact-box h2 { font-size: 21px; }
-  .phone-big { min-width: 0; font-size: 26px; padding: 14px 20px; }
+  .phone-big { min-width: 0; font-size: clamp(1.35rem, 5.8vw, 1.75rem); padding: 14px 20px; }
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .safety-item { grid-template-columns: 1fr; gap: 4px; }
   .mbar { display: block; }
@@ -1005,9 +1049,11 @@ dialog.case-dialog::backdrop { background: rgba(16, 26, 21, .55); backdrop-filte
   .phone-chip { padding: 0; width: 44px; justify-content: center; }
   .phone-chip span { display: none; }
   .hero h1 { font-size: 32px; }
-  .call-btn { column-gap: 12px; padding: 14px 14px 14px 20px; }
-  .call-btn .cb-num { font-size: 24px; }
-  .call-btn .cb-icon { width: 40px; height: 40px; }
+  .call-btn { column-gap: 10px; padding: 10px 12px 10px 16px; }
+  .call-btn .cb-label { font-size: 12.5px; }
+  .call-btn .cb-num { font-size: clamp(1.35rem, 5.8vw, 1.7rem); }
+  .call-btn .cb-icon { width: 38px; height: 38px; }
+  .call-btn .cb-icon svg { width: 21px; height: 21px; }
   .hero-brochure { font-size: 14.5px; gap: 8px; padding: 12px 16px; }
   .cases-grid { grid-template-columns: 1fr; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1018,7 +1064,8 @@ dialog.case-dialog::backdrop { background: rgba(16, 26, 21, .55); backdrop-filte
   .acc-cat { display: none; }
   .acc-panel { padding: 0 16px 18px; }
   .contact-box h2 { font-size: 19px; }
-  .phone-big { font-size: 23px; }
+  .phone-big { font-size: clamp(1.35rem, 5.8vw, 1.6rem); }
+  .mbar a { height: 58px; padding: 0 18px; }
   .dlg-gallery { grid-template-columns: 1fr; }
   .filters { gap: 10px; padding: 14px; }
   .filter-field { flex: 1 1 46%; }

@@ -270,7 +270,12 @@ def breadcrumb_node(page_name, page_path):
 # ── 섹션 ─────────────────────────────────────────────────────────────────
 def hero_section(root):
     h = SITE["hero"]
-    lines = " ".join(f"<span>{esc(t)}</span>" for t in h["title"])
+    # 첫 줄은 무게로, 마지막 줄은 브랜드 그린 + 형광펜 밑줄로 강조한다.
+    parts = []
+    for i, t in enumerate(h["title"]):
+        cls = "lh-accent" if i == len(h["title"]) - 1 else "lh-strong"
+        parts.append(f'<span class="{cls}">{esc(t)}</span>')
+    lines = " ".join(parts)
     return f"""
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero-txt">
