@@ -168,16 +168,176 @@
     };
   }
 
+  /* ── 코너 말림 기하학 ─────────────────────────────────────────
+     StPageFlip 2.0.7 의 Calculation(direction 0 = '다음 쪽', 오른쪽 모서리)을 그대로
+     옮겼다. 접는 점 하나에서 종이가 원뿔처럼 말려 넘어가는 각도·사각형·클립 폴리곤·
+     그림자 시작점을 계산한다. 그리는 쪽에서 x → PW - x 로 뒤집기만 하면 '이전 쪽'
+     (왼쪽 모서리) 말림이 오른쪽→왼쪽과 똑같은 각도·곡선·그림자로 재현된다.
+     반환: {angle, getAngle, rect, position, flipArea, bottomArea, shadowStart, shadowEnd, progress}
+     너무 작은 점(넘김 시작·끝의 퇴화 상태)에서는 null. */
+  var cornerCurl = (function () {
+    function dist(a, b) {
+      if (!a || !b) return Infinity;
+      var dx = b.x - a.x, dy = b.y - a.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+    function angleBetween(l1, l2) {
+      var i = l1[0].y - l1[1].y, s = l2[0].y - l2[1].y,
+          n = l1[1].x - l1[0].x, h = l2[1].x - l2[0].x;
+      return Math.acos((i * s + n * h) / (Math.sqrt(i * i + n * n) * Math.sqrt(s * s + h * h)));
+    }
+    /* 점을 중심에서 반지름 거리의 원 위로 밀어 넣는다 (종이가 접히는 한계) */
+    function limitToCircle(center, radius, p) {
+      if (dist(center, p) <= radius) return p;
+      var s = center.x, n = center.y, r = p.x, o = p.y;
+      var a = Math.sqrt(radius * radius * (s - r) * (s - r) / ((s - r) * (s - r) + (n - o) * (n - o))) + s;
+      if (r < 0) a *= -1;
+      var g = (a - s) * (n - o) / (s - r) + n;
+      if (s - r + n === 0) g = radius;
+      return { x: a, y: g };
+    }
+    function lineCross(t, e) {
+      var i = t[0].y - t[1].y, s = e[0].y - e[1].y,
+          n = t[1].x - t[0].x, h = e[1].x - e[0].x,
+          r = t[0].x * t[1].y - t[1].x * t[0].y,
+          o = e[0].x * e[1].y - e[1].x * e[0].y,
+          a = i * o - s * r, g = n * o - h * r,
+          x = -(r * h - o * n) / (i * h - s * n),
+          y = -(i * o - s * r) / (i * h - s * n);
+      if (isFinite(x) && isFinite(y)) return { x: x, y: y };
+      if (Math.abs(a - g) < 0.1) throw new Error("Segments overlap");
+      return null;
+    }
+    function segCross(bounds, s1, s2) {
+      var p = lineCross(s1, s2);
+      if (!p) return null;
+      if (p.x >= bounds.left && p.x <= bounds.left + bounds.width &&
+          p.y >= bounds.top && p.y <= bounds.top + bounds.height) return p;
+      return null;
+    }
+
+    return function (PW, PH, corner, pos) {
+      var st = { angle: 0, rect: null };
+      var isBottom = corner === "bottom";
+
+      function rotate(pt, origin) {
+        var co = Math.cos(st.angle), si = Math.sin(st.angle);
+        return { x: pt.x * co + pt.y * si + origin.x, y: pt.y * co - pt.x * si + origin.y };
+      }
+      function pageRect(p) {
+        var base = isBottom
+          ? [{ x: 0, y: -PH }, { x: PW, y: -PH }, { x: 0, y: 0 }, { x: PW, y: 0 }]
+          : [{ x: 0, y: 0 }, { x: PW, y: 0 }, { x: 0, y: PH }, { x: PW, y: PH }];
+        return {
+          topLeft: rotate(base[0], p), topRight: rotate(base[1], p),
+          bottomLeft: rotate(base[2], p), bottomRight: rotate(base[3], p)
+        };
+      }
+      function foldAngle(p) {
+        var e = PW - p.x + 1;                        // 접는 점에서 오른쪽 가장자리까지
+        var i = isBottom ? PH - p.y : p.y;
+        var s = 2 * Math.acos(e / Math.sqrt(i * i + e * e));
+        if (i < 0) s = -s;
+        var n = Math.PI - s;
+        if (!isFinite(s) || (n >= 0 && n < 0.003)) throw new Error("Too small");
+        if (isBottom) s = -s;
+        return s;
+      }
+      function update(p) { st.angle = foldAngle(p); st.rect = pageRect(p); }
+      /* 접는 점이 쪽 밖으로 나가지 않도록 잡아 준다 */
+      function keepOnPage(p, center, other) {
+        var q = p, r = limitToCircle(center, PW, q);
+        if (r !== q) { q = r; update(q); }
+        var radius = Math.sqrt(PW * PW + PH * PH);
+        var far = isBottom ? st.rect.topRight : st.rect.bottomRight;
+        var near = isBottom ? st.rect.bottomLeft : st.rect.topLeft;
+        if (far.x <= 0) {
+          var t = limitToCircle(other, radius, near);
+          if (t !== q) { q = t; update(q); }
+        }
+        return q;
+      }
+
+      try {
+        update(pos);
+        var q = isBottom
+          ? keepOnPage(pos, { x: 0, y: PH }, { x: 0, y: 0 })
+          : keepOnPage(pos, { x: 0, y: 0 }, { x: 0, y: PH });
+        if (Math.abs(q.x - PW) < 1 && Math.abs(q.y) < 1) return null;
+
+        var R = st.rect, b = { left: -1, top: -1, width: PW + 2, height: PH + 2 };
+        var topP, sideP, bottomP;
+        if (isBottom) {
+          topP = segCross(b, [R.topLeft, R.topRight], [{ x: 0, y: 0 }, { x: PW, y: 0 }]);
+          sideP = segCross(b, [q, R.topLeft], [{ x: PW, y: 0 }, { x: PW, y: PH }]);
+          bottomP = segCross(b, [R.bottomLeft, R.bottomRight], [{ x: 0, y: PH }, { x: PW, y: PH }]);
+        } else {
+          topP = segCross(b, [q, R.topRight], [{ x: 0, y: 0 }, { x: PW, y: 0 }]);
+          sideP = segCross(b, [q, R.bottomLeft], [{ x: PW, y: 0 }, { x: PW, y: PH }]);
+          bottomP = segCross(b, [R.bottomLeft, R.bottomRight], [{ x: 0, y: PH }, { x: PW, y: PH }]);
+        }
+
+        /* 아직 앞면이 보이는 부분 (접는 선 안쪽) */
+        var flipArea = [], loose = false;
+        flipArea.push(R.topLeft);
+        flipArea.push(topP);
+        if (sideP === null) loose = true;
+        else { flipArea.push(sideP); if (bottomP === null) loose = false; }
+        flipArea.push(bottomP);
+        if (loose || isBottom) flipArea.push(R.bottomLeft);
+
+        /* 드러난 이전 쪽이 보이는 부분 (접는 선 바깥쪽) */
+        var bottomArea = [];
+        bottomArea.push(topP);
+        if (isBottom) {
+          if (topP !== null) bottomArea.push({ x: PW, y: 0 });
+          bottomArea.push({ x: PW, y: PH });
+        } else {
+          bottomArea.push({ x: PW, y: 0 });
+        }
+        if (sideP !== null) {
+          if (dist(sideP, topP) >= 10) bottomArea.push(sideP);
+        } else if (!isBottom) {
+          bottomArea.push({ x: PW, y: PH });
+        }
+        bottomArea.push(bottomP);
+        bottomArea.push(topP);
+
+        var shadowStart = !isBottom ? topP : (sideP !== null ? sideP : topP);
+        var shadowEnd = (shadowStart !== sideP && sideP !== null) ? sideP : bottomP;
+        var shadowAngle = 0;
+        if (shadowStart && shadowEnd) {
+          try { shadowAngle = angleBetween([shadowStart, shadowEnd], [{ x: 0, y: 0 }, { x: PW, y: 0 }]); }
+          catch (err2) { shadowAngle = 0; }
+        }
+
+        return {
+          angle: st.angle,
+          getAngle: -st.angle,                    // direction 0 의 getAngle()
+          rect: R,
+          position: q,
+          flipArea: flipArea,
+          bottomArea: bottomArea,
+          shadowStart: shadowStart,
+          shadowEnd: shadowEnd,
+          shadowAngle: shadowAngle,
+          progress: Math.abs((q.x - PW) / (2 * PW) * 100)
+        };
+      } catch (err) {
+        return null;
+      }
+    };
+  })();
+
   /* ── 이전 쪽(왼쪽→오른쪽) 넘김 ────────────────────────────────
-     라이브러리 2.0.7은 한 쪽 보기(portrait)에서 이전 쪽을 그릴 때 쪽 좌표를
-     화면 밖(음수)으로 보내 버려, 종이가 말리지 않고 세로 커튼처럼 일자로
-     밀려 들어온다. 캔버스(휴대폰) 모드에서는 접는 선을 왼쪽에서 오른쪽으로
-     넘기며 종이를 말아 넘기는 장면을 직접 그린다.
-       · 접는 선 왼쪽: 이전 쪽이 드러난다.
-       · 접는 선 바로 옆 띠: 지금 쪽이 접혀 넘어가는 면(눌러 앉힌 형태)과 그림자.
-       · 오른쪽: 아직 넘어가지 않은 지금 쪽.
-     넘김은 버튼·오른쪽 휘젓기뿐 아니라, 왼쪽 45% 안에서 손가락으로 끌어도
-     손가락을 따라간다(놓을 때 3분의 1을 넘으면 넘어간다). */
+     오른쪽→왼쪽(다음 쪽)은 StPageFlip 의 코너 말림이 그대로 동작하지만, 한 쪽 보기의
+     이전 쪽은 라이브러리가 좌표를 거울 반전해 그려 종이가 말리지 않고 흰 기둥이
+     지나가는 것처럼 보인다. 그래서 이전 쪽은 cornerCurl() 로 '다음 쪽'과 똑같은
+     원뿔형 코너 말림을 계산해, x 만 뒤집어(x' = PW - x) 직접 그린다.
+       · 왼쪽: 이전 쪽(한 장 뒤)이 드러난다 — 정방향
+       · 오른쪽: 지금 쪽의 아직 앞면인 부분 — 정방향, 접는 축을 따라 기울며 말린다
+       · 접는 선을 경계로 안쪽은 지금 쪽, 바깥쪽은 이전 쪽 + 말림 그림자
+     버튼·오른쪽 휘젓기뿐 아니라 왼쪽에서 손가락으로 끌어도 손가락을 따라간다. */
   function installPrevFlip(f) {
     var fc = f.getFlipController();
     var r = f.getRender();
@@ -191,6 +351,9 @@
     var origStopMove = fc.stopMove.bind(fc);
     var origDrawFrame = r.drawFrame.bind(r);
 
+    var FLIP_MS = 700;
+    try { FLIP_MS = f.getSettings().flippingTime || 700; } catch (err) { /* 기본값 */ }
+
     var pv = null;   // {from, to, u, corner, drag, startX}
 
     function imageOf(i) {
@@ -198,7 +361,7 @@
       return pg && pg.image && pg.image.naturalWidth ? pg.image : null;
     }
     function canPrev() { return r.getOrientation() === "portrait" && pc.getCurrentPageIndex() > 0; }
-    function painting() { return !!pv && pv.corner && pv.u >= 0; }
+    function painting() { return !!pv && !!pv.corner && pv.u >= 0; }
 
     function begin(corner, drag) {
       var from = pc.getCurrentPageIndex();
@@ -237,7 +400,7 @@
     function play(corner) {
       if (pv || !canPrev()) return false;
       if (!begin(corner, false)) return false;
-      animate(1, 620, finish);
+      animate(1, FLIP_MS, finish);
       return true;
     }
 
@@ -258,118 +421,73 @@
       if (!pv) return;
       var done = pv.u >= 0.3;
       pv.drag = false;
-      animate(done ? 1 : 0, done ? 240 : 200, done ? finish : clear);
+      animate(done ? 1 : 0, done ? 260 : 200, done ? finish : clear);
     }
 
-    /* 그리기 */
-    function drawFrame() {
-      var ctx = r.getContext(), cv = ctx.canvas, rect = r.getRect();
-      var PW = rect.pageWidth, PH = rect.height;
-      var ox = rect.left + rect.width / 2, oy = rect.top;
-      var cur = imageOf(pv.from), prevImg = imageOf(pv.to);
-      if (!cur || !prevImg) { return origDrawFrame(); }
+    /* 그리기 — 라이브러리의 '다음 쪽' 렌더를 그대로 쓰되 캔버스만 좌우로 뒤집는다.
+       페이지 상태(클립 폴리곤·각도·그림자)는 cornerCurl 로 '다음 쪽'과 똑같이 세우고,
+       캔버스를 좌우 반전해 그린 뒤 drawImage 순간에만 그림을 다시 뒤집어 글자를 살린다.
+       → 오른쪽→왼쪽과 같은 코너 말림·내외부 그림자가 왼쪽 모서리에서 나온다. */
+    function paint() {
+      var rect = r.getRect(), PW = rect.pageWidth, PH = rect.height;
+      var ox = rect.left + rect.width / 2;
+      var corner = pv.corner;
+      var inset = PH * 0.1;                                   // 라이브러리 flip() 이 잡는 시작점
+      var x0 = PW - inset, y0 = corner === "bottom" ? PH - inset : inset;
+      var x1 = -PW, y1 = corner === "bottom" ? PH : 0;
+      var u = Math.max(0, Math.min(0.995, pv.u));   // u=1 은 퇴화 상태라 마지막 유효값까지
+      var px = x0 + (x1 - x0) * u;
+      var py = y0 + (y1 - y0) * u;
 
-      var p = pv.u * pv.u * (3 - 2 * pv.u);                     // 부드럽게
-      var tilt = (pv.corner === "top" ? -1 : 1) * 0.19;         // 접는 선 기울기
-      var ct = Math.cos(tilt), sn = Math.sin(tilt);
-      var X = PW * (-0.15 + 1.30 * p);                          // 접는 선의 중심
-      var Y = PH / 2;
-      var W = PW * 0.13 * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, p))), 0.7) + 2;
-      var L = 2 * (PW + PH);
+      var c = cornerCurl(PW, PH, corner, { x: px, y: py });
+      if (!c) return false;
 
-      /* 접는 선을 따라 놓인 네 점 */
-      function along(d, far) { return { x: X + d * ct - far * sn, y: Y + d * sn + far * ct }; }
-      var z1 = along(0, -L), z2 = along(0, L);        // 접는 선 양 끝
-      var e1 = along(-W, -L), e2 = along(-W, L);      // 접힌 면 바깥선
-      var a1 = { x: z1.x - L * ct, y: z1.y - L * sn }; // 더 왼쪽(화면 밖)
-      var a2 = { x: z2.x - L * ct, y: z2.y - L * sn };
-      /* 선을 살짝 휘어 종이가 말린 느낌을 준다 */
-      var bow = PW * 0.075 * Math.sin(Math.PI * p);
-      var zc = along(-bow, 0), ec = along(-W - bow, 0);
-      function edge(ctx2, from, to, ctrl) {
-        ctx2.moveTo(ox + from.x, oy + from.y);
-        ctx2.quadraticCurveTo(ox + ctrl.x, oy + ctrl.y, ox + to.x, oy + to.y);
-      }
+      var flipPage = pc.pages[pv.from], botPage = pc.pages[pv.to];
+      if (!flipPage || !botPage) return false;
 
+      /* 라이브러리 do() 가 하던 일을 그대로: 넘어가는 종이와 드러나는 쪽 세우기 */
+      r.setDirection(0);
+      r.setPageRect(c.rect);
+      flipPage.setArea(c.flipArea);
+      flipPage.setPosition(c.rect.topLeft);
+      flipPage.setAngle(c.getAngle);
+      flipPage.setHardAngle(90 * (200 - 2 * c.progress) / 100);
+      botPage.setArea(c.bottomArea);
+      botPage.setPosition({ x: 0, y: 0 });
+      botPage.setAngle(0);
+      botPage.setHardAngle(0);
+      r.setBottomPage(botPage);
+      r.setFlippingPage(flipPage);
+      r.setShadowData(c.shadowStart, c.shadowAngle, c.progress, 0);
+
+      /* 캔버스만 쪽 가운데를 축으로 좌우 반전, 그림만 제자리에서 되돌린다 */
+      var ctx = r.getContext(), origDI = ctx.drawImage;
+      ctx.drawImage = function (img, dx, dy, dw, dh) {
+        if (arguments.length < 5 || !dw || !dh) return origDI.apply(ctx, arguments);
+        var cx = dx + dw / 2, cy = dy + dh / 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(-1, 1);
+        ctx.translate(-cx, -cy);
+        var out = origDI.apply(ctx, arguments);
+        ctx.restore();
+        return out;
+      };
       ctx.save();
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0, 0, cv.width, cv.height);
-
-      /* 1. 지금 쪽 */
-      ctx.drawImage(cur, ox, oy, PW, PH);
-
-      /* 2. 드러나는 이전 쪽 (접는 선 왼쪽) */
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(ox + a1.x, oy + a1.y);
-      ctx.lineTo(ox + z1.x, oy + z1.y);
-      ctx.quadraticCurveTo(ox + zc.x, oy + zc.y, ox + z2.x, oy + z2.y);
-      ctx.lineTo(ox + a2.x, oy + a2.y);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(prevImg, ox, oy, PW, PH);
-      /* 넘어가는 종이가 드리우는 그림자 (접힌 면 바깥선에서 왼쪽으로) */
-      var gx = ctx.createLinearGradient(ox + e1.x, oy + e1.y, ox + e1.x - 0.5 * PW * ct, oy + e1.y - 0.5 * PW * sn);
-      gx.addColorStop(0, "rgba(0,0,0,0.34)");
-      gx.addColorStop(0.18, "rgba(0,0,0,0.20)");
-      gx.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = gx;
-      ctx.fillRect(0, 0, cv.width, cv.height);
-      ctx.restore();
-
-      /* 3. 접혀 넘어가는 종이 면 */
-      if (W > 3) {
-        ctx.save();
-        ctx.beginPath();
-        edge(ctx, e1, e2, ec);
-        ctx.lineTo(ox + z2.x, oy + z2.y);
-        ctx.quadraticCurveTo(ox + zc.x, oy + zc.y, ox + z1.x, oy + z1.y);
-        ctx.closePath();
-        ctx.clip();
-        /* 접는 선 쪽으로 눌러 앉힌 종이 면 */
-        ctx.translate(ox + X, oy + Y);
-        ctx.rotate(tilt);
-        ctx.scale(0.46, 1);
-        ctx.rotate(-tilt);
-        ctx.translate(-X, -Y);
-        ctx.drawImage(cur, ox, oy, PW, PH);
+      ctx.translate(2 * ox + PW, 0);
+      ctx.scale(-1, 1);
+      try {
+        origDrawFrame();
+      } finally {
         ctx.restore();
-
-        /* 면의 명암 — 바깥선은 밝게, 접는 선은 어둡게 */
-        ctx.save();
-        ctx.beginPath();
-        edge(ctx, e1, e2, ec);
-        ctx.lineTo(ox + z2.x, oy + z2.y);
-        ctx.quadraticCurveTo(ox + zc.x, oy + zc.y, ox + z1.x, oy + z1.y);
-        ctx.closePath();
-        ctx.clip();
-        var g2 = ctx.createLinearGradient(ox + e1.x, oy + e1.y, ox + z1.x, oy + z1.y);
-        g2.addColorStop(0, "rgba(255,255,255,0.55)");
-        g2.addColorStop(0.3, "rgba(0,0,0,0.02)");
-        g2.addColorStop(0.75, "rgba(0,0,0,0.16)");
-        g2.addColorStop(1, "rgba(0,0,0,0.40)");
-        ctx.fillStyle = "rgba(255,255,255,0.78)";   /* 종이 뒷면처럼 내용을 덮어 준다 */
-        ctx.fillRect(0, 0, cv.width, cv.height);
-        ctx.fillStyle = g2;
-        ctx.fillRect(0, 0, cv.width, cv.height);
-        ctx.restore();
-
-        /* 종이 바깥 모서리의 밝은 선 */
-        ctx.save();
-        ctx.beginPath();
-        edge(ctx, e1, e2, ec);
-        ctx.strokeStyle = "rgba(255,255,255,0.92)";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-        ctx.restore();
+        ctx.drawImage = origDI;
       }
-
-      ctx.restore();
+      return true;
     }
 
     r.drawFrame = function () {
       if (!painting()) return origDrawFrame();
-      try { drawFrame(); } catch (err) { origDrawFrame(); }
+      try { paint(); } catch (err) { /* 계산이 퇴화한 한 프레임은 건너뛴다 */ }
     };
 
     /* 버튼·오른쪽 휘젓기 → 이전 쪽 */
