@@ -110,8 +110,10 @@ canonical·OG·sitemap·robots·llms가 한꺼번에 바뀝니다.
 `attachments/2026-12-10/카탈로그(학교전용)-*.pdf` 8쪽을 화면에서 넘겨 보는 페이지입니다.
 
 - 쪽 이미지: PyMuPDF로 1350×1910 WebP 변환(`assets/img/brochure/page-01~08.webp`), 원본 PDF는 `assets/docs/goodle-school-catalog.pdf`
-- 넘김 엔진: `StPageFlip`(`page-flip` 2.0.7, MIT) 로컬 번들 `assets/js/page-flip.browser.js` — 모서리를 끌면 종이가 말려 넘어가는 입체 애니메이션(`drawShadow`, `showCover:false`로 1-2 / 3-4 펼침)
-- PC(780 px 이상): 2쪽 펼침 / 모바일: 1쪽 — 둘 다 손가락·마우스 드래그와 좌우 화살표, 하단 버튼으로 넘김
+- 넘김 엔진: `StPageFlip`(`page-flip` 2.0.7, MIT) 로컬 번들 `assets/js/page-flip.browser.js` — 모서리를 끌면 종이가 말려 넘어가는 입체 애니메이션(`drawShadow`, `showCover:true`, `flippingTime:700`, `size:'fixed'`)
+- PC(폭 780 px 초과): `loadFromHTML` 2쪽 펼침, 앞·뒤표지는 `data-density="hard"` 하드커버처럼 열림
+- 모바일(짧은 변 700 px 이하 또는 폭 780 px 이하): `loadFromImages` 캔버스 한 장에 실제 말림 메쉬를 그린다(끊김·조각 어긋남 없음). `devicePixelRatio`(최대 2배)로 캔버스를 키워 선명하게, 한 쪽 보기 `이전` 버그는 `flipPrev` 패치로 보정, 단순 탭 넘김은 끔(`disableFlipByClick`)
+- 쪽 크기는 `#stage`의 `clientWidth/clientHeight`에서 1350:1910 비율로 직접 계산하고, 화면이 바뀌면 보던 쪽을 유지한 채 다시 만든다(휴대폰 주소창 높이 변화는 무시)
 - 조작: 처음·이전·다음·마지막, 쪽 번호 이동, 확대(배율·드래그·ESC), 전체화면
 - 공유: 모바일은 `navigator.share`(카톡·문자), PC는 링크 복사 + "브로셔 링크가 복사되었어요!" 토스트
 - OG: `assets/img/brochure/og-brochure.jpg`(1200×630), `og:url` = `https://marudoctor.pages.dev/brochure/`
@@ -119,6 +121,5 @@ canonical·OG·sitemap·robots·llms가 한꺼번에 바뀝니다.
 
 `page-flip.browser.js`는 jsDelivr(`page-flip@2.0.7`)에서 받아 저장했고, 스크립트 주소에 `?v=2.0.7`을 붙여 캐시를 갱신합니다. 쪽 수를 바꾸면 `build.py`의 `BROCHURE_PAGES`도 함께 고칩니다.
 
-검증(2026-12-10 StPageFlip 전환 후, 라이브 https://marudoctor.pages.dev): 1920 PC에서 1-2 → 3-4 → 5-6 → 7-8 펼침과 쪽수·버튼 상태 정상, 쪽 번호 4 점프 → 3-4,
-확대(100→125%)·드래그·ESC 닫기, 공유 토스트("브로셔 링크가 복사되었어요!"), PDF 200(application/pdf), 전체화면 진입·해제, 키보드 ←/→,
-390×844 모바일 1쪽(1/8 → 2/8)과 390↔1000px 실시간 리사이즈 시 펼침·1쪽 전환·비율(0.7068) 유지 확인.
+검증(2026-12-10 theallform 브로셔 방식 이식 후, 라이브 https://marudoctor.pages.dev): 1920 PC HTML 모드에서 표지 1/8 → 2-3 → 4-5 → 6-7 → 뒤표지 8/8(하드커버)과 버튼 상태·쪽 점프·확대·공유·PDF 정상,
+390×844 캔버스 모드에서 1/8 → 2/8 → … → 8/8, 이전 버튼(flipPrev 패치)·휘젓기·쪽 점프·확대·공유·PDF 정상, 800×1000에서는 1쪽 보기, 800×860에서는 2쪽 펼침으로 비율(0.7068) 유지 확인.
