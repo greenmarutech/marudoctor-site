@@ -1,7 +1,7 @@
 # 친절한마루닥터 — 사이트
 
 구들 전기온돌강화마루를 상담·시공하는 개인 전문가 페이지입니다.
-정적 HTML 3장(홈 · 시공사례 · 자주 묻는 질문)과 검색·AI 크롤러용 파일로 이루어져 있고,
+정적 HTML 4장(홈 · 시공사례 · 자주 묻는 질문 · 전자브로셔)과 검색·AI 크롤러용 파일로 이루어져 있고,
 빌드 도구는 파이썬 3 하나뿐입니다(외부 라이브러리 없음).
 
 ```
@@ -9,6 +9,7 @@ marudoctor-site/
 ├─ index.html              홈 (히어로 → 특징 3 → 쇼츠 → 사례 → 적용처 → FAQ → 전기료 → 연락)
 ├─ cases/index.html        시공사례 목록 (시설·지역·색상 필터 + 상세 모달)
 ├─ faq/index.html          자주 묻는 질문 20문항 (카테고리·검색) + 제원·인증·13단계·비교표
+├─ brochure/index.html     학교전용 전자브로셔 (8쪽 펼침 뷰어·확대·공유·PDF 내려받기)
 ├─ content/
 │  ├─ site.json            이름·전화·통화시간·링크·히어로·특징·적용처·전기료·제원·인증
 │  ├─ shorts.json          홈에 거는 유튜브 쇼츠 목록
@@ -16,8 +17,11 @@ marudoctor-site/
 │  └─ faq.json             FAQ 20문항
 ├─ assets/
 │  ├─ css/style.css        색·간격·레이아웃 (상단 :root 값만 고치면 전체 반영)
+│  ├─ css/brochure.css     전자브로셔 전용 스타일(어두운 배경·책 넘김)
 │  ├─ js/app.js            메뉴·하단 전화 바·아코디언·필터·모달
-│  └─ img/                 현장 사진(WebP)·쇼츠 썸네일·OG 이미지·파비콘
+│  ├─ js/brochure.js       브로셔 넘김·확대·전체화면·공유·쪽 이동
+│  ├─ docs/                카탈로그 원본 PDF(내려받기용)
+│  └─ img/                 현장 사진(WebP)·쇼츠 썸네일·OG 이미지·파비콘·브로셔 쪽 이미지
 ├─ build.py                content/*.json → HTML·robots·sitemap·llms 생성
 ├─ tools/prepare_images.py 원본 현장 사진 → WebP (가로 1200~1440 px, 200 KB 이하)
 ├─ tools/fetch_shorts.sh   유튜브 썸네일 내려받기
@@ -100,3 +104,17 @@ canonical·OG·sitemap·robots·llms가 한꺼번에 바뀝니다.
 5. `OO`로 가린 시설명 — 공개 동의 받은 곳만 실명으로
 6. 쇼츠 편수 — 지금 4편, 6편까지 늘릴 수 있게 되어 있음
 7. 경력·수명 표현 — 연수 없이 쓰고 있음
+
+## 전자브로셔 (/brochure/) — 2026-12-10 추가
+
+`attachments/2026-12-10/카탈로그(학교전용)-*.pdf` 8쪽을 화면에서 넘겨 보는 페이지입니다.
+
+- 쪽 이미지: PyMuPDF로 1350×1910 WebP 변환(`assets/img/brochure/page-01~08.webp`), 원본 PDF는 `assets/docs/goodle-school-catalog.pdf`
+- PC(780 px 이상): 2쪽 펼침 + 3D 책장 넘김 / 모바일: 1쪽 + 스와이프·좌우 화살표
+- 조작: 처음·이전·다음·마지막, 쪽 번호 이동, 확대(배율·드래그·ESC), 전체화면
+- 공유: 모바일은 `navigator.share`(카톡·문자), PC는 링크 복사 + "브로셔 링크가 복사되었어요!" 토스트
+- OG: `assets/img/brochure/og-brochure.jpg`(1200×630), `og:url` = `https://marudoctor.pages.dev/brochure/`
+- 카탈로그를 바꾸려면 PNG/PDF를 새로 넣고 위 페이지 이미지 8장을 같은 이름으로 교체합니다(빌드 불필요).
+
+검증(2026-12-10, 라이브 https://marudoctor.pages.dev): 홈 메뉴 `카탈로그` → `/brochure/` 이동, 8쪽 이미지 200·naturalWidth 1350,
+1-2 → 3-4 → (쪽 이동) 7-8 → 1-2, 확대 125%·닫기, 공유 토스트, PDF 200(application/pdf), 전체화면 진입·해제, 390×844 모바일 1쪽 넘김 확인.
