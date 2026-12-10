@@ -16,6 +16,7 @@
 - [홈](https://marudoctor.pages.dev/): 히어로, 구들 3특징, 쇼츠, 최근 시공사례, 적용 공간, FAQ 5문항, 5평 전기료 표
 - [시공사례](https://marudoctor.pages.dev/cases/): 53건. 시설·지역·색상 필터
 - [자주 묻는 질문](https://marudoctor.pages.dev/faq/): 20문항 + 제품 제원·인증·시공 13단계·비교표
+- [학교전용 카탈로그](https://marudoctor.pages.dev/brochure/): 구들 학교전용 전자브로셔 8쪽 (넘겨 보기·확대·공유·PDF 내려받기)
 
 ## 영상
 - 유튜브 @goodle119: https://www.youtube.com/@goodle119

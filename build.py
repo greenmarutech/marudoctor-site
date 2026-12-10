@@ -99,6 +99,7 @@ def header(active, root):
         ("시공사례", f"{root}cases/", "cases"),
         ("쇼츠", f"{root}#shorts", "shorts"),
         ("자주 묻는 질문", f"{root}faq/", "faq"),
+        ("카탈로그", f"{root}brochure/", "brochure"),
     ]
     links = []
     for label, href, key in items:
@@ -724,6 +725,203 @@ def build_faq():
     print("faq/index.html", len(html_out), "bytes")
 
 
+# ── 전자브로셔 (/brochure/) ──────────────────────────────────────────────
+BROCHURE_PAGES = 8
+BROCHURE_PDF = "assets/docs/goodle-school-catalog.pdf"
+
+BR_ICONS = {
+    "first": '<path d="M6 5h2.2v14H6zM19 5.6v12.8L9.4 12z"/>',
+    "prev": '<path d="M15.6 5.6v12.8L6.9 12z"/>',
+    "next": '<path d="M8.4 5.6v12.8L17.1 12z"/>',
+    "last": '<path d="M16 5h2.2v14H16zM5 5.6v12.8L14.6 12z"/>',
+}
+
+BR_STROKE_ICONS = {
+    "zoom": ('<circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.4 15.4L20 20"/>'
+             '<path d="M10.8 8.4v4.8M8.4 10.8h4.8"/>'),
+    "full": '<path d="M9.2 4H4v5.2M14.8 4H20v5.2M14.8 20H20v-5.2M9.2 20H4v-5.2"/>',
+    "share": ('<circle cx="17.4" cy="6" r="2.4"/><circle cx="6.6" cy="12" r="2.4"/>'
+              '<circle cx="17.4" cy="18" r="2.4"/><path d="M8.7 10.8l6.6-3.6M8.7 13.2l6.6 3.6"/>'),
+    "pdf": '<path d="M12 3.6v9.8M8.4 9.9l3.6 3.6 3.6-3.6M5 16.4v2.4c0 .7.6 1.2 1.2 1.2h11.6c.6 0 1.2-.5 1.2-1.2v-2.4"/>',
+    "close": '<path d="M6 6l12 12M18 6L6 18"/>',
+    "plus": '<path d="M12 6v12M6 12h12"/>',
+    "minus": '<path d="M6 12h12"/>',
+    "reset": '<path d="M4.5 10.5A7.6 7.6 0 1 1 6.9 17M4.5 5.6v4.9h4.9"/>',
+    "home": '<path d="M5 11.2L12 5l7 6.2M7.2 10.4V19h9.6v-8.6"/>',
+}
+
+
+def br_icon(name, filled=False):
+    if name in BR_ICONS:
+        return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">{BR_ICONS[name]}</svg>'
+    return ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+            f'{BR_STROKE_ICONS[name]}</svg>')
+
+
+def br_asset_version():
+    import hashlib
+    h = hashlib.sha1()
+    for rel in ("assets/css/brochure.css", "assets/js/brochure.js"):
+        h.update((ROOT / rel).read_bytes())
+    return h.hexdigest()[:8]
+
+
+def build_brochure():
+    """학교전용 카탈로그 PDF를 넘겨 보는 전자브로셔 페이지."""
+    BR_V = br_asset_version()
+    url = f"{BASE}/brochure/"
+    og_img = f"{BASE}/assets/img/brochure/og-brochure.jpg"
+    title = "구들 학교전용 카탈로그 · 전자브로셔 8쪽 | 친절한마루닥터"
+    desc = ("구들 전기온돌마루 학교전용 카탈로그를 화면에서 바로 넘겨 보세요. "
+            "8쪽 전체 확대 보기, 카카오톡 공유, PDF 내려받기까지 한 페이지에서 됩니다.")
+
+    pages = "".join(
+        f'<link rel="preload" as="image" href="../assets/img/brochure/page-{n:02d}.webp">'
+        for n in (1, 2)
+    )
+
+    graph = [
+        {
+            "@type": "WebPage",
+            "@id": f"{url}#webpage",
+            "url": url,
+            "name": title,
+            "description": desc,
+            "inLanguage": "ko-KR",
+            "isPartOf": {"@type": "WebSite", "@id": f"{BASE}/#website", "url": f"{BASE}/"},
+            "primaryImageOfPage": {"@type": "ImageObject", "url": og_img},
+            "about": {"@type": "Product", "name": "구들 전기온돌강화마루", "brand": "구들 GOODLE"},
+        },
+        breadcrumb_node("학교전용 카탈로그", "/brochure/"),
+    ]
+
+    btn = lambda bid, icon, label, extra="", filled=True, aria="": (  # noqa: E731
+        f'<button class="br-btn{extra}" type="button" id="{bid}"'
+        f' aria-label="{a_esc(aria or label)}" title="{a_esc(aria or label)}">'
+        f'{br_icon(icon, filled)}<span class="lbl">{esc(label)}</span></button>'
+    )
+
+    html_out = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{a_esc(desc)}">
+<link rel="canonical" href="{a_esc(url)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="{a_esc(BRAND['name'])}">
+<meta name="theme-color" content="#2a2927">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{a_esc(BRAND['name'])}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{a_esc('구들 학교전용 카탈로그 | 친절한마루닥터')}">
+<meta property="og:description" content="{a_esc('구들 전기온돌마루 학교전용 전자브로셔 8쪽. 링크를 열면 바로 넘겨 보고, 확대하고, PDF로도 받을 수 있어요.')}">
+<meta property="og:url" content="{a_esc(url)}">
+<meta property="og:image" content="{a_esc(og_img)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="구들 학교전용 카탈로그 표지와 전자브로셔 안내">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{a_esc('구들 학교전용 카탈로그 | 친절한마루닥터')}">
+<meta name="twitter:description" content="{a_esc('구들 전기온돌마루 학교전용 전자브로셔 8쪽. 넘겨 보기·확대·공유·PDF 내려받기.')}">
+<meta name="twitter:image" content="{a_esc(og_img)}">
+{pages}
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/brochure.css?v={BR_V}">
+<script type="application/ld+json">
+{jsonld(graph)}
+</script>
+</head>
+<body class="br-body" data-root="../">
+<a class="skip" href="#book">카탈로그로 바로가기</a>
+
+<header class="br-hdr">
+  <a class="br-brand" href="../" aria-label="{a_esc(BRAND['name'])} 홈페이지">
+    <span class="br-mark" aria-hidden="true">마</span>
+    <span class="br-brand-txt"><b>{esc(BRAND['name'])}</b><small>구들 학교전용 카탈로그</small></span>
+  </a>
+  <span class="br-hdr-sp"></span>
+  <a class="br-home" href="../">{br_icon('home')}<span class="home-txt">홈페이지로</span><span aria-hidden="true">→</span></a>
+</header>
+
+<main class="br-main">
+  <div class="br-book-wrap">
+    <div class="br-book is-spread" id="book" role="group" aria-label="구들 학교전용 카탈로그 전자브로셔">
+      <div class="br-page" id="page-left"><img id="img-left" src="../assets/img/brochure/page-01.webp" alt="구들 학교전용 카탈로그 1쪽" width="1350" height="1910" fetchpriority="high" decoding="async"></div>
+      <div class="br-page" id="page-right"><img id="img-right" src="../assets/img/brochure/page-02.webp" alt="구들 학교전용 카탈로그 2쪽" width="1350" height="1910" decoding="async"></div>
+      <span class="br-spine" aria-hidden="true"></span>
+      <div class="br-sheet" id="sheet" aria-hidden="true">
+        <div class="br-face br-front"><img id="sheet-front" alt=""></div>
+        <div class="br-face br-back"><img id="sheet-back" alt=""></div>
+      </div>
+      <div class="br-loading" id="loader"><span class="br-spin" role="status" aria-label="카탈로그를 불러오는 중"></span></div>
+    </div>
+    <p class="br-caption"><b>구들 학교전용 카탈로그</b><span class="dot" aria-hidden="true"></span>8쪽<span class="dot" aria-hidden="true"></span>좌우로 넘겨 보세요</p>
+  </div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+</main>
+
+<div class="br-bar" role="group" aria-label="브로셔 조작 도구">
+  <div class="br-progress"><i id="progress-bar"></i></div>
+  <div class="br-bar-in">
+    <div class="br-group">
+      {btn('btn-first', 'first', '처음', aria='첫 쪽으로')}
+      {btn('btn-prev', 'prev', '이전', aria='이전 쪽')}
+      <span class="br-count" id="count" aria-hidden="true">1-2<small> / 8</small></span>
+      {btn('btn-next', 'next', '다음', aria='다음 쪽')}
+      {btn('btn-last', 'last', '마지막', aria='마지막 쪽')}
+    </div>
+    <span class="br-sep" aria-hidden="true"></span>
+    <form class="br-jump" id="jump-form">
+      <label class="jump-lbl" for="jump-page">쪽</label>
+      <input id="jump-page" type="number" min="1" max="8" step="1" value="1" inputmode="numeric" aria-label="쪽 번호 입력">
+      <button type="submit">이동</button>
+    </form>
+    <span class="br-sep" aria-hidden="true"></span>
+    <div class="br-group">
+      {btn('btn-zoom', 'zoom', '확대')}
+      {btn('btn-full', 'full', '전체화면')}
+    </div>
+    <span class="br-sep" aria-hidden="true"></span>
+    <div class="br-group">
+      <button class="br-btn is-primary" type="button" id="btn-share" aria-label="브로셔 링크 다른 사람에게 보내기">{br_icon('share')}<span class="lbl">공유하기</span></button>
+      <a class="br-btn" id="btn-pdf" href="../{BROCHURE_PDF}" download="구들-학교전용-카탈로그.pdf" aria-label="카탈로그 PDF 내려받기" title="카탈로그 PDF 내려받기">{br_icon('pdf')}<span class="lbl">PDF 저장</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="br-zoom" id="zoom" role="dialog" aria-modal="true" aria-label="카탈로그 확대 보기" hidden>
+  <div class="br-zoom-bar">
+    <span class="br-zoom-title" id="zoom-title"></span>
+    <button class="br-btn" type="button" id="zoom-out" aria-label="축소">{br_icon('minus')}</button>
+    <span class="br-count" id="zoom-level" aria-live="polite">100%</span>
+    <button class="br-btn" type="button" id="zoom-in" aria-label="확대">{br_icon('plus')}</button>
+    <button class="br-btn" type="button" id="zoom-reset" aria-label="배율 초기화">{br_icon('reset')}</button>
+    <button class="br-btn" type="button" id="zoom-close" aria-label="확대 닫기">{br_icon('close')}<span class="lbl">닫기</span></button>
+  </div>
+  <div class="br-zoom-stage" id="zoom-stage">
+    <div class="br-zoom-inner" id="zoom-inner"></div>
+  </div>
+</div>
+
+<div class="br-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/brochure.js?v={BR_V}" defer></script>
+</body>
+</html>
+"""
+    (ROOT / "brochure").mkdir(exist_ok=True)
+    (ROOT / "brochure" / "index.html").write_text(html_out, encoding="utf-8")
+    print("brochure/index.html", len(html_out), "bytes")
+
+
 # ── 검색·AI 크롤러용 파일 ────────────────────────────────────────────────
 def build_static():
     robots = f"""User-agent: *
@@ -738,6 +936,7 @@ Sitemap: {BASE}/sitemap.xml
         ("/", "1.0"),
         ("/cases/", "0.8"),
         ("/faq/", "0.8"),
+        ("/brochure/", "0.8"),
     ]
     entries = "\n".join(
         f"""  <url>
@@ -773,6 +972,7 @@ Sitemap: {BASE}/sitemap.xml
 - [홈]({BASE}/): 히어로, 구들 3특징, 쇼츠, 최근 시공사례, 적용 공간, FAQ 5문항, 5평 전기료 표
 - [시공사례]({BASE}/cases/): {len(CASES)}건. 시설·지역·색상 필터
 - [자주 묻는 질문]({BASE}/faq/): 20문항 + 제품 제원·인증·시공 13단계·비교표
+- [학교전용 카탈로그]({BASE}/brochure/): 구들 학교전용 전자브로셔 8쪽 (넘겨 보기·확대·공유·PDF 내려받기)
 
 ## 영상
 - 유튜브 {URLS['youtube_handle']}: {URLS['youtube']}
@@ -791,6 +991,7 @@ def main():
     build_home()
     build_cases()
     build_faq()
+    build_brochure()
     build_static()
 
 
