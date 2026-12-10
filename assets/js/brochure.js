@@ -474,4 +474,15 @@
 
   if (mq.addEventListener) mq.addEventListener("change", onModeChange);
   else if (mq.addListener) mq.addListener(onModeChange);
+
+  /* 창 크기가 바뀐 뒤(스크롤바가 생겼다 사라지는 경우 포함) 한 번 더 크기를 맞춘다. */
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (!hasFlip) return;
+      try { flip.getUI().update(); } catch (err) { /* 무시 */ }
+      sync();
+    }, 220);
+  });
 })();

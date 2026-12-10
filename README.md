@@ -119,5 +119,6 @@ canonical·OG·sitemap·robots·llms가 한꺼번에 바뀝니다.
 
 `page-flip.browser.js`는 jsDelivr(`page-flip@2.0.7`)에서 받아 저장했고, 스크립트 주소에 `?v=2.0.7`을 붙여 캐시를 갱신합니다. 쪽 수를 바꾸면 `build.py`의 `BROCHURE_PAGES`도 함께 고칩니다.
 
-검증(2026-12-10, 라이브 https://marudoctor.pages.dev): 홈 메뉴 `카탈로그` → `/brochure/` 이동, 8쪽 이미지 200·naturalWidth 1350,
-1-2 → 3-4 → (쪽 이동) 7-8 → 1-2, 확대 125%·닫기, 공유 토스트, PDF 200(application/pdf), 전체화면 진입·해제, 390×844 모바일 1쪽 넘김 확인.
+검증(2026-12-10 StPageFlip 전환 후, 라이브 https://marudoctor.pages.dev): 1920 PC에서 1-2 → 3-4 → 5-6 → 7-8 펼침과 쪽수·버튼 상태 정상, 쪽 번호 4 점프 → 3-4,
+확대(100→125%)·드래그·ESC 닫기, 공유 토스트("브로셔 링크가 복사되었어요!"), PDF 200(application/pdf), 전체화면 진입·해제, 키보드 ←/→,
+390×844 모바일 1쪽(1/8 → 2/8)과 390↔1000px 실시간 리사이즈 시 펼침·1쪽 전환·비율(0.7068) 유지 확인.
