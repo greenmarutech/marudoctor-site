@@ -538,6 +538,33 @@ select {
   border: 1px dashed var(--line);
   border-radius: var(--radius);
 }
+.cases-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+.btn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--page);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.btn-more span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.btn-more:hover { border-color: var(--green); color: var(--green); background: var(--card); }
+.btn-more:hover span { color: var(--green); }
+.btn-more[hidden] { display: none; }
 
 /* ── 이런 곳에 씁니다 ─────────────────────────────────────────────────── */
 .places {

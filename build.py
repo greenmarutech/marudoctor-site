@@ -44,6 +44,7 @@ COLOR_SWATCH = {
     "오크스트립": ("#C6A379", "#A17C54"),
     "그레이쏘컷": ("#A8A59E", "#86847E"),
     "내추럴오크": ("#D8BE95", "#B5976B"),
+    "마호가니": ("#8E5A3C", "#6B3F27"),
 }
 
 
@@ -529,9 +530,9 @@ def build_cases():
     seo = SITE["seo"]["cases"]
     c = SITE["cases"]
     facilities = sorted({x["facility"] for x in CASES}, key=lambda s: s)
-    regions = ["서울", "경기", "충남", "강원", "경남", "부산", "울산"]
+    regions = ["서울", "경기", "인천", "충남", "충북", "강원", "경남", "부산", "울산"]
     regions = [r for r in regions if any(x["region_group"] == r for x in CASES)]
-    colors = ["스위트오크", "오크스트립", "그레이쏘컷", "내추럴오크"]
+    colors = ["스위트오크", "오크스트립", "그레이쏘컷", "내추럴오크", "마호가니"]
 
     def opts(values):
         return "".join(f'<option value="{a_esc(v)}">{esc(v)}</option>' for v in values)
@@ -566,6 +567,9 @@ def build_cases():
     <p class="filter-count" id="f-count" aria-live="polite">전체 <b>{len(CASES)}</b>건</p>
   </div>
   <div class="cases-grid" id="case-grid">{cards}
+  </div>
+  <div class="cases-more">
+    <button class="btn-more" type="button" id="case-more" aria-controls="case-grid" hidden>더 보기</button>
   </div>
   <p class="empty" id="case-empty" hidden>조건에 맞는 사례가 없습니다. 다른 조건을 골라 보시거나 전화로 물어보세요.</p>
 </section>

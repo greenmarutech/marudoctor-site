@@ -111,33 +111,56 @@
   var fReset = $("#f-reset");
   var fCount = $("#f-count");
   var caseEmpty = $("#case-empty");
+  var caseMore = $("#case-more");
 
   if (grid) {
-    var applyCases = function () {
+    var STEP = 15;          // 처음 보여줄 건수이자 한 번에 더 보여줄 건수
+    var limit = STEP;
+
+    var applyCases = function (reset) {
       var fac = fFacility ? fFacility.value : "";
       var reg = fRegion ? fRegion.value : "";
       var col = fColor ? fColor.value : "";
-      var shown = 0;
+      if (reset) limit = STEP;
+      var matched = 0;
       $$(".case-card", grid).forEach(function (card) {
         var ok = (!fac || card.getAttribute("data-facility") === fac) &&
                  (!reg || card.getAttribute("data-region") === reg) &&
                  (!col || card.getAttribute("data-color") === col);
-        card.hidden = !ok;
-        if (ok) shown++;
+        if (!ok) { card.hidden = true; return; }
+        matched++;
+        card.hidden = matched > limit;
       });
-      if (fCount) fCount.innerHTML = "전체 <b>" + shown + "</b>건";
-      if (caseEmpty) caseEmpty.hidden = shown !== 0;
+      var visible = Math.min(matched, limit);
+      if (fCount) {
+        fCount.innerHTML = matched > limit
+          ? "전체 <b>" + matched + "</b>건 중 <b>" + visible + "</b>건 표시"
+          : "전체 <b>" + matched + "</b>건";
+      }
+      if (caseEmpty) caseEmpty.hidden = matched !== 0;
+      if (caseMore) {
+        var rest = matched - visible;
+        caseMore.hidden = rest <= 0;
+        caseMore.innerHTML = rest > 0 ? "더 보기 <span>" + rest + "건</span>" : "더 보기";
+      }
     };
+
     [fFacility, fRegion, fColor].forEach(function (sel) {
-      if (sel) sel.addEventListener("change", applyCases);
+      if (sel) sel.addEventListener("change", function () { applyCases(true); });
     });
     if (fReset) {
       fReset.addEventListener("click", function () {
         [fFacility, fRegion, fColor].forEach(function (sel) { if (sel) sel.value = ""; });
-        applyCases();
+        applyCases(true);
       });
     }
-    applyCases();
+    if (caseMore) {
+      caseMore.addEventListener("click", function () {
+        limit += STEP;
+        applyCases(false);
+      });
+    }
+    applyCases(true);
   }
 
   /* ── 사례 상세 모달 ─────────────────────────────────────────── */

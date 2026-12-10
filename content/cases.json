@@ -1034,6 +1034,1441 @@
       ],
       "detail": {},
       "video": null
+    },
+    {
+      "slug": "gangnam-church-lounge",
+      "title": "서울 강남 교회 휴게실",
+      "facility": "종교",
+      "region": "서울 강남",
+      "region_group": "서울",
+      "color": "그레이쏘컷",
+      "scale": "휴게실 2.5평",
+      "date": "2026-10",
+      "featured": false,
+      "summary": "강남 교회 건물 안 2.5평 휴게실을 그레이쏘컷으로 시공했습니다. 좁은 공간이라 문턱과 몰딩 높이를 맞춰 마감했습니다.",
+      "image": "assets/img/cases/gangnam-church-lounge/thumb.webp",
+      "image_alt": "서울 강남 서울 강남 교회 휴게실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/gangnam-church-lounge/01.webp",
+          "alt": "서울 강남 서울 강남 교회 휴게실 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/gangnam-church-lounge/02.webp",
+          "alt": "서울 강남 서울 강남 교회 휴게실 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/gangnam-church-lounge/03.webp",
+          "alt": "서울 강남 서울 강남 교회 휴게실 휴게실 마감",
+          "caption": "휴게실 마감"
+        },
+        {
+          "src": "assets/img/cases/gangnam-church-lounge/04.webp",
+          "alt": "서울 강남 서울 강남 교회 휴게실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "서울 강남 교회 건물 안 2.5평 휴게실. 바로 옆이 사무 공간이라 공정을 짧게 잡았습니다.",
+        "시공 내용": "기존 바닥을 정리한 뒤 단열재와 발열선을 깔고 그레이쏘컷으로 마감했습니다. 조절기는 출입문 옆에 두었습니다.",
+        "결과": "휴게실과 옆 복도까지 바닥이 고르게 데워지는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "guri-dongseong-church",
+      "title": "구리 동성교회 목양실",
+      "facility": "종교",
+      "region": "구리",
+      "region_group": "경기",
+      "color": "오크스트립",
+      "scale": "목양실 3.7평",
+      "date": "2026-04",
+      "featured": false,
+      "summary": "구리 동성교회 목양실 3.7평을 오크스트립으로 시공했습니다. 좁은 방이라 자재 반입 동선을 먼저 확인하고 진행했습니다.",
+      "image": "assets/img/cases/guri-dongseong-church/thumb.webp",
+      "image_alt": "구리 구리 동성교회 목양실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/guri-dongseong-church/01.webp",
+          "alt": "구리 구리 동성교회 목양실 교회 외경",
+          "caption": "교회 외경"
+        },
+        {
+          "src": "assets/img/cases/guri-dongseong-church/02.webp",
+          "alt": "구리 구리 동성교회 목양실 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/guri-dongseong-church/03.webp",
+          "alt": "구리 구리 동성교회 목양실 바닥 정리",
+          "caption": "바닥 정리"
+        },
+        {
+          "src": "assets/img/cases/guri-dongseong-church/04.webp",
+          "alt": "구리 구리 동성교회 목양실 목양실 마감",
+          "caption": "목양실 마감"
+        }
+      ],
+      "detail": {
+        "현장 조건": "구리 동성교회 목양실 3.7평. 방으로 들어가는 폭이 좁아 자재를 나눠 반입했습니다.",
+        "시공 내용": "기존 바닥을 걷어내고 단열재와 발열선을 포설한 뒤 오크스트립으로 마감했습니다.",
+        "결과": "바닥 전체가 고르게 데워지는 것을 열화상으로 확인하고 마무리했습니다."
+      }
+    },
+    {
+      "slug": "hwaseong-factory-office",
+      "title": "화성 공장 사무실 판넬 철거 후 재시공",
+      "facility": "사무실",
+      "region": "화성",
+      "region_group": "경기",
+      "color": "내추럴오크",
+      "scale": "사무실 8.2평",
+      "date": "2026-12",
+      "featured": false,
+      "summary": "판넬로 덮여 있던 화성 공장 사무실 8.2평을 판넬 철거 후 구들로 다시 시공했습니다. 사무 가구는 옮겼다 제자리에 돌려놓았습니다.",
+      "image": "assets/img/cases/hwaseong-factory-office/thumb.webp",
+      "image_alt": "화성 화성 공장 사무실 판넬 철거 후 재시공 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/hwaseong-factory-office/01.webp",
+          "alt": "화성 화성 공장 사무실 판넬 철거 후 재시공 공장 외경",
+          "caption": "공장 외경"
+        },
+        {
+          "src": "assets/img/cases/hwaseong-factory-office/02.webp",
+          "alt": "화성 화성 공장 사무실 판넬 철거 후 재시공 판넬 철거",
+          "caption": "판넬 철거"
+        },
+        {
+          "src": "assets/img/cases/hwaseong-factory-office/03.webp",
+          "alt": "화성 화성 공장 사무실 판넬 철거 후 재시공 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/hwaseong-factory-office/04.webp",
+          "alt": "화성 화성 공장 사무실 판넬 철거 후 재시공 마감 작업",
+          "caption": "마감 작업"
+        }
+      ],
+      "detail": {
+        "현장 조건": "화성 공장 안 8.2평 사무실. 기존에 판넬 마감이 깔려 있었습니다.",
+        "시공 내용": "판넬과 기존 마감을 걷어내고 단열재와 발열선을 포설한 뒤 내추럴오크로 마감했습니다. 책상과 서류장은 작업 구역 밖으로 옮겼다가 제자리에 놓았습니다.",
+        "결과": "판넬 위가 아니라 바닥에서 직접 열이 올라오도록 마무리했고, 발열 상태를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "yeoksam-somssi-office",
+      "title": "역삼동 솜씨빌딩 사무실",
+      "facility": "사무실",
+      "region": "서울 강남",
+      "region_group": "서울",
+      "color": "오크스트립",
+      "scale": "사무실 6평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "역삼동 솜씨빌딩 6평 사무실을 오크스트립으로 시공했습니다. 이사 전 빈 사무실 상태에서 바닥 공사를 먼저 마쳤습니다.",
+      "image": "assets/img/cases/yeoksam-somssi-office/thumb.webp",
+      "image_alt": "서울 강남 역삼동 솜씨빌딩 사무실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/yeoksam-somssi-office/01.webp",
+          "alt": "서울 강남 역삼동 솜씨빌딩 사무실 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/yeoksam-somssi-office/02.webp",
+          "alt": "서울 강남 역삼동 솜씨빌딩 사무실 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/yeoksam-somssi-office/03.webp",
+          "alt": "서울 강남 역삼동 솜씨빌딩 사무실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/yeoksam-somssi-office/04.webp",
+          "alt": "서울 강남 역삼동 솜씨빌딩 사무실 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "역삼동 솜씨빌딩 안 6평 사무실. 입주 전이라 집기 없이 빈 상태였습니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 깐 뒤 오크스트립으로 마감했습니다. 콘센트와 조절기 위치는 사무 가구 배치에 맞춰 잡았습니다.",
+        "결과": "창가까지 온도 차이 없이 데워지는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "suwon-hian-office",
+      "title": "수원 하이안오피스 건축사사무소",
+      "facility": "사무실",
+      "region": "수원",
+      "region_group": "경기",
+      "color": "그레이쏘컷",
+      "scale": "사무실 10.5평",
+      "date": "2026-09",
+      "featured": false,
+      "summary": "수원 하이안오피스에 들어간 건축사사무소 10.5평을 그레이쏘컷으로 시공했습니다. 도면 작업 공간이라 조도와 바닥 색을 맞춰 골랐습니다.",
+      "image": "assets/img/cases/suwon-hian-office/thumb.webp",
+      "image_alt": "수원 수원 하이안오피스 건축사사무소 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/suwon-hian-office/01.webp",
+          "alt": "수원 수원 하이안오피스 건축사사무소 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/suwon-hian-office/02.webp",
+          "alt": "수원 수원 하이안오피스 건축사사무소 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/suwon-hian-office/03.webp",
+          "alt": "수원 수원 하이안오피스 건축사사무소 사무실 마감",
+          "caption": "사무실 마감"
+        },
+        {
+          "src": "assets/img/cases/suwon-hian-office/04.webp",
+          "alt": "수원 수원 하이안오피스 건축사사무소 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "수원 하이안오피스 안 건축사사무소 10.5평. 사무실과 회의 공간이 한 공간에 있습니다.",
+        "시공 내용": "기존 바닥을 걷어내고 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다.",
+        "결과": "책상 아래와 창가 쪽 바닥 온도가 고르게 올라오는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "yongin-office-shop",
+      "title": "용인 사무실·상가",
+      "facility": "사무실",
+      "region": "용인",
+      "region_group": "경기",
+      "color": "그레이쏘컷",
+      "scale": "7평",
+      "date": "2026-10",
+      "featured": false,
+      "summary": "용인 사무실·상가 7평을 그레이쏘컷으로 시공했습니다. 창이 넓은 자리라 창가 쪽 단열을 한 번 더 확인했습니다.",
+      "image": "assets/img/cases/yongin-office-shop/thumb.webp",
+      "image_alt": "용인 용인 사무실·상가 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/yongin-office-shop/01.webp",
+          "alt": "용인 용인 사무실·상가 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/yongin-office-shop/02.webp",
+          "alt": "용인 용인 사무실·상가 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/yongin-office-shop/03.webp",
+          "alt": "용인 용인 사무실·상가 마감 후",
+          "caption": "마감 후"
+        },
+        {
+          "src": "assets/img/cases/yongin-office-shop/04.webp",
+          "alt": "용인 용인 사무실·상가 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "용인 사무실·상가 7평. 창이 넓어 겨울에 바닥이 유난히 차가운 자리였습니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다.",
+        "결과": "창가까지 바닥 온도가 고르게 올라오는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "anseong-factory-office",
+      "title": "안성 공장 사무실·휴게실 3실",
+      "facility": "사무실",
+      "region": "안성",
+      "region_group": "경기",
+      "color": "마호가니",
+      "scale": "3실 20평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "안성 공장 사무실과 휴게실 3실 20평을 마호가니로 시공했습니다. 사무 공간과 쉬는 공간의 바닥을 같은 색으로 맞췄습니다.",
+      "image": "assets/img/cases/anseong-factory-office/thumb.webp",
+      "image_alt": "안성 안성 공장 사무실·휴게실 3실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/anseong-factory-office/01.webp",
+          "alt": "안성 안성 공장 사무실·휴게실 3실 시공 전 사무실",
+          "caption": "시공 전 사무실"
+        },
+        {
+          "src": "assets/img/cases/anseong-factory-office/02.webp",
+          "alt": "안성 안성 공장 사무실·휴게실 3실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/anseong-factory-office/03.webp",
+          "alt": "안성 안성 공장 사무실·휴게실 3실 휴게실 마감",
+          "caption": "휴게실 마감"
+        },
+        {
+          "src": "assets/img/cases/anseong-factory-office/04.webp",
+          "alt": "안성 안성 공장 사무실·휴게실 3실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "안성 공장 안 사무실·휴게실 3실, 모두 20평. 책상과 소파가 있는 상태였습니다.",
+        "시공 내용": "집기를 한쪽으로 모아 두고 기존 바닥을 정리한 뒤 단열재와 발열선을 포설하고 마호가니로 마감했습니다.",
+        "결과": "세 실 모두 바닥이 고르게 데워지는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "incheon-redcross-hospital",
+      "title": "인천적십자병원 휴게실",
+      "facility": "병원",
+      "region": "인천 연수",
+      "region_group": "인천",
+      "color": "오크스트립",
+      "scale": "휴게실 4평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "인천적십자병원 휴게실 4평을 오크스트립으로 시공했습니다. 병원 안 공사라 소음과 먼지가 다른 층으로 가지 않게 막고 진행했습니다.",
+      "image": "assets/img/cases/incheon-redcross-hospital/thumb.webp",
+      "image_alt": "인천 연수 인천적십자병원 휴게실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/incheon-redcross-hospital/01.webp",
+          "alt": "인천 연수 인천적십자병원 휴게실 병원 외경",
+          "caption": "병원 외경"
+        },
+        {
+          "src": "assets/img/cases/incheon-redcross-hospital/02.webp",
+          "alt": "인천 연수 인천적십자병원 휴게실 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/incheon-redcross-hospital/03.webp",
+          "alt": "인천 연수 인천적십자병원 휴게실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/incheon-redcross-hospital/04.webp",
+          "alt": "인천 연수 인천적십자병원 휴게실 휴게실 마감",
+          "caption": "휴게실 마감"
+        }
+      ],
+      "detail": {
+        "현장 조건": "인천적십자병원 안 4평 휴게실. 바로 옆과 위층이 진료 공간이었습니다.",
+        "시공 내용": "출입구에 방진막을 세우고 기존 바닥을 정리한 뒤 단열재와 발열선을 포설해 오크스트립으로 마감했습니다.",
+        "결과": "복도까지 이어지는 바닥 온도를 열화상으로 확인하고 마무리했습니다."
+      }
+    },
+    {
+      "slug": "yeouido-stmary-dormitory",
+      "title": "여의도성모병원 기숙사 23실",
+      "facility": "병원",
+      "region": "서울 영등포",
+      "region_group": "서울",
+      "color": "내추럴오크",
+      "scale": "기숙사 23실 95평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "가톨릭대학교 여의도성모병원 기숙사 23실 95평을 내추럴오크로 시공했습니다. 한 층을 통째로 쓰는 현장이라 호실을 나눠 공정을 돌렸습니다.",
+      "image": "assets/img/cases/yeouido-stmary-dormitory/thumb.webp",
+      "image_alt": "서울 영등포 여의도성모병원 기숙사 23실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/yeouido-stmary-dormitory/01.webp",
+          "alt": "서울 영등포 여의도성모병원 기숙사 23실 병원 외경",
+          "caption": "병원 외경"
+        },
+        {
+          "src": "assets/img/cases/yeouido-stmary-dormitory/02.webp",
+          "alt": "서울 영등포 여의도성모병원 기숙사 23실 기숙사 복도 시공 전",
+          "caption": "기숙사 복도 시공 전"
+        },
+        {
+          "src": "assets/img/cases/yeouido-stmary-dormitory/03.webp",
+          "alt": "서울 영등포 여의도성모병원 기숙사 23실 분전반 점검",
+          "caption": "분전반 점검"
+        },
+        {
+          "src": "assets/img/cases/yeouido-stmary-dormitory/04.webp",
+          "alt": "서울 영등포 여의도성모병원 기숙사 23실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "여의도성모병원 기숙사 요셉관 4·5층 23실, 95평. 입주자가 있는 호실은 비켜 가며 진행했습니다.",
+        "시공 내용": "호실별로 기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 내추럴오크로 마감했습니다.",
+        "결과": "23실 전 호실의 바닥 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "namyangju-dental",
+      "title": "남양주 치과 진료실 외 3실",
+      "facility": "병원",
+      "region": "남양주",
+      "region_group": "경기",
+      "color": "그레이쏘컷",
+      "scale": "4실 32평",
+      "date": "2026-09",
+      "featured": false,
+      "summary": "남양주 치과 진료실과 대기 공간 4실 32평을 그레이쏘컷으로 시공했습니다. 진료 장비 배선을 피해 바닥을 깔았습니다.",
+      "image": "assets/img/cases/namyangju-dental/thumb.webp",
+      "image_alt": "남양주 남양주 치과 진료실 외 3실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/namyangju-dental/01.webp",
+          "alt": "남양주 남양주 치과 진료실 외 3실 진료실 시공 전",
+          "caption": "진료실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/namyangju-dental/02.webp",
+          "alt": "남양주 남양주 치과 진료실 외 3실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/namyangju-dental/03.webp",
+          "alt": "남양주 남양주 치과 진료실 외 3실 배선·콘센트",
+          "caption": "배선·콘센트"
+        },
+        {
+          "src": "assets/img/cases/namyangju-dental/04.webp",
+          "alt": "남양주 남양주 치과 진료실 외 3실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "남양주 치과 건물 3층, 진료실과 대기 공간 4실 32평. 진료 장비와 의자 배선이 바닥으로 지나갑니다.",
+        "시공 내용": "장비 배선 위치를 표시해 두고 그 자리를 비켜 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다.",
+        "결과": "장비 자리까지 바닥 온도가 고르게 올라오는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "suwon-care-home",
+      "title": "수원 효행노인요양원 3실",
+      "facility": "병원",
+      "region": "수원",
+      "region_group": "경기",
+      "color": "마호가니",
+      "scale": "3실 32평",
+      "date": "2026-09",
+      "featured": false,
+      "summary": "수원 효행노인요양원 3실 32평을 마호가니로 시공했습니다. 어르신이 계시는 공간이라 먼지를 줄이는 방식으로 진행했습니다.",
+      "image": "assets/img/cases/suwon-care-home/thumb.webp",
+      "image_alt": "수원 수원 효행노인요양원 3실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/suwon-care-home/01.webp",
+          "alt": "수원 수원 효행노인요양원 3실 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/suwon-care-home/02.webp",
+          "alt": "수원 수원 효행노인요양원 3실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/suwon-care-home/03.webp",
+          "alt": "수원 수원 효행노인요양원 3실 침실 마감",
+          "caption": "침실 마감"
+        },
+        {
+          "src": "assets/img/cases/suwon-care-home/04.webp",
+          "alt": "수원 수원 효행노인요양원 3실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "수원 효행노인요양원 침실과 거실 3실, 32평. 생활 중인 공간이었습니다.",
+        "시공 내용": "집진기를 세우고 집기를 옮겼다 제자리에 돌려놓으며 단열재와 발열선을 시공하고 마호가니로 마감했습니다.",
+        "결과": "침실과 거실 모두 바닥이 고르게 데워지는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "asan-highschool",
+      "title": "아산 고등학교 2실 판넬 철거 후 재시공",
+      "facility": "학교",
+      "region": "아산",
+      "region_group": "충남",
+      "color": "내추럴오크",
+      "scale": "2실 15.3평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "아산 고등학교 조리사 휴게실 등 2실 15.3평을 판넬 철거 후 구들로 시공했습니다. 방학 아닌 학기 중이라 하루 만에 끝냈습니다.",
+      "image": "assets/img/cases/asan-highschool/thumb.webp",
+      "image_alt": "아산 아산 고등학교 2실 판넬 철거 후 재시공 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/asan-highschool/01.webp",
+          "alt": "아산 아산 고등학교 2실 판넬 철거 후 재시공 학교 외경",
+          "caption": "학교 외경"
+        },
+        {
+          "src": "assets/img/cases/asan-highschool/02.webp",
+          "alt": "아산 아산 고등학교 2실 판넬 철거 후 재시공 교실 시공 전",
+          "caption": "교실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/asan-highschool/03.webp",
+          "alt": "아산 아산 고등학교 2실 판넬 철거 후 재시공 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/asan-highschool/04.webp",
+          "alt": "아산 아산 고등학교 2실 판넬 철거 후 재시공 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "아산 고등학교 지하 1층, 조리사 남녀 휴게실 2실 15.3평. 기존에 판넬 마감이 깔려 있었습니다.",
+        "시공 내용": "판넬과 기존 마감을 걷어내고 단열재와 발열선을 포설한 뒤 내추럴오크로 마감했습니다.",
+        "결과": "두 실 모두 바닥 발열을 열화상으로 확인하고 사물함 자리까지 마감했습니다."
+      }
+    },
+    {
+      "slug": "guri-topyeong-middle",
+      "title": "구리 토평중학교 휴게실",
+      "facility": "학교",
+      "region": "구리",
+      "region_group": "경기",
+      "color": "내추럴오크",
+      "scale": "휴게실 3.3평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "구리 토평중학교 조리원 휴게실 3.3평을 내추럴오크로 시공했습니다. 싱크대가 붙어 있어 그 자리를 비켜 마감했습니다.",
+      "image": "assets/img/cases/guri-topyeong-middle/thumb.webp",
+      "image_alt": "구리 구리 토평중학교 휴게실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/guri-topyeong-middle/01.webp",
+          "alt": "구리 구리 토평중학교 휴게실 휴게실 시공 전",
+          "caption": "휴게실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/guri-topyeong-middle/02.webp",
+          "alt": "구리 구리 토평중학교 휴게실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/guri-topyeong-middle/03.webp",
+          "alt": "구리 구리 토평중학교 휴게실 마감 후",
+          "caption": "마감 후"
+        },
+        {
+          "src": "assets/img/cases/guri-topyeong-middle/04.webp",
+          "alt": "구리 구리 토평중학교 휴게실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "구리 토평중학교 1층 조리원 휴게실 3.3평. 싱크대와 수납장이 붙어 있었습니다.",
+        "시공 내용": "수납장 아래 자리를 비켜 단열재와 발열선을 포설하고 내추럴오크로 마감했습니다.",
+        "결과": "좁은 공간이지만 바닥 전체가 데워지는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "osan-notredame-kinder",
+      "title": "오산 노틀담유치원 2실",
+      "facility": "보육",
+      "region": "오산",
+      "region_group": "경기",
+      "color": "스위트오크",
+      "scale": "2실 18평",
+      "date": "2026-08",
+      "featured": false,
+      "summary": "오산 노틀담유치원 2실 18평을 스위트오크로 시공했습니다. 아이들이 걷는 공간이라 마감 이음매를 매끄럽게 처리했습니다.",
+      "image": "assets/img/cases/osan-notredame-kinder/thumb.webp",
+      "image_alt": "오산 오산 노틀담유치원 2실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/osan-notredame-kinder/01.webp",
+          "alt": "오산 오산 노틀담유치원 2실 유치원 외경",
+          "caption": "유치원 외경"
+        },
+        {
+          "src": "assets/img/cases/osan-notredame-kinder/02.webp",
+          "alt": "오산 오산 노틀담유치원 2실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/osan-notredame-kinder/03.webp",
+          "alt": "오산 오산 노틀담유치원 2실 복도 마감",
+          "caption": "복도 마감"
+        },
+        {
+          "src": "assets/img/cases/osan-notredame-kinder/04.webp",
+          "alt": "오산 오산 노틀담유치원 2실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "오산 노틀담유치원 교실 2실 18평. 블록 유리창이 있는 복도와 이어집니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 스위트오크로 마감했습니다. 분전반과 조절기는 아이 손이 닿지 않는 높이에 두었습니다.",
+        "결과": "교실과 복도 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "yongin-yale-kinder",
+      "title": "용인 예일유치원 판넬 철거 후 재시공",
+      "facility": "보육",
+      "region": "용인",
+      "region_group": "경기",
+      "color": "내추럴오크",
+      "scale": "50평",
+      "date": "2026-01",
+      "featured": false,
+      "summary": "용인 예일유치원 50평을 판넬 철거 후 구들로 다시 시공했습니다. 기둥이 많은 넓은 홀이라 구역을 나눠 순서대로 깔았습니다.",
+      "image": "assets/img/cases/yongin-yale-kinder/thumb.webp",
+      "image_alt": "용인 용인 예일유치원 판넬 철거 후 재시공 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/yongin-yale-kinder/01.webp",
+          "alt": "용인 용인 예일유치원 판넬 철거 후 재시공 유치원 외경",
+          "caption": "유치원 외경"
+        },
+        {
+          "src": "assets/img/cases/yongin-yale-kinder/02.webp",
+          "alt": "용인 용인 예일유치원 판넬 철거 후 재시공 홀 시공 전",
+          "caption": "홀 시공 전"
+        },
+        {
+          "src": "assets/img/cases/yongin-yale-kinder/03.webp",
+          "alt": "용인 용인 예일유치원 판넬 철거 후 재시공 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/yongin-yale-kinder/04.webp",
+          "alt": "용인 용인 예일유치원 판넬 철거 후 재시공 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "용인 예일유치원 50평 홀. 기존에 판넬 마감이 깔려 있었고 기둥이 여러 개 서 있습니다.",
+        "시공 내용": "판넬과 기존 마감을 걷어내고 단열재와 발열선을 포설한 뒤 내추럴오크로 마감했습니다. 기둥 주변은 재단해 맞췄습니다.",
+        "결과": "넓은 홀 전체의 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "gwangmyeong-kinder",
+      "title": "광명 유치원·어린이집",
+      "facility": "보육",
+      "region": "광명",
+      "region_group": "경기",
+      "color": "내추럴오크",
+      "scale": "2.5평",
+      "date": "2024-10",
+      "featured": false,
+      "summary": "광명 유치원·어린이집 2.5평을 내추럴오크로 시공했습니다. 좁은 교실이라 집기를 밖으로 빼 두고 하루에 마쳤습니다.",
+      "image": "assets/img/cases/gwangmyeong-kinder/thumb.webp",
+      "image_alt": "광명 광명 유치원·어린이집 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/gwangmyeong-kinder/01.webp",
+          "alt": "광명 광명 유치원·어린이집 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/gwangmyeong-kinder/02.webp",
+          "alt": "광명 광명 유치원·어린이집 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/gwangmyeong-kinder/03.webp",
+          "alt": "광명 광명 유치원·어린이집 복도 마감",
+          "caption": "복도 마감"
+        },
+        {
+          "src": "assets/img/cases/gwangmyeong-kinder/04.webp",
+          "alt": "광명 광명 유치원·어린이집 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "광명 유치원·어린이집 2.5평 교실. 교구와 책상이 가득한 상태였습니다.",
+        "시공 내용": "집기를 복도로 빼 두고 기존 바닥을 정리해 단열재와 발열선을 포설한 뒤 내추럴오크로 마감했습니다.",
+        "결과": "교실과 이어지는 복도 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "seosan-kids-room",
+      "title": "서산 어린이집 놀이방",
+      "facility": "보육",
+      "region": "서산",
+      "region_group": "충남",
+      "color": "오크스트립",
+      "scale": "놀이방 7.1평",
+      "date": "2023-07",
+      "featured": false,
+      "summary": "서산 어린이집 놀이방 7.1평을 오크스트립으로 시공했습니다. 아이들이 앉아 노는 자리라 바닥 온도를 낮게 잡고 길게 데우도록 맞췄습니다.",
+      "image": "assets/img/cases/seosan-kids-room/thumb.webp",
+      "image_alt": "서산 서산 어린이집 놀이방 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/seosan-kids-room/01.webp",
+          "alt": "서산 서산 어린이집 놀이방 어린이집 외경",
+          "caption": "어린이집 외경"
+        },
+        {
+          "src": "assets/img/cases/seosan-kids-room/02.webp",
+          "alt": "서산 서산 어린이집 놀이방 놀이방 시공 전",
+          "caption": "놀이방 시공 전"
+        },
+        {
+          "src": "assets/img/cases/seosan-kids-room/03.webp",
+          "alt": "서산 서산 어린이집 놀이방 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/seosan-kids-room/04.webp",
+          "alt": "서산 서산 어린이집 놀이방 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "서산 어린이집 놀이방 7.1평. 창이 한쪽으로 몰려 있어 그쪽이 유난히 차가웠습니다.",
+        "시공 내용": "기존 바닥을 걷어내고 단열재와 발열선을 포설한 뒤 오크스트립으로 마감했습니다. 조절기는 교사가 쓰는 자리 옆에 두었습니다.",
+        "결과": "창가까지 바닥이 고르게 데워지는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "dongdaemun-hugen-hotel",
+      "title": "서울 동대문 휴젠호텔",
+      "facility": "숙박",
+      "region": "서울 동대문",
+      "region_group": "서울",
+      "color": "오크스트립",
+      "scale": "객실 2.5평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "서울 동대문 휴젠호텔 객실 2.5평을 오크스트립으로 시공했습니다. 욕실 문턱과 단차를 맞춰 마감했습니다.",
+      "image": "assets/img/cases/dongdaemun-hugen-hotel/thumb.webp",
+      "image_alt": "서울 동대문 서울 동대문 휴젠호텔 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/dongdaemun-hugen-hotel/01.webp",
+          "alt": "서울 동대문 서울 동대문 휴젠호텔 호텔 외경",
+          "caption": "호텔 외경"
+        },
+        {
+          "src": "assets/img/cases/dongdaemun-hugen-hotel/02.webp",
+          "alt": "서울 동대문 서울 동대문 휴젠호텔 객실 시공 전",
+          "caption": "객실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/dongdaemun-hugen-hotel/03.webp",
+          "alt": "서울 동대문 서울 동대문 휴젠호텔 바닥 배선",
+          "caption": "바닥 배선"
+        },
+        {
+          "src": "assets/img/cases/dongdaemun-hugen-hotel/04.webp",
+          "alt": "서울 동대문 서울 동대문 휴젠호텔 객실 마감",
+          "caption": "객실 마감"
+        }
+      ],
+      "detail": {
+        "현장 조건": "서울 동대문 휴젠호텔 객실 2.5평. 침대와 욕실이 붙은 좁은 구조입니다.",
+        "시공 내용": "침대를 옮기고 기존 바닥을 정리해 단열재와 발열선을 포설한 뒤 오크스트립으로 마감했습니다.",
+        "결과": "욕실 문 앞까지 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "gongju-hotel",
+      "title": "공주 호텔 객실",
+      "facility": "숙박",
+      "region": "공주",
+      "region_group": "충남",
+      "color": "오크스트립",
+      "scale": "객실 4평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "공주 호텔 객실 4평을 오크스트립으로 시공했습니다. 벽돌 벽이 있는 객실이라 조절기 자리를 따로 잡았습니다.",
+      "image": "assets/img/cases/gongju-hotel/thumb.webp",
+      "image_alt": "공주 공주 호텔 객실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/gongju-hotel/01.webp",
+          "alt": "공주 공주 호텔 객실 호텔 외경",
+          "caption": "호텔 외경"
+        },
+        {
+          "src": "assets/img/cases/gongju-hotel/02.webp",
+          "alt": "공주 공주 호텔 객실 객실 시공 전",
+          "caption": "객실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/gongju-hotel/03.webp",
+          "alt": "공주 공주 호텔 객실 객실 마감 작업",
+          "caption": "객실 마감 작업"
+        },
+        {
+          "src": "assets/img/cases/gongju-hotel/04.webp",
+          "alt": "공주 공주 호텔 객실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "공주 호텔 객실 4평. 벽체가 벽돌로 마감된 방이었습니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 오크스트립으로 마감했습니다. 조절기는 벽돌 벽에 고정했습니다.",
+        "결과": "객실 바닥 전체의 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "cheongju-miho-motel",
+      "title": "청주 미호모텔 23실",
+      "facility": "숙박",
+      "region": "청주",
+      "region_group": "충북",
+      "color": "내추럴오크",
+      "scale": "23실 92평",
+      "date": "2026-10",
+      "featured": false,
+      "summary": "청주 미호모텔 23실 92평을 내추럴오크로 시공했습니다. 영업 중인 숙소라 호실을 나눠 순서대로 진행했습니다.",
+      "image": "assets/img/cases/cheongju-miho-motel/thumb.webp",
+      "image_alt": "청주 청주 미호모텔 23실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/cheongju-miho-motel/01.webp",
+          "alt": "청주 청주 미호모텔 23실 모텔 외경",
+          "caption": "모텔 외경"
+        },
+        {
+          "src": "assets/img/cases/cheongju-miho-motel/02.webp",
+          "alt": "청주 청주 미호모텔 23실 객실 시공 전",
+          "caption": "객실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/cheongju-miho-motel/03.webp",
+          "alt": "청주 청주 미호모텔 23실 객실 마감",
+          "caption": "객실 마감"
+        },
+        {
+          "src": "assets/img/cases/cheongju-miho-motel/04.webp",
+          "alt": "청주 청주 미호모텔 23실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "청주 미호모텔 23실, 92평. 영업 중이라 빈 호실부터 순서대로 작업했습니다.",
+        "시공 내용": "호실별로 기존 바닥을 정리해 단열재와 발열선을 포설하고 내추럴오크로 마감했습니다. 복도 조절기는 층별로 나눠 달았습니다.",
+        "결과": "23실 전 호실의 바닥 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "yangpyeong-forest-cabin",
+      "title": "양평 국립자연휴양림 숲속의집 2실",
+      "facility": "숙박",
+      "region": "양평",
+      "region_group": "경기",
+      "color": "내추럴오크",
+      "scale": "2실 9평",
+      "date": "2026-10",
+      "featured": false,
+      "summary": "양평 국립자연휴양림 숲속의집 2실 9평을 내추럴오크로 시공했습니다. 숲 안 독채라 자재를 나눠 옮기며 진행했습니다.",
+      "image": "assets/img/cases/yangpyeong-forest-cabin/thumb.webp",
+      "image_alt": "양평 양평 국립자연휴양림 숲속의집 2실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/yangpyeong-forest-cabin/01.webp",
+          "alt": "양평 양평 국립자연휴양림 숲속의집 2실 숲속의집 외경",
+          "caption": "숲속의집 외경"
+        },
+        {
+          "src": "assets/img/cases/yangpyeong-forest-cabin/02.webp",
+          "alt": "양평 양평 국립자연휴양림 숲속의집 2실 바닥 배선",
+          "caption": "바닥 배선"
+        },
+        {
+          "src": "assets/img/cases/yangpyeong-forest-cabin/03.webp",
+          "alt": "양평 양평 국립자연휴양림 숲속의집 2실 숙소 마감",
+          "caption": "숙소 마감"
+        },
+        {
+          "src": "assets/img/cases/yangpyeong-forest-cabin/04.webp",
+          "alt": "양평 양평 국립자연휴양림 숲속의집 2실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "양평 국립자연휴양림 숲속의집 2실 9평. 차가 들어가지 못하는 독채였습니다.",
+        "시공 내용": "자재를 나눠 옮겨 두고 기존 바닥을 정리해 단열재와 발열선을 포설한 뒤 내추럴오크로 마감했습니다.",
+        "결과": "숙소 바닥이 고르게 데워지는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "osan-terra-tower",
+      "title": "오산 현대테라타워 2실",
+      "facility": "지식산업센터",
+      "region": "오산",
+      "region_group": "경기",
+      "color": "오크스트립",
+      "scale": "2실 5평",
+      "date": "2025-07",
+      "featured": false,
+      "summary": "오산 현대테라타워 2실 5평을 오크스트립으로 시공했습니다. 천장이 높은 호실이라 조절기와 분전반 위치를 먼저 정했습니다.",
+      "image": "assets/img/cases/osan-terra-tower/thumb.webp",
+      "image_alt": "오산 오산 현대테라타워 2실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/osan-terra-tower/01.webp",
+          "alt": "오산 오산 현대테라타워 2실 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/osan-terra-tower/02.webp",
+          "alt": "오산 오산 현대테라타워 2실 호실 시공 전",
+          "caption": "호실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/osan-terra-tower/03.webp",
+          "alt": "오산 오산 현대테라타워 2실 전원 배선",
+          "caption": "전원 배선"
+        },
+        {
+          "src": "assets/img/cases/osan-terra-tower/04.webp",
+          "alt": "오산 오산 현대테라타워 2실 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "오산 현대테라타워 2실 5평. 천장이 높고 벽이 콘크리트로 노출된 호실입니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설해 오크스트립으로 마감했습니다.",
+        "결과": "두 호실 모두 바닥 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "anyang-live-de-haut",
+      "title": "안양 더리브디하우트",
+      "facility": "지식산업센터",
+      "region": "안양",
+      "region_group": "경기",
+      "color": "그레이쏘컷",
+      "scale": "8평",
+      "date": "2024-07",
+      "featured": false,
+      "summary": "안양 더리브디하우트 8평을 그레이쏘컷으로 시공했습니다. 창가가 넓은 호실이라 단열을 두텁게 잡았습니다.",
+      "image": "assets/img/cases/anyang-live-de-haut/thumb.webp",
+      "image_alt": "안양 안양 더리브디하우트 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/anyang-live-de-haut/01.webp",
+          "alt": "안양 안양 더리브디하우트 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/anyang-live-de-haut/02.webp",
+          "alt": "안양 안양 더리브디하우트 호실 시공 전",
+          "caption": "호실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/anyang-live-de-haut/03.webp",
+          "alt": "안양 안양 더리브디하우트 배선 작업",
+          "caption": "배선 작업"
+        },
+        {
+          "src": "assets/img/cases/anyang-live-de-haut/04.webp",
+          "alt": "안양 안양 더리브디하우트 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "안양 더리브디하우트 8평 호실. 한쪽 벽이 통창으로 열려 있습니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다.",
+        "결과": "창가 쪽 바닥 온도가 고르게 올라오는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "bucheon-platform-r",
+      "title": "부천 더플랫폼R",
+      "facility": "지식산업센터",
+      "region": "부천",
+      "region_group": "경기",
+      "color": "그레이쏘컷",
+      "scale": "6평",
+      "date": "2024-07",
+      "featured": false,
+      "summary": "부천 더플랫폼R 6평을 그레이쏘컷으로 시공했습니다. 복도와 이어지는 호실이라 문턱 마감을 맞춰 처리했습니다.",
+      "image": "assets/img/cases/bucheon-platform-r/thumb.webp",
+      "image_alt": "부천 부천 더플랫폼R 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/bucheon-platform-r/01.webp",
+          "alt": "부천 부천 더플랫폼R 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/bucheon-platform-r/02.webp",
+          "alt": "부천 부천 더플랫폼R 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/bucheon-platform-r/03.webp",
+          "alt": "부천 부천 더플랫폼R 콘센트 배선",
+          "caption": "콘센트 배선"
+        },
+        {
+          "src": "assets/img/cases/bucheon-platform-r/04.webp",
+          "alt": "부천 부천 더플랫폼R 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "부천 더플랫폼R 6평 호실. 복도와 문 하나로 이어집니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다. 콘센트는 벽면 배치에 맞춰 옮겼습니다.",
+        "결과": "호실과 복도 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "suwon-gwanggyo-flex",
+      "title": "수원 광교플렉스데시앙 2호실",
+      "facility": "지식산업센터",
+      "region": "수원",
+      "region_group": "경기",
+      "color": "그레이쏘컷",
+      "scale": "2호실 8평",
+      "date": "2024-06",
+      "featured": false,
+      "summary": "수원 광교플렉스데시앙 2개 호실 8평을 그레이쏘컷으로 시공했습니다. 계단이 붙은 호실이라 단차를 맞춰 마감했습니다.",
+      "image": "assets/img/cases/suwon-gwanggyo-flex/thumb.webp",
+      "image_alt": "수원 수원 광교플렉스데시앙 2호실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/suwon-gwanggyo-flex/01.webp",
+          "alt": "수원 수원 광교플렉스데시앙 2호실 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/suwon-gwanggyo-flex/02.webp",
+          "alt": "수원 수원 광교플렉스데시앙 2호실 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/suwon-gwanggyo-flex/03.webp",
+          "alt": "수원 수원 광교플렉스데시앙 2호실 마감 후",
+          "caption": "마감 후"
+        },
+        {
+          "src": "assets/img/cases/suwon-gwanggyo-flex/04.webp",
+          "alt": "수원 수원 광교플렉스데시앙 2호실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "수원 광교플렉스데시앙 2개 호실 8평. 호실 안에 계단이 있습니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다. 계단 앞 단차는 몰딩으로 정리했습니다.",
+        "결과": "두 호실의 바닥 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "ansan-119-center",
+      "title": "안산 119안전센터 8실",
+      "facility": "관공서",
+      "region": "안산",
+      "region_group": "경기",
+      "color": "그레이쏘컷",
+      "scale": "8실 24평",
+      "date": "2026-10",
+      "featured": false,
+      "summary": "안산 119안전센터 2·3층 8실 24평을 그레이쏘컷으로 시공했습니다. 출동이 있는 곳이라 대기실을 먼저 마무리했습니다.",
+      "image": "assets/img/cases/ansan-119-center/thumb.webp",
+      "image_alt": "안산 안산 119안전센터 8실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/ansan-119-center/01.webp",
+          "alt": "안산 안산 119안전센터 8실 센터 외경",
+          "caption": "센터 외경"
+        },
+        {
+          "src": "assets/img/cases/ansan-119-center/02.webp",
+          "alt": "안산 안산 119안전센터 8실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/ansan-119-center/03.webp",
+          "alt": "안산 안산 119안전센터 8실 대기실 마감",
+          "caption": "대기실 마감"
+        },
+        {
+          "src": "assets/img/cases/ansan-119-center/04.webp",
+          "alt": "안산 안산 119안전센터 8실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "안산 119안전센터 2·3층 8실, 24평. 대원이 근무 중인 공간이었습니다.",
+        "시공 내용": "대기실과 휴게실 순서로 기존 바닥을 정리해 단열재와 발열선을 포설하고 그레이쏘컷으로 마감했습니다.",
+        "결과": "8실 모두 바닥 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "changwon-community-hall",
+      "title": "창원 마을회관·경로당",
+      "facility": "관공서",
+      "region": "창원",
+      "region_group": "경남",
+      "color": "스위트오크",
+      "scale": "15평",
+      "date": "2026-10",
+      "featured": false,
+      "summary": "창원 마을회관 경로당 15평을 스위트오크로 시공했습니다. 어르신이 오가는 공간이라 문턱 없이 마감했습니다.",
+      "image": "assets/img/cases/changwon-community-hall/thumb.webp",
+      "image_alt": "창원 창원 마을회관·경로당 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/changwon-community-hall/01.webp",
+          "alt": "창원 창원 마을회관·경로당 회관 외경",
+          "caption": "회관 외경"
+        },
+        {
+          "src": "assets/img/cases/changwon-community-hall/02.webp",
+          "alt": "창원 창원 마을회관·경로당 기존 바닥 철거",
+          "caption": "기존 바닥 철거"
+        },
+        {
+          "src": "assets/img/cases/changwon-community-hall/03.webp",
+          "alt": "창원 창원 마을회관·경로당 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/changwon-community-hall/04.webp",
+          "alt": "창원 창원 마을회관·경로당 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "창원 마을회관 경로당 15평. 마을 어르신이 쓰는 넓은 홀입니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 스위트오크로 마감했습니다. 조절기는 벽면 한 곳에 모았습니다.",
+        "결과": "홀 전체 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "gangnam-ensola-yoga",
+      "title": "강남 엔솔라요가",
+      "facility": "운동",
+      "region": "서울 강남",
+      "region_group": "서울",
+      "color": "그레이쏘컷",
+      "scale": "6평",
+      "date": "2026-12",
+      "featured": false,
+      "summary": "강남 엔솔라요가 6평을 그레이쏘컷으로 시공했습니다. 맨발로 하는 운동 공간이라 마감 이음매와 바닥 온도를 확인했습니다.",
+      "image": "assets/img/cases/gangnam-ensola-yoga/thumb.webp",
+      "image_alt": "서울 강남 강남 엔솔라요가 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/gangnam-ensola-yoga/01.webp",
+          "alt": "서울 강남 강남 엔솔라요가 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/gangnam-ensola-yoga/02.webp",
+          "alt": "서울 강남 강남 엔솔라요가 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/gangnam-ensola-yoga/03.webp",
+          "alt": "서울 강남 강남 엔솔라요가 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/gangnam-ensola-yoga/04.webp",
+          "alt": "서울 강남 강남 엔솔라요가 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "강남 엔솔라요가 6평. 창이 한쪽으로 열려 있고 천장 조명이 낮게 걸려 있습니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다.",
+        "결과": "바닥 전체가 고르게 데워지는 것을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "incheon-yoga-studio",
+      "title": "인천 연수 요가원",
+      "facility": "운동",
+      "region": "인천 연수",
+      "region_group": "인천",
+      "color": "스위트오크",
+      "scale": "17평",
+      "date": "2026-09",
+      "featured": false,
+      "summary": "인천 연수 요가원 17평을 스위트오크로 시공했습니다. 수업 시간 사이로 공정을 나눠 진행했습니다.",
+      "image": "assets/img/cases/incheon-yoga-studio/thumb.webp",
+      "image_alt": "인천 연수 인천 연수 요가원 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/incheon-yoga-studio/01.webp",
+          "alt": "인천 연수 인천 연수 요가원 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/incheon-yoga-studio/02.webp",
+          "alt": "인천 연수 인천 연수 요가원 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/incheon-yoga-studio/03.webp",
+          "alt": "인천 연수 인천 연수 요가원 단열 포설",
+          "caption": "단열 포설"
+        },
+        {
+          "src": "assets/img/cases/incheon-yoga-studio/04.webp",
+          "alt": "인천 연수 인천 연수 요가원 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "인천 연수 엔젤빌딩 5층 요가원 17평. 수업이 있는 날은 비켜 가며 작업했습니다.",
+        "시공 내용": "기존 바닥을 정리해 단열재와 발열선을 포설하고 스위트오크로 마감했습니다.",
+        "결과": "수업 공간과 대기 자리 모두 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "seongbuk-pole-dance",
+      "title": "성북 폴댄스학원",
+      "facility": "운동",
+      "region": "서울 성북",
+      "region_group": "서울",
+      "color": "그레이쏘컷",
+      "scale": "13평",
+      "date": "2026-09",
+      "featured": false,
+      "summary": "성북 폴댄스학원 13평을 그레이쏘컷으로 시공했습니다. 지하 연습실이라 단열과 환기 상태를 먼저 확인했습니다.",
+      "image": "assets/img/cases/seongbuk-pole-dance/thumb.webp",
+      "image_alt": "서울 성북 성북 폴댄스학원 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/seongbuk-pole-dance/01.webp",
+          "alt": "서울 성북 성북 폴댄스학원 건물 외경",
+          "caption": "건물 외경"
+        },
+        {
+          "src": "assets/img/cases/seongbuk-pole-dance/02.webp",
+          "alt": "서울 성북 성북 폴댄스학원 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/seongbuk-pole-dance/03.webp",
+          "alt": "서울 성북 성북 폴댄스학원 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/seongbuk-pole-dance/04.webp",
+          "alt": "서울 성북 성북 폴댄스학원 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "성북 폴댄스학원 13평. 지하 1층 연습실이었습니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다.",
+        "결과": "연습실 바닥 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "yeongjong-gx-room",
+      "title": "인천 영종 GX룸 돌봄센터",
+      "facility": "운동",
+      "region": "인천 영종",
+      "region_group": "인천",
+      "color": "그레이쏘컷",
+      "scale": "20평",
+      "date": "2026-12",
+      "featured": false,
+      "summary": "인천 영종 아파트 단지 안 GX룸 돌봄센터 20평을 그레이쏘컷으로 시공했습니다. 주민이 쓰는 공용 공간이라 마감 시간을 맞춰 진행했습니다.",
+      "image": "assets/img/cases/yeongjong-gx-room/thumb.webp",
+      "image_alt": "인천 영종 인천 영종 GX룸 돌봄센터 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/yeongjong-gx-room/01.webp",
+          "alt": "인천 영종 인천 영종 GX룸 돌봄센터 센터 입구",
+          "caption": "센터 입구"
+        },
+        {
+          "src": "assets/img/cases/yeongjong-gx-room/02.webp",
+          "alt": "인천 영종 인천 영종 GX룸 돌봄센터 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/yeongjong-gx-room/03.webp",
+          "alt": "인천 영종 인천 영종 GX룸 돌봄센터 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/yeongjong-gx-room/04.webp",
+          "alt": "인천 영종 인천 영종 GX룸 돌봄센터 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "인천 영종 센트럴푸르지오자이 단지 안 GX룸·돌봄센터 20평. 천장 조명이 곡선으로 들어간 공간입니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 그레이쏘컷으로 마감했습니다.",
+        "결과": "넓은 홀 전체 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "songpa-hellio-balcony",
+      "title": "송파 헬리오시티 베란다",
+      "facility": "주택",
+      "region": "서울 송파",
+      "region_group": "서울",
+      "color": "내추럴오크",
+      "scale": "베란다 1.1평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "송파 헬리오시티 아파트 베란다 1.1평을 내추럴오크로 시공했습니다. 좁은 베란다라 자재를 재단해 맞춰 넣었습니다.",
+      "image": "assets/img/cases/songpa-hellio-balcony/thumb.webp",
+      "image_alt": "서울 송파 송파 헬리오시티 베란다 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/songpa-hellio-balcony/01.webp",
+          "alt": "서울 송파 송파 헬리오시티 베란다 아파트 외경",
+          "caption": "아파트 외경"
+        },
+        {
+          "src": "assets/img/cases/songpa-hellio-balcony/02.webp",
+          "alt": "서울 송파 송파 헬리오시티 베란다 베란다 시공 전",
+          "caption": "베란다 시공 전"
+        },
+        {
+          "src": "assets/img/cases/songpa-hellio-balcony/03.webp",
+          "alt": "서울 송파 송파 헬리오시티 베란다 단열·배선",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/songpa-hellio-balcony/04.webp",
+          "alt": "서울 송파 송파 헬리오시티 베란다 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "송파 헬리오시티 아파트 베란다 1.1평. 창틀과 난간 사이 폭이 좁습니다.",
+        "시공 내용": "기존 바닥을 정리하고 단열재와 발열선을 포설한 뒤 내추럴오크로 마감했습니다.",
+        "결과": "베란다 바닥 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "yongin-crencia-village",
+      "title": "용인 크렌시아빌리지 타운하우스",
+      "facility": "주택",
+      "region": "용인",
+      "region_group": "경기",
+      "color": "오크스트립",
+      "scale": "2.5평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "용인 크렌시아빌리지 타운하우스 2.5평을 오크스트립으로 시공했습니다. 현관과 이어지는 자리라 신발 벗는 공간까지 마감했습니다.",
+      "image": "assets/img/cases/yongin-crencia-village/thumb.webp",
+      "image_alt": "용인 용인 크렌시아빌리지 타운하우스 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/yongin-crencia-village/01.webp",
+          "alt": "용인 용인 크렌시아빌리지 타운하우스 타운하우스 외경",
+          "caption": "타운하우스 외경"
+        },
+        {
+          "src": "assets/img/cases/yongin-crencia-village/02.webp",
+          "alt": "용인 용인 크렌시아빌리지 타운하우스 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/yongin-crencia-village/03.webp",
+          "alt": "용인 용인 크렌시아빌리지 타운하우스 바닥 배선",
+          "caption": "바닥 배선"
+        },
+        {
+          "src": "assets/img/cases/yongin-crencia-village/04.webp",
+          "alt": "용인 용인 크렌시아빌리지 타운하우스 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "용인 크렌시아빌리지 타운하우스 2.5평. 현관과 거실 사이에 붙은 공간입니다.",
+        "시공 내용": "기존 바닥을 걷어내고 단열재와 발열선을 포설한 뒤 오크스트립으로 마감했습니다.",
+        "결과": "현관 쪽까지 바닥 온도를 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "goyang-haenaem-villa",
+      "title": "고양 해냄스토리빌라 3실",
+      "facility": "주택",
+      "region": "고양",
+      "region_group": "경기",
+      "color": "그레이쏘컷",
+      "scale": "3실 15평",
+      "date": "2026-10",
+      "featured": false,
+      "summary": "고양 해냄스토리빌라 3실 15평을 그레이쏘컷으로 시공했습니다. 세대마다 바닥 색을 같게 맞춰 임대 공간으로 정리했습니다.",
+      "image": "assets/img/cases/goyang-haenaem-villa/thumb.webp",
+      "image_alt": "고양 고양 해냄스토리빌라 3실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/goyang-haenaem-villa/01.webp",
+          "alt": "고양 고양 해냄스토리빌라 3실 거실 시공 전",
+          "caption": "거실 시공 전"
+        },
+        {
+          "src": "assets/img/cases/goyang-haenaem-villa/02.webp",
+          "alt": "고양 고양 해냄스토리빌라 3실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/goyang-haenaem-villa/03.webp",
+          "alt": "고양 고양 해냄스토리빌라 3실 거실 마감",
+          "caption": "거실 마감"
+        },
+        {
+          "src": "assets/img/cases/goyang-haenaem-villa/04.webp",
+          "alt": "고양 고양 해냄스토리빌라 3실 열화상 검측",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "고양 해냄스토리빌라 3실 15평. 세대가 나뉜 빌라였습니다.",
+        "시공 내용": "세대별로 기존 바닥을 정리해 단열재와 발열선을 포설하고 그레이쏘컷으로 마감했습니다.",
+        "결과": "세 실 모두 바닥 발열을 열화상으로 확인했습니다."
+      }
+    },
+    {
+      "slug": "seongbuk-house",
+      "title": "성북 단독주택 2실",
+      "facility": "주택",
+      "region": "서울 성북",
+      "region_group": "서울",
+      "color": "내추럴오크",
+      "scale": "2실 5.7평",
+      "date": "2026-11",
+      "featured": false,
+      "summary": "성북 단독주택 2실 5.7평을 내추럴오크로 시공했습니다. 살림이 있는 집이라 집기를 옮겼다 제자리에 돌려놓으며 진행했습니다.",
+      "image": "assets/img/cases/seongbuk-house/thumb.webp",
+      "image_alt": "서울 성북 성북 단독주택 2실 현장",
+      "photos": [
+        {
+          "src": "assets/img/cases/seongbuk-house/01.webp",
+          "alt": "서울 성북 성북 단독주택 2실 주택 외경",
+          "caption": "주택 외경"
+        },
+        {
+          "src": "assets/img/cases/seongbuk-house/02.webp",
+          "alt": "서울 성북 성북 단독주택 2실 시공 전",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/seongbuk-house/03.webp",
+          "alt": "서울 성북 성북 단독주택 2실 바닥 시공",
+          "caption": "바닥 시공"
+        },
+        {
+          "src": "assets/img/cases/seongbuk-house/04.webp",
+          "alt": "서울 성북 성북 단독주택 2실 마감 후",
+          "caption": "마감 후"
+        }
+      ],
+      "detail": {
+        "현장 조건": "성북 단독주택 안 2실 5.7평. 가구와 살림이 그대로 있는 상태였습니다.",
+        "시공 내용": "집기를 옮겨 두고 기존 바닥을 정리해 단열재와 발열선을 포설한 뒤 내추럴오크로 마감했습니다.",
+        "결과": "두 실 모두 바닥이 고르게 데워지는 것을 열화상으로 확인했습니다."
+      }
     }
   ]
 }
