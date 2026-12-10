@@ -168,13 +168,251 @@
     };
   }
 
+  /* ── 이전 쪽(왼쪽→오른쪽) 넘김 ────────────────────────────────
+     라이브러리 2.0.7은 한 쪽 보기(portrait)에서 이전 쪽을 그릴 때 쪽 좌표를
+     화면 밖(음수)으로 보내 버려, 종이가 말리지 않고 세로 커튼처럼 일자로
+     밀려 들어온다. 캔버스(휴대폰) 모드에서는 접는 선을 왼쪽에서 오른쪽으로
+     넘기며 종이를 말아 넘기는 장면을 직접 그린다.
+       · 접는 선 왼쪽: 이전 쪽이 드러난다.
+       · 접는 선 바로 옆 띠: 지금 쪽이 접혀 넘어가는 면(눌러 앉힌 형태)과 그림자.
+       · 오른쪽: 아직 넘어가지 않은 지금 쪽.
+     넘김은 버튼·오른쪽 휘젓기뿐 아니라, 왼쪽 45% 안에서 손가락으로 끌어도
+     손가락을 따라간다(놓을 때 3분의 1을 넘으면 넘어간다). */
+  function installPrevFlip(f) {
+    var fc = f.getFlipController();
+    var r = f.getRender();
+    var pc = f.getPageCollection();
+    var ui = f.getUI ? f.getUI() : null;
+    if (!fc || !r || !pc) return;
+
+    var origFlipPrev = fc.flipPrev.bind(fc);
+    var origFold = fc.fold.bind(fc);
+    var origDo = fc.do.bind(fc);
+    var origStopMove = fc.stopMove.bind(fc);
+    var origDrawFrame = r.drawFrame.bind(r);
+
+    var pv = null;   // {from, to, u, corner, drag, startX}
+
+    function imageOf(i) {
+      var pg = pc.pages && pc.pages[i];
+      return pg && pg.image && pg.image.naturalWidth ? pg.image : null;
+    }
+    function canPrev() { return r.getOrientation() === "portrait" && pc.getCurrentPageIndex() > 0; }
+    function painting() { return !!pv && pv.corner && pv.u >= 0; }
+
+    function begin(corner, drag) {
+      var from = pc.getCurrentPageIndex();
+      if (from <= 0) return false;
+      if (!imageOf(from) || !imageOf(from - 1)) return false;
+      pv = { from: from, to: from - 1, u: 0, corner: corner === "top" ? "top" : "bottom", drag: !!drag, startX: 0 };
+      fc.setState("flipping");
+      return true;
+    }
+
+    function clear() {
+      pv = null;
+      try { r.setBottomPage(null); r.setFlippingPage(null); r.clearShadow(); } catch (err) { /* 무시 */ }
+      fc.setState("read");
+      fc.reset();
+    }
+
+    function finish() {
+      if (!pv) return;
+      var from = pv.from;
+      clear();
+      if (pc.getCurrentPageIndex() === from) pc.showPrev();
+    }
+
+    function animate(to, ms, done) {
+      if (!pv) return;
+      var u0 = pv.u, steps = Math.max(10, Math.round(ms / 16)), frames = [];
+      for (var k = 1; k <= steps; k++) {
+        (function (k) {
+          frames.push(function () { if (pv) pv.u = u0 + (to - u0) * (k / steps); });
+        })(k);
+      }
+      try { r.startAnimation(frames, ms, done); } catch (err) { done(); }
+    }
+
+    function play(corner) {
+      if (pv || !canPrev()) return false;
+      if (!begin(corner, false)) return false;
+      animate(1, 620, finish);
+      return true;
+    }
+
+    function beginDrag(t) {
+      if (pv || !canPrev()) return false;
+      var rect = r.getRect();
+      if (!begin(t.y < rect.height / 2 ? "top" : "bottom", true)) return false;
+      pv.startX = t.x;
+      return true;
+    }
+
+    function moveDrag(t) {
+      var span = Math.max(60, r.getRect().pageWidth * 0.72);
+      pv.u = Math.max(0, Math.min(1, (t.x - pv.startX) / span));
+    }
+
+    function endDrag() {
+      if (!pv) return;
+      var done = pv.u >= 0.3;
+      pv.drag = false;
+      animate(done ? 1 : 0, done ? 240 : 200, done ? finish : clear);
+    }
+
+    /* 그리기 */
+    function drawFrame() {
+      var ctx = r.getContext(), cv = ctx.canvas, rect = r.getRect();
+      var PW = rect.pageWidth, PH = rect.height;
+      var ox = rect.left + rect.width / 2, oy = rect.top;
+      var cur = imageOf(pv.from), prevImg = imageOf(pv.to);
+      if (!cur || !prevImg) { return origDrawFrame(); }
+
+      var p = pv.u * pv.u * (3 - 2 * pv.u);                     // 부드럽게
+      var tilt = (pv.corner === "top" ? -1 : 1) * 0.19;         // 접는 선 기울기
+      var ct = Math.cos(tilt), sn = Math.sin(tilt);
+      var X = PW * (-0.15 + 1.30 * p);                          // 접는 선의 중심
+      var Y = PH / 2;
+      var W = PW * 0.13 * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, p))), 0.7) + 2;
+      var L = 2 * (PW + PH);
+
+      /* 접는 선을 따라 놓인 네 점 */
+      function along(d, far) { return { x: X + d * ct - far * sn, y: Y + d * sn + far * ct }; }
+      var z1 = along(0, -L), z2 = along(0, L);        // 접는 선 양 끝
+      var e1 = along(-W, -L), e2 = along(-W, L);      // 접힌 면 바깥선
+      var a1 = { x: z1.x - L * ct, y: z1.y - L * sn }; // 더 왼쪽(화면 밖)
+      var a2 = { x: z2.x - L * ct, y: z2.y - L * sn };
+      /* 선을 살짝 휘어 종이가 말린 느낌을 준다 */
+      var bow = PW * 0.075 * Math.sin(Math.PI * p);
+      var zc = along(-bow, 0), ec = along(-W - bow, 0);
+      function edge(ctx2, from, to, ctrl) {
+        ctx2.moveTo(ox + from.x, oy + from.y);
+        ctx2.quadraticCurveTo(ox + ctrl.x, oy + ctrl.y, ox + to.x, oy + to.y);
+      }
+
+      ctx.save();
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, cv.width, cv.height);
+
+      /* 1. 지금 쪽 */
+      ctx.drawImage(cur, ox, oy, PW, PH);
+
+      /* 2. 드러나는 이전 쪽 (접는 선 왼쪽) */
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(ox + a1.x, oy + a1.y);
+      ctx.lineTo(ox + z1.x, oy + z1.y);
+      ctx.quadraticCurveTo(ox + zc.x, oy + zc.y, ox + z2.x, oy + z2.y);
+      ctx.lineTo(ox + a2.x, oy + a2.y);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(prevImg, ox, oy, PW, PH);
+      /* 넘어가는 종이가 드리우는 그림자 (접힌 면 바깥선에서 왼쪽으로) */
+      var gx = ctx.createLinearGradient(ox + e1.x, oy + e1.y, ox + e1.x - 0.5 * PW * ct, oy + e1.y - 0.5 * PW * sn);
+      gx.addColorStop(0, "rgba(0,0,0,0.34)");
+      gx.addColorStop(0.18, "rgba(0,0,0,0.20)");
+      gx.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = gx;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.restore();
+
+      /* 3. 접혀 넘어가는 종이 면 */
+      if (W > 3) {
+        ctx.save();
+        ctx.beginPath();
+        edge(ctx, e1, e2, ec);
+        ctx.lineTo(ox + z2.x, oy + z2.y);
+        ctx.quadraticCurveTo(ox + zc.x, oy + zc.y, ox + z1.x, oy + z1.y);
+        ctx.closePath();
+        ctx.clip();
+        /* 접는 선 쪽으로 눌러 앉힌 종이 면 */
+        ctx.translate(ox + X, oy + Y);
+        ctx.rotate(tilt);
+        ctx.scale(0.46, 1);
+        ctx.rotate(-tilt);
+        ctx.translate(-X, -Y);
+        ctx.drawImage(cur, ox, oy, PW, PH);
+        ctx.restore();
+
+        /* 면의 명암 — 바깥선은 밝게, 접는 선은 어둡게 */
+        ctx.save();
+        ctx.beginPath();
+        edge(ctx, e1, e2, ec);
+        ctx.lineTo(ox + z2.x, oy + z2.y);
+        ctx.quadraticCurveTo(ox + zc.x, oy + zc.y, ox + z1.x, oy + z1.y);
+        ctx.closePath();
+        ctx.clip();
+        var g2 = ctx.createLinearGradient(ox + e1.x, oy + e1.y, ox + z1.x, oy + z1.y);
+        g2.addColorStop(0, "rgba(255,255,255,0.55)");
+        g2.addColorStop(0.3, "rgba(0,0,0,0.02)");
+        g2.addColorStop(0.75, "rgba(0,0,0,0.16)");
+        g2.addColorStop(1, "rgba(0,0,0,0.40)");
+        ctx.fillStyle = "rgba(255,255,255,0.78)";   /* 종이 뒷면처럼 내용을 덮어 준다 */
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.restore();
+
+        /* 종이 바깥 모서리의 밝은 선 */
+        ctx.save();
+        ctx.beginPath();
+        edge(ctx, e1, e2, ec);
+        ctx.strokeStyle = "rgba(255,255,255,0.92)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    r.drawFrame = function () {
+      if (!painting()) return origDrawFrame();
+      try { drawFrame(); } catch (err) { origDrawFrame(); }
+    };
+
+    /* 버튼·오른쪽 휘젓기 → 이전 쪽 */
+    fc.flipPrev = function (corner) {
+      if (pv) return;
+      if (!play(corner)) origFlipPrev(corner);
+    };
+
+    /* 왼쪽 45%에서 끌거나, 어디서든 오른쪽으로 끌기 → 손가락을 따라오는 이전 쪽 넘김 */
+    fc.fold = function (t) {
+      if (pv) { if (pv.drag) moveDrag(t); return; }
+      if (r.getOrientation() === "portrait") {
+        var rect = r.getRect();
+        var dx = 0;
+        if (touchX0 !== null) {
+          var box = ui.getDistElement ? ui.getDistElement().getBoundingClientRect() : null;
+          dx = (t.x + (box ? box.left : 0)) - touchX0;
+        }
+        if (t.x <= rect.pageWidth * 0.45 || dx > 6) {
+          if (beginDrag(t)) return;
+        }
+      }
+      origFold(t);
+    };
+    fc.do = function (t) {
+      if (pv && pv.drag) { moveDrag(t); return; }
+      origDo(t);
+    };
+    fc.stopMove = function () {
+      if (pv && pv.drag) { endDrag(); return; }
+      origStopMove();
+    };
+  }
+
   /* HTML 방식에서 손가락으로 넘길 때 위아래 흔들림을 무시하고 좌우 움직임만 쓴다 (대각선 깜빡임 완화). */
   var touchY = null;
+  var touchX0 = null;
   window.addEventListener("touchstart", function (e) {
-    touchY = e.touches.length === 1 ? e.touches[0].clientY : null;
+    if (e.touches.length === 1) { touchY = e.touches[0].clientY; touchX0 = e.touches[0].clientX; }
+    else { touchY = null; touchX0 = null; }
   }, { capture: true, passive: true });
-  window.addEventListener("touchend", function () { touchY = null; }, { passive: true });
-  window.addEventListener("touchcancel", function () { touchY = null; }, { passive: true });
+  window.addEventListener("touchend", function () { touchY = null; touchX0 = null; }, { passive: true });
+  window.addEventListener("touchcancel", function () { touchY = null; touchX0 = null; }, { passive: true });
 
   function lockTouchY(f) {
     var ui = f.getUI();
@@ -296,6 +534,7 @@
         }
         sharpCanvas(flip);
         fixFlipPrev(flip);
+        installPrevFlip(flip);
         attachAll();
       } else {
         flip.loadFromHTML(pages);
