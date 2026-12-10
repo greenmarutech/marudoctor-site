@@ -504,6 +504,7 @@ def shell(seo, path, root, active, content, graph, og_extra=""):
 <link rel="canonical" href="{a_esc(url)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="{a_esc(BRAND['name'])}">
+<meta name="google-site-verification" content="CzJ-h3TreGogkzNd8BMIDyMhNL8vP8ofUNkeZkiQ3kM">
 <meta name="theme-color" content="#194B38">
 <meta name="format-detection" content="telephone=no">
 {og}
