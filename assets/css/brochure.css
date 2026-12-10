@@ -137,7 +137,7 @@ button { font: inherit; color: inherit; }
 }
 
 .br-book.is-single {
-  width: min(560px, 100%, calc((100dvh - var(--br-hdr) - var(--br-bar) - 90px) * .7071));
+  width: min(560px, 100%, calc((100dvh - var(--br-hdr) - var(--br-bar) - 130px) * .7071));
   aspect-ratio: 1 / 1.4142;
   grid-template-columns: 1fr;
   box-shadow:

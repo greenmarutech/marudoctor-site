@@ -364,7 +364,12 @@
     toastEl.textContent = msg;
     toastEl.classList.add("is-show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 2600);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-show");
+      setTimeout(function () {
+        if (!toastEl.classList.contains("is-show")) toastEl.textContent = "";
+      }, 300);
+    }, 2600);
   }
 
   /* ── 공유 ──────────────────────────────────────────────────── */
