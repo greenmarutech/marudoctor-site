@@ -610,15 +610,6 @@ def build_cases():
   </div>
   <p class="empty" id="case-empty" hidden>조건에 맞는 사례가 없습니다. 다른 조건을 골라 보시거나 전화로 물어보세요.</p>
 </section>
-
-<section class="sec wrap" aria-label="사례 문의">
-  <div class="elec">
-    <h2>보고 싶은 현장이 있으신가요</h2>
-    <p class="elec-sub">현장 사진과 평면을 통화로 알려 주시면, 비슷한 사례를 찾아 설명해 드립니다. 통화 가능 {esc(PHONE['hours'])}</p>
-    {call_button()}
-  </div>
-</section>
-
 {contact_section()}
 {case_dialog_assets(ROOTDIR)}"""
 
