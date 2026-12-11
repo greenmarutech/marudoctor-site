@@ -172,7 +172,7 @@
     try { cases = JSON.parse(dataEl.textContent); } catch (e) { cases = []; }
   }
   var rootPrefix = dlg ? (dlg.getAttribute("data-root") || "./") : "./";
-  var telHref = dlg ? dlg.getAttribute("data-tel") : "tel:+821055443902";
+  var telHref = dlg ? dlg.getAttribute("data-tel") : "tel:01055443902";
   var telText = dlg ? dlg.getAttribute("data-tel-text") : "010-5544-3902";
 
   var esc = function (s) {
