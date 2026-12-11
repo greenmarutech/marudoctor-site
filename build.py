@@ -505,6 +505,7 @@ def shell(seo, path, root, active, content, graph, og_extra=""):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="{a_esc(BRAND['name'])}">
 <meta name="google-site-verification" content="CzJ-h3TreGogkzNd8BMIDyMhNL8vP8ofUNkeZkiQ3kM">
+<meta name="naver-site-verification" content="52759dac56e6b9a601c6660693502fa71ec0e990" />
 <meta name="theme-color" content="#194B38">
 <meta name="format-detection" content="telephone=no">
 {og}
@@ -853,6 +854,7 @@ def build_brochure():
 <link rel="canonical" href="{a_esc(url)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="{a_esc(BRAND['name'])}">
+<meta name="naver-site-verification" content="52759dac56e6b9a601c6660693502fa71ec0e990" />
 <meta name="theme-color" content="#2a2927">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
