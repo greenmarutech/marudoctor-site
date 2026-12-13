@@ -629,12 +629,17 @@ select {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
+.places > li { display: flex; }
 .place {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
+  flex: 1;
   min-height: 62px;
   padding: 12px 8px;
   border-radius: 12px;
@@ -643,8 +648,19 @@ select {
   font-size: 14px;
   font-weight: 700;
   text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .18s var(--ease), box-shadow .18s var(--ease),
+              transform .12s var(--ease);
 }
-.place svg { width: 21px; height: 21px; flex: none; opacity: .9; }
+.place:hover, .place:focus-visible {
+  background: #F1E2CC;
+  box-shadow: var(--shadow-sm);
+}
+.place:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.place:active { background: #EBD8BD; box-shadow: none; transform: translateY(1px); }
+.place svg { width: 21px; height: 21px; flex: none; opacity: .9; transition: opacity .18s var(--ease); }
+.place:hover svg, .place:focus-visible svg { opacity: 1; }
 
 /* ── FAQ 아코디언 ─────────────────────────────────────────────────────── */
 .acc { display: flex; flex-direction: column; gap: 10px; }

@@ -14,6 +14,7 @@ import json
 import os
 import html
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 
@@ -375,14 +376,23 @@ def recent_cases(root):
 </section>"""
 
 
-def places_section():
+def places_section(root="./"):
+    """8개 시설 유형을 각각 시공사례 목록(시설 필터 적용)으로 연결한다."""
     p = SITE["places"]
-    items = "".join(
-        f'<li class="place"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
-        f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{PLACE_ICONS.get(i["icon"], "")}</svg>'
-        f'<span>{esc(i["label"])}</span></li>'
-        for i in p["items"]
-    )
+
+    def one(i):
+        label = esc(i["label"])
+        facility = i.get("facility")
+        href = (f"{root}cases/?facility={quote(facility)}" if facility
+                else f"{root}cases/")
+        return (
+            f'<li><a class="place" href="{href}" aria-label="{label} 시공사례 보기">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{PLACE_ICONS.get(i["icon"], "")}</svg>'
+            f'<span>{label}</span></a></li>'
+        )
+
+    items = "".join(one(i) for i in p["items"])
     return f"""
 <section class="sec wrap" id="places" aria-labelledby="places-title">
   <div class="sec-head">
@@ -542,7 +552,7 @@ def build_home():
 {features_section()}
 {shorts_section('./')}
 {recent_cases('./')}
-{places_section()}
+{places_section('./')}
 {faq_home_section('./')}
 {electricity_section()}
 {contact_section()}

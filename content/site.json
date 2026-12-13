@@ -79,13 +79,13 @@
     "sub": "온수 배관을 깔 수 없는 곳, 겨울에만 쓰는 곳",
     "items": [
       { "icon": "shop", "label": "상가·식당" },
-      { "icon": "office", "label": "사무실" },
-      { "icon": "school", "label": "학교·유치원" },
-      { "icon": "hospital", "label": "병원·요양원" },
-      { "icon": "church", "label": "교회" },
-      { "icon": "pension", "label": "펜션·숙박" },
+      { "icon": "office", "label": "사무실", "facility": "사무실" },
+      { "icon": "school", "label": "학교·유치원", "facility": "학교" },
+      { "icon": "hospital", "label": "병원·요양원", "facility": "병원" },
+      { "icon": "church", "label": "교회", "facility": "종교" },
+      { "icon": "pension", "label": "펜션·숙박", "facility": "숙박" },
       { "icon": "officetel", "label": "오피스텔" },
-      { "icon": "gov", "label": "관공서" }
+      { "icon": "gov", "label": "관공서", "facility": "관공서" }
     ]
   },
   "faq_home": [1, 6, 10, 12, 19],

@@ -160,6 +160,20 @@
         applyCases(false);
       });
     }
+
+    // 주소의 ?facility= 값으로 시설 필터를 미리 걸어 준다 (홈 '이런 곳에 씁니다' 링크)
+    var qFacility = "";
+    try {
+      qFacility = (new URLSearchParams(window.location.search).get("facility") || "").trim();
+    } catch (e) { qFacility = ""; }
+    if (qFacility && fFacility) {
+      var hasOption = false;
+      for (var oi = 0; oi < fFacility.options.length; oi++) {
+        if (fFacility.options[oi].value === qFacility) { hasOption = true; break; }
+      }
+      if (hasOption) fFacility.value = qFacility;
+    }
+
     applyCases(true);
   }
 
