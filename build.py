@@ -13,6 +13,8 @@ content/*.json  →  index.html · cases/index.html · faq/index.html
 import json
 import os
 import html
+import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -200,32 +202,35 @@ def person_node():
 
 
 def service_node():
+    """시공 서비스 한 덩어리로 안내한다.
+
+    예전에는 `Product` 노드를 따로 두어 제품 규격을 실었지만, 가격(offers)과
+    리뷰가 없는 Product는 구글 서치콘솔에서 '제품 스니펫 심각한 문제'로 잡혔다.
+    임의 가격·가짜 리뷰를 넣는 대신, 제품 정보를 Service의 설명과
+    serviceOutput(제공 결과물)으로 옮겨 Product 타입을 없앴다.
+    """
+    specs = (
+        "동화자연마루 강화마루(E0 보드)에 발열체를 넣은 일체형(380 × 1,200 × 10 mm, "
+        "소비전력 90 W). 마루별 과승방지센서 ST22 내장(60 ℃ 개별 차단), "
+        "KTR 전기안전인증·RRA 전자파 적합성 인증."
+    )
     return {
         "@type": "Service",
         "@id": f"{BASE}/#service",
+        "name": "구들 전기온돌강화마루",
         "serviceType": "전기온돌강화마루 바닥난방 시공",
         "provider": {"@type": "Person", "name": BRAND["name"], "telephone": "+82-10-5544-3902"},
         "areaServed": {"@type": "Country", "name": "대한민국"},
-        "description": "기존 바닥을 뜯지 않고 12 mm 덧시공하는 건식 바닥난방. 판넬·필름 철거 후 재시공, 학교·병원·교회·상가·주택 현장.",
+        "description": (
+            "기존 바닥을 뜯지 않고 12 mm 덧시공하는 건식 바닥난방. 판넬·필름 철거 후 재시공, "
+            "학교·병원·교회·상가·주택 현장. " + specs
+        ),
+        "serviceOutput": {
+            "@type": "Thing",
+            "name": "구들 전기온돌강화마루 (일체형 mds11 스위트오크)",
+            "description": specs,
+        },
         "availableChannel": {"@type": "ServiceChannel", "servicePhone": "+82-10-5544-3902"},
-    }
-
-
-def product_node():
-    return {
-        "@type": "Product",
-        "@id": f"{BASE}/#product",
-        "name": "구들 전기온돌강화마루 (일체형 mds11 스위트오크)",
-        "brand": {"@type": "Brand", "name": "구들 GOODLE"},
-        "material": "동화자연마루 강화마루(E0 보드)",
-        "width": {"@type": "QuantitativeValue", "value": 380, "unitCode": "MMT"},
-        "depth": {"@type": "QuantitativeValue", "value": 1200, "unitCode": "MMT"},
-        "height": {"@type": "QuantitativeValue", "value": 10, "unitCode": "MMT"},
-        "additionalProperty": [
-            {"@type": "PropertyValue", "name": "소비전력", "value": "90 W"},
-            {"@type": "PropertyValue", "name": "과승방지센서", "value": "ST22 내장(60도 개별 차단)"},
-            {"@type": "PropertyValue", "name": "인증", "value": "KTR 전기안전인증, RRA 전자파 적합성"},
-        ],
     }
 
 
@@ -244,6 +249,28 @@ def faq_node(items):
     }
 
 
+KST = timezone(timedelta(hours=9))
+
+
+def iso_kst_datetime(value):
+    """VideoObject.uploadDate는 시간대까지 붙은 ISO 8601이어야 한다.
+
+    `2026-12-13`처럼 날짜만 있으면 그날 09:00 한국 시간으로 채우고,
+    시간이 있는데 시간대가 없으면 한국 시간으로 본다. 서치콘솔의
+    'uploadDate에 시간대가 없습니다/잘못된 날짜' 경고를 막는다.
+    """
+    s = str(value or "").strip() or UPDATED
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return f"{s}T09:00:00+09:00"
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return f"{UPDATED}T09:00:00+09:00"
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=KST)
+    return dt.isoformat(timespec="seconds")
+
+
 def video_nodes():
     out = []
     for v in SHORTS["items"]:
@@ -252,7 +279,7 @@ def video_nodes():
             "name": f"[{v['site']}] {v['title']}",
             "description": f"{v['site']} {v['area']} 구들 전기온돌강화마루 시공 현장 쇼츠.",
             "thumbnailUrl": f"{BASE}/{v['thumb']}",
-            "uploadDate": v["published"] if v.get("published") else UPDATED,
+            "uploadDate": iso_kst_datetime(v.get("published")),
             "contentUrl": f"https://www.youtube.com/shorts/{v['id']}",
             "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
         }
@@ -598,7 +625,6 @@ def build_home():
          "name": BRAND["name"], "inLanguage": "ko-KR"},
         person_node(),
         service_node(),
-        product_node(),
         faq_node([x for i in SITE["faq_home"] for x in FAQ_ITEMS if x["id"] == i]),
         *video_nodes(),
         breadcrumb_node("홈", "/"),
@@ -662,7 +688,6 @@ def build_cases():
     graph = [
         person_node(),
         service_node(),
-        product_node(),
         breadcrumb_node("시공사례", "/cases/"),
     ]
     html_out = shell(seo, "/cases/", "../", "cases", content, graph)
@@ -776,7 +801,6 @@ def build_faq():
     graph = [
         person_node(),
         service_node(),
-        product_node(),
         faq_node(FAQ_ITEMS),
         breadcrumb_node("자주 묻는 질문", "/faq/"),
     ]
@@ -870,7 +894,8 @@ def build_brochure():
             "inLanguage": "ko-KR",
             "isPartOf": {"@type": "WebSite", "@id": f"{BASE}/#website", "url": f"{BASE}/"},
             "primaryImageOfPage": {"@type": "ImageObject", "url": og_img},
-            "about": {"@type": "Product", "name": "구들 전기온돌강화마루", "brand": "구들 GOODLE"},
+            "about": {"@type": "Service", "@id": f"{BASE}/#service",
+                      "name": "구들 전기온돌강화마루 바닥난방 시공"},
         },
         breadcrumb_node("학교전용 카탈로그", "/brochure/"),
     ]
