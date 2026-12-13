@@ -82,6 +82,8 @@
           requestAnimationFrame(function () {
             incoming.classList.add("is-on");
             outgoing.classList.remove("is-on");
+            incoming.removeAttribute("aria-hidden");
+            outgoing.setAttribute("aria-hidden", "true");
             heroTop = 1 - heroTop;
           });
         });
@@ -94,9 +96,19 @@
         heroShow(heroIdx);
       };
 
+      // 사진 위에 마우스를 올리거나 키보드 초점이 가 있으면 멈춘다.
+      // 누르려는 참에 사진이 바뀌어 다른 현장이 열리는 일을 막는다.
+      var heroHold = false;
+      ["mouseenter", "focusin"].forEach(function (ev) {
+        heroFig.addEventListener(ev, function () { heroHold = true; });
+      });
+      ["mouseleave", "focusout"].forEach(function (ev) {
+        heroFig.addEventListener(ev, function () { heroHold = false; });
+      });
+
       if (heroIdx !== 0) heroShow(heroIdx);   // 첫 화면부터 무작위 현장
       setInterval(function () {
-        if (document.hidden) return;
+        if (document.hidden || heroHold) return;
         heroNext();
       }, heroEvery);
     }
