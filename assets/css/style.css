@@ -329,20 +329,42 @@ table { border-collapse: collapse; width: 100%; }
 .hero-brochure .hb-arrow { transition: transform .2s var(--ease); }
 .hero-brochure:hover .hb-arrow { transform: translateX(3px); }
 
-.hero-media { position: relative; margin: 0; }
-.hero-media img {
-  width: 100%;
+/* 첫 화면 사진 카드 — 12장 시공사례 사진이 4초마다 부드럽게 넘어간다.
+   두 장을 겹쳐 두고 위층의 투명도만 바꾸므로 깜빡임이 없다. */
+.hero-media {
+  position: relative;
+  margin: 0;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+}
+.hero-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
   border-radius: 18px;
+  background: var(--green-soft);
   box-shadow: var(--shadow);
 }
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity .8s var(--ease), transform .6s var(--ease);
+}
+.hero-img.is-on { opacity: 1; z-index: 2; }
+.hero-link:hover .hero-img.is-on { transform: scale(1.02); }
 .hero-media figcaption {
   position: absolute;
   left: 18px; bottom: 18px;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: calc(100% - 36px);
   padding: 8px 16px 8px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, .94);
@@ -353,9 +375,15 @@ table { border-collapse: collapse; width: 100%; }
 }
 .hero-media figcaption::before {
   content: "";
+  flex: none;
   width: 10px; height: 10px;
   border-radius: 50%;
   background: var(--wood);
+}
+.hero-cap {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* ── 섹션 공통 ────────────────────────────────────────────────────────── */

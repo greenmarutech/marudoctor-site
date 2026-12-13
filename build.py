@@ -269,8 +269,40 @@ def breadcrumb_node(page_name, page_path):
 
 
 # ── 섹션 ─────────────────────────────────────────────────────────────────
+def hero_gallery():
+    """히어로 사진 슬라이드 목록.
+
+    첫 장은 HTML에 정적으로 렌더링해 초기 로딩·LCP를 지키고,
+    12장 전체는 JSON으로 넘겨 app.js가 4초마다 무작위 시작 지점부터 넘긴다.
+    """
+    h = SITE["hero"]
+    by_slug = {c["slug"]: c for c in CASES}
+    slides = []
+    for g in h.get("gallery") or []:
+        c = by_slug.get(g["slug"])
+        if not c:
+            continue
+        slides.append({
+            "src": g.get("image") or c["image"],
+            "alt": g.get("alt") or c["image_alt"],
+            "caption": g.get("caption") or f'{c["title"]} · {c["scale"]}',
+            "href": f'cases/?case={quote(c["slug"])}',
+            "label": f'{c["title"]} 시공사례 자세히 보기',
+        })
+    if not slides:
+        slides = [{
+            "src": h["image"], "alt": h["image_alt"], "caption": h["caption"],
+            "href": "cases/", "label": "시공사례 보기",
+        }]
+    return slides
+
+
 def hero_section(root):
     h = SITE["hero"]
+    slides = hero_gallery()
+    first = slides[0]
+    payload = json.dumps(slides, ensure_ascii=False).replace("</", "<\\/")
+    interval = int(h.get("interval_ms") or 4000)
     # 첫 줄은 무게로, 마지막 줄은 브랜드 그린 + 형광펜 밑줄로 강조한다.
     parts = []
     for i, t in enumerate(h["title"]):
@@ -285,11 +317,15 @@ def hero_section(root):
     {call_button()}
     {brochure_button(root)}
   </div>
-  <figure class="hero-media">
-    <img src="{root}{h['image']}" alt="{a_esc(h['image_alt'])}" width="1440" height="1080" fetchpriority="high" decoding="async">
-    <figcaption>{esc(h['caption'])}</figcaption>
+  <figure class="hero-media" data-hero-slider data-interval="{interval}">
+    <a class="hero-link" href="{root}{first['href']}" aria-label="{a_esc(first['label'])}">
+      <img class="hero-img is-on" src="{root}{first['src']}" alt="{a_esc(first['alt'])}" width="1200" height="900" fetchpriority="high" decoding="async">
+      <img class="hero-img" alt="" aria-hidden="true" width="1200" height="900" decoding="async">
+    </a>
+    <figcaption><span class="hero-cap">{esc(first['caption'])}</span></figcaption>
   </figure>
-</section>"""
+</section>
+<script type="application/json" id="hero-slides">{payload}</script>"""
 
 
 def features_section():

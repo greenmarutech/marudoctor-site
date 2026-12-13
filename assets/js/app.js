@@ -1,6 +1,7 @@
 /* 친절한마루닥터 — 화면 동작
    · 모바일 메뉴
    · 스크롤 30% 뒤 하단 고정 전화 바
+   · 첫 화면 시공사례 사진 슬라이드(4초마다 자동 전환)
    · FAQ 아코디언 · 카테고리/검색 필터
    · 시공사례 필터 · 상세 모달
 */
@@ -35,6 +36,70 @@
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+  }
+
+  /* ── 첫 화면 시공사례 사진 슬라이드 ────────────────────────────
+     12곳 사진을 4초마다 바꾼다. 두 장을 겹쳐 두고 위층 투명도만
+     바꾸므로 깜빡임이 없고, 다음 장은 미리 받아 두고 넘긴다. */
+  var heroFig = $("[data-hero-slider]");
+  var heroData = $("#hero-slides");
+  if (heroFig && heroData) {
+    var heroSlides = [];
+    try { heroSlides = JSON.parse(heroData.textContent) || []; } catch (e) { heroSlides = []; }
+    var heroLink = $(".hero-link", heroFig);
+    var heroImgs = $$(".hero-img", heroFig);
+    var heroCap = $(".hero-cap", heroFig);
+
+    if (heroSlides.length > 1 && heroLink && heroImgs.length === 2) {
+      var heroEvery = parseInt(heroFig.getAttribute("data-interval"), 10) || 4000;
+      var heroIdx = Math.floor(Math.random() * heroSlides.length); // 무작위 시작 지점
+      var heroTop = 0;        // 지금 보이는 이미지 층
+      var heroCache = {};     // 미리 받아 둔 사진
+
+      var heroLoad = function (src) {
+        if (heroCache[src]) return heroCache[src];
+        heroCache[src] = new Promise(function (resolve) {
+          var im = new Image();
+          im.onload = function () { resolve(true); };
+          im.onerror = function () { resolve(false); };
+          im.src = src;
+        });
+        return heroCache[src];
+      };
+
+      var heroShow = function (i) {
+        var s = heroSlides[i];
+        if (!s) return;
+        heroLoad(s.src).then(function (ok) {
+          if (!ok) return;
+          var incoming = heroImgs[1 - heroTop];
+          var outgoing = heroImgs[heroTop];
+          incoming.src = s.src;
+          incoming.alt = s.alt;
+          if (heroCap) heroCap.textContent = s.caption;
+          heroLink.setAttribute("href", s.href);
+          heroLink.setAttribute("aria-label", s.label);
+          requestAnimationFrame(function () {
+            incoming.classList.add("is-on");
+            outgoing.classList.remove("is-on");
+            heroTop = 1 - heroTop;
+          });
+        });
+      };
+
+      // 다음 장을 미리 받아 두고, 화면이 보일 때만 넘긴다.
+      var heroNext = function () {
+        heroIdx = (heroIdx + 1) % heroSlides.length;
+        heroLoad(heroSlides[heroIdx].src);
+        heroShow(heroIdx);
+      };
+
+      if (heroIdx !== 0) heroShow(heroIdx);   // 첫 화면부터 무작위 현장
+      setInterval(function () {
+        if (document.hidden) return;
+        heroNext();
+      }, heroEvery);
+    }
   }
 
   /* ── 아코디언 ────────────────────────────────────────────────── */
