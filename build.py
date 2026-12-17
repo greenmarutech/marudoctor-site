@@ -575,7 +575,7 @@ def case_dialog_assets(root):
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return f"""
 <dialog class="case-dialog" id="case-dialog" aria-labelledby="dlg-title"
-        data-root="{root}" data-tel="{TEL}" data-tel-text="{a_esc(TEL_DISPLAY)}">
+        data-root="{root}" data-tel="tel:{TEL}" data-tel-text="{a_esc(TEL_DISPLAY)}">
   <div class="dlg-head"><button class="dlg-close" type="button" aria-label="닫기">×</button></div>
   <div class="dlg-body" id="dlg-body"></div>
 </dialog>

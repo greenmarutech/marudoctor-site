@@ -263,7 +263,8 @@
     try { cases = JSON.parse(dataEl.textContent); } catch (e) { cases = []; }
   }
   var rootPrefix = dlg ? (dlg.getAttribute("data-root") || "./") : "./";
-  var telHref = dlg ? dlg.getAttribute("data-tel") : "tel:01055443902";
+  var telRaw = (dlg && dlg.getAttribute("data-tel")) || "01055443902";
+  var telHref = "tel:" + String(telRaw).replace(/^tel:/i, "").replace(/[^0-9+]/g, "");
   var telText = dlg ? dlg.getAttribute("data-tel-text") : "010-5544-3902";
 
   var esc = function (s) {
