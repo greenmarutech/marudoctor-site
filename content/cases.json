@@ -2,6 +2,44 @@
   "_readme": "시공사례 목록입니다. 한 건을 추가하려면 아래 형식으로 한 덩어리를 복사해 넣고 `python3 build.py`를 실행하세요. image가 없으면 마루 색상 견본 카드로 나옵니다.",
   "items": [
     {
+      "slug": "saesaengmyeong-church-chapel",
+      "title": "서울 강동 새생명교회 소예배실",
+      "facility": "종교",
+      "region": "서울 강동",
+      "region_group": "서울",
+      "color": "내추럴오크",
+      "scale": "소예배실 30평 (추가시공)",
+      "date": "2026-12",
+      "featured": true,
+      "summary": "강동구 새생명교회 소예배실 30평 바닥을 내추럴오크로 시공했습니다. 대예배실에 이어 소예배실을 추가로 시공한 자리로, 열화상으로 확인한 발열이 탁자와 의자 아래까지 고르게 올라왔습니다.",
+      "image": "assets/img/cases/saesaengmyeong-church-chapel/thumb.webp",
+      "image_alt": "내추럴오크로 마감한 새생명교회 소예배실 바닥과 탁자·의자",
+      "photos": [
+        {
+          "src": "assets/img/cases/saesaengmyeong-church-chapel/01.webp",
+          "alt": "내추럴오크로 마감한 소예배실 바닥과 탁자·의자",
+          "caption": "시공 후"
+        },
+        {
+          "src": "assets/img/cases/saesaengmyeong-church-chapel/02.webp",
+          "alt": "열화상 카메라로 확인한 소예배실 바닥 발열",
+          "caption": "열화상 검측"
+        },
+        {
+          "src": "assets/img/cases/saesaengmyeong-church-chapel/03.webp",
+          "alt": "열화상으로 확인한 탁자·의자 아래 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "서울 강동 새생명교회 소예배실 30평. 창이 넓고 탁자와 의자를 두고 예배와 모임을 하는 공간입니다.",
+        "문제": "겨울 예배와 모임 시간이면 바닥 냉기가 발밑으로 올라와, 앉아 있는 시간이 길수록 발이 시렸습니다.",
+        "방법": "같은 교회 대예배실에 이어 소예배실 바닥 30평을 구들 전기온돌강화마루 내추럴오크로 시공했습니다.",
+        "결과": "전원을 넣고 열화상 카메라로 바닥 발열을 확인했습니다. 탁자와 의자가 놓인 자리까지 열선이 고르게 올라온 것을 확인하고 마무리했습니다."
+      },
+      "video": null
+    },
+    {
       "slug": "cheonan-gwangdeoksa",
       "title": "천안 광덕사 은적당",
       "facility": "종교",
