@@ -51,6 +51,21 @@ canonical·OG·sitemap·robots·llms가 한꺼번에 바뀝니다.
 `bash tools/fetch_shorts.sh` → `python3 tools/prepare_images.py` 순서로 썸네일을 만듭니다.
 썸네일 위쪽의 채널·회사 표기 띠는 스크립트가 잘라냅니다(회사명·다른 전화번호가 사이트에 노출되지 않게).
 
+## 유튜브 쇼츠 자동 반영 (2026-12-17)
+
+`@goodle119` 채널의 새 쇼츠가 매일 아침 홈에 저절로 걸립니다.
+유튜브 공식 RSS만 쓰므로 API 키가 없습니다.
+
+- `tools/update_shorts.py` — RSS를 읽어 `content/shorts.json`과 `assets/img/shorts/{id}.webp`를 갱신합니다.
+  바뀐 내용만 보려면 `python3 tools/update_shorts.py --check`.
+- 매일 06:20(KST) 피클 예약 작업 `🔄 마루닥터 쇼츠 자동 반영`이 이 스크립트를 돌린 뒤 `python3 build.py`로
+  사이트를 다시 만들고, 바뀐 것이 있을 때만 커밋·푸시합니다(푸시하면 Cloudflare Pages가 배포).
+- 설정은 `content/shorts_curated.json` 한 파일입니다. `pinned`(늘 맨 앞), `exclude`(사이트에 걸지 않을 영상),
+  `overrides`(카드에 보일 짧은 제목·현장·면적), `limit`(개수), `require_shorts_tag`(제목에 쇼츠 표시가 있는 영상만).
+- 이미 있는 썸네일은 건드리지 않습니다. 다시 자르려면 그 파일을 지우고 실행하세요.
+- GitHub Actions로 돌리려면 `.github/workflows/shorts-sync.yml`이 필요합니다. 지금 깃허브 연결에는
+  `workflows` 권한이 없어 앱으로 그 파일을 올릴 수 없고, 깃허브 화면에서 직접 추가하면 바로 동작합니다.
+
 ## 배포 (Cloudflare Pages, 0원)
 
 1. 이 폴더를 GitHub 저장소(예: `marudoctor-site`)에 올립니다.

@@ -83,74 +83,70 @@
     },
     {
       "slug": "asan-rehab-hospital",
-      "title": "아산 재활병원",
+      "title": "아산 재활병원 입원실·치료실",
       "facility": "병원",
       "region": "아산",
       "region_group": "충남",
       "color": "오크스트립",
-      "scale": "상담·대기·진료실 14실",
-      "date": "",
+      "scale": "입원실·치료실·휴게 공간",
+      "date": "2026-12",
       "featured": true,
-      "summary": "상담·대기·진료실 14실을 5차에 나눠 시공했습니다. 난방이 필요한 진료실은 구들, 복도·접수처는 일반 강화마루로 맞췄습니다.",
+      "summary": "입원실·물리치료실·환자 휴게 공간을 구들로 시공했습니다. 본드 없는 클릭 결합과 이중 과열 차단, 소리 없는 조절기로 환자가 지내는 공간의 난방을 맞췄습니다.",
       "image": "assets/img/cases/asan-rehab-hospital/thumb.webp",
-      "image_alt": "오크스트립으로 마감한 상담실",
+      "image_alt": "오크스트립으로 마감한 아산 재활병원 복도",
       "photos": [
         {
+          "src": "assets/img/cases/asan-rehab-hospital/11.webp",
+          "alt": "오크스트립으로 마감한 아산 재활병원 복도",
+          "caption": "복도·휴게 공간"
+        },
+        {
+          "src": "assets/img/cases/asan-rehab-hospital/12.webp",
+          "alt": "구들로 시공한 아산 재활병원 치료실 바닥",
+          "caption": "치료실"
+        },
+        {
+          "src": "assets/img/cases/asan-rehab-hospital/13.webp",
+          "alt": "소파와 수납장을 둔 아산 재활병원 대기·휴게 공간",
+          "caption": "대기·휴게"
+        },
+        {
+          "src": "assets/img/cases/asan-rehab-hospital/14.webp",
+          "alt": "아산 재활병원 휴게 공간 바닥",
+          "caption": "휴게 공간"
+        },
+        {
           "src": "assets/img/cases/asan-rehab-hospital/01.webp",
-          "alt": "오크스트립으로 마감한 상담실",
-          "caption": "시공 후"
-        },
-        {
-          "src": "assets/img/cases/asan-rehab-hospital/02.webp",
-          "alt": "진료실 바닥 시공 모습",
-          "caption": "시공 후"
-        },
-        {
-          "src": "assets/img/cases/asan-rehab-hospital/03.webp",
-          "alt": "벽 몰딩 마감 작업",
-          "caption": "시공 중"
-        },
-        {
-          "src": "assets/img/cases/asan-rehab-hospital/04.webp",
-          "alt": "열화상으로 확인한 진료실 바닥 발열",
-          "caption": "열화상 검측"
-        },
-        {
-          "src": "assets/img/cases/asan-rehab-hospital/05.webp",
-          "alt": "보양재를 깐 병원 실내 바닥",
-          "caption": "시공 중"
+          "alt": "오크스트립으로 마감한 아산 재활병원 상담·대기 공간",
+          "caption": "상담·대기"
         },
         {
           "src": "assets/img/cases/asan-rehab-hospital/06.webp",
-          "alt": "소파를 둔 상담·대기 공간",
-          "caption": "시공 후"
+          "alt": "긴 소파를 둔 아산 재활병원 대기 공간",
+          "caption": "대기 공간"
         },
         {
-          "src": "assets/img/cases/asan-rehab-hospital/07.webp",
-          "alt": "현관 매트에 적힌 병원 안내",
-          "caption": "현관 안내"
-        },
-        {
-          "src": "assets/img/cases/asan-rehab-hospital/08.webp",
-          "alt": "복도 바닥",
-          "caption": "시공 후"
-        },
-        {
-          "src": "assets/img/cases/asan-rehab-hospital/09.webp",
-          "alt": "대기 공간 바닥 보양 상태",
+          "src": "assets/img/cases/asan-rehab-hospital/03.webp",
+          "alt": "아산 재활병원 마루 시공 중",
           "caption": "시공 중"
         },
         {
-          "src": "assets/img/cases/asan-rehab-hospital/10.webp",
-          "alt": "열화상으로 확인한 복도 쪽 바닥 발열",
-          "caption": "열화상 검측"
+          "src": "assets/img/cases/asan-rehab-hospital/15.webp",
+          "alt": "열화상 카메라로 확인한 아산 재활병원 바닥 발열",
+          "caption": "열화상"
+        },
+        {
+          "src": "assets/img/cases/asan-rehab-hospital/16.webp",
+          "alt": "열화상 카메라로 확인한 치료실 바닥 발열",
+          "caption": "열화상"
         }
       ],
       "detail": {
-        "현장 조건": "병원 상담실·대기실·진료실 14실을 5차로 나눠 진행했습니다.",
-        "방법": "난방이 필요한 방은 구들 전기온돌강화마루, 복도·접수처는 일반 강화마루로 시공해 공간 사이 이질감을 줄였습니다."
+        "현장 조건": "충남 아산 재활병원. 상담·대기·진료실에 이어 입원실·물리치료실·환자 휴게 공간까지 5차에 나눠 진행했습니다. 환자가 하루 종일 지내는 공간이라 공사 중 분진과 소음을 줄이는 것이 먼저였습니다.",
+        "방법": "마루판마다 과승방지 센서가 들어간 구들을 기존 바닥 위에 건식으로 덧시공했습니다. 조절기에는 과열을 한 번 더 끊는 장치를 뒀고, 본드를 쓰지 않고 끼워 맞추는 클릭 결합이라 시공 중 냄새가 적습니다. 바닥 이물질은 집진 장비로 빨아들였습니다.",
+        "결과": "전 라인 절연저항과 누전을 재고, 열화상 카메라로 바닥 전체가 고르게 데워지는 것을 확인했습니다. 병실 정숙을 위해 릴레이 소리가 없는 무소음 조절기를 달았습니다."
       },
-      "video": null
+      "video": "4yXGkKUu8bk"
     },
     {
       "slug": "karts-dormitory",

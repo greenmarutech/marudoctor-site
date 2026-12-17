@@ -36,7 +36,24 @@ BASE = SITE["urls"]["base"].rstrip("/")
 PHONE = SITE["phone"]
 BRAND = SITE["brand"]
 URLS = SITE["urls"]
-UPDATED = "2026-12-10"
+# 사이트 내용 기준일. 쇼츠·사례에 더 뒤 날짜가 있으면 그쪽을 쓴다(쇼츠 자동 반영이 lastmod에 묻히지 않게).
+CONTENT_UPDATED = "2026-12-17"
+
+
+def _content_date():
+    dates = [CONTENT_UPDATED]
+    for v in SHORTS["items"]:
+        d = str(v.get("published") or "")[:10]
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            dates.append(d)
+    for c in CASES:
+        d = str(c.get("date") or "")
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            dates.append(d)
+    return max(dates)
+
+
+UPDATED = _content_date()
 
 
 def _asset_version():
@@ -271,13 +288,26 @@ def iso_kst_datetime(value):
     return dt.isoformat(timespec="seconds")
 
 
+def short_label(v):
+    """카드 둘째 줄에 쓸 '현장 · 면적'. 자동 반영분은 비어 있을 수 있다."""
+    return " · ".join(
+        x for x in (str(v.get("site") or "").strip(), str(v.get("area") or "").strip()) if x
+    )
+
+
+def short_site(v):
+    return str(v.get("site") or "").strip()
+
+
 def video_nodes():
     out = []
     for v in SHORTS["items"]:
+        site = short_site(v)
         node = {
             "@type": "VideoObject",
-            "name": f"[{v['site']}] {v['title']}",
-            "description": f"{v['site']} {v['area']} 구들 전기온돌강화마루 시공 현장 쇼츠.",
+            "name": f"[{site}] {v['title']}" if site else v["title"],
+            "description": (f"{short_label(v)} 구들 전기온돌강화마루 시공 현장 쇼츠." if site
+                            else f"{v['title']} · 친절한마루닥터 유튜브 쇼츠."),
             "thumbnailUrl": f"{BASE}/{v['thumb']}",
             "uploadDate": iso_kst_datetime(v.get("published")),
             "contentUrl": f"https://www.youtube.com/shorts/{v['id']}",
@@ -372,12 +402,15 @@ def shorts_section(root):
     s = SITE["shorts"]
     cards = ""
     for v in SHORTS["items"][:6]:
+        label = short_label(v)
+        site = short_site(v)
+        alt = f"{site} {v['title']} 쇼츠" if site else f"{v['title']} 유튜브 쇼츠"
+        sub = f"\n      <p>{esc(label)}</p>" if label else ""
         cards += f"""
     <li><a class="short" href="https://www.youtube.com/shorts/{a_esc(v['id'])}" target="_blank" rel="noopener">
-      <div class="short-thumb"><img src="{root}{v['thumb']}" alt="{a_esc(v['site'] + ' ' + v['title'] + ' 시공 쇼츠')}" width="720" height="1280" loading="lazy" decoding="async">
+      <div class="short-thumb"><img src="{root}{v['thumb']}" alt="{a_esc(alt)}" width="720" height="1280" loading="lazy" decoding="async">
         <span class="play" aria-hidden="true"></span></div>
-      <h3>{esc(v['title'])}</h3>
-      <p>{esc(v['site'])} · {esc(v['area'])}</p>
+      <h3>{esc(v['title'])}</h3>{sub}
     </a></li>"""
     return f"""
 <section class="sec shorts-sec" id="shorts" aria-labelledby="shorts-title">
