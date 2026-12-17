@@ -38,6 +38,8 @@ BRAND = SITE["brand"]
 URLS = SITE["urls"]
 # 사이트 내용 기준일. 쇼츠·사례에 더 뒤 날짜가 있으면 그쪽을 쓴다(쇼츠 자동 반영이 lastmod에 묻히지 않게).
 CONTENT_UPDATED = "2026-12-17"
+# IndexNow 인증 키 (파일명 {키}.txt 내용도 같은 값). 공개 검증용 값이라 비밀값 아님.
+INDEXNOW_KEY = "afeb475636e124a4d5e5ca10dc8dbd35"
 
 
 def _content_date():
@@ -1064,6 +1066,7 @@ Allow: /
 
 # AI 검색·LLM 크롤러도 막지 않습니다 (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
 Sitemap: {BASE}/sitemap.xml
+Sitemap: {BASE}/sitemap.txt
 """
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
 
@@ -1088,6 +1091,13 @@ Sitemap: {BASE}/sitemap.xml
 </urlset>
 """
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+    # IndexNow·간단 제출용 일반 텍스트 사이트맵 (한 줄에 URL 하나)
+    sitemap_txt = "\n".join(f"{BASE}{p}" for p, _ in urls) + "\n"
+    (ROOT / "sitemap.txt").write_text(sitemap_txt, encoding="utf-8")
+
+    # IndexNow 키 파일 (네이버·Bing 등 즉시 색인 전송용)
+    (ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
 
     llms = f"""# {BRAND['name']}
 
@@ -1120,7 +1130,7 @@ Sitemap: {BASE}/sitemap.xml
 - 작성: {BRAND['name']} · 최종 확인: {UPDATED} · 근거: KTR 인증서, 시공 실적
 """
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
-    print("robots.txt / sitemap.xml / llms.txt")
+    print("robots.txt / sitemap.xml / sitemap.txt / llms.txt / IndexNow key")
 
 
 def main():
