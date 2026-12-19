@@ -37,7 +37,7 @@ PHONE = SITE["phone"]
 BRAND = SITE["brand"]
 URLS = SITE["urls"]
 # 사이트 내용 기준일. 쇼츠·사례에 더 뒤 날짜가 있으면 그쪽을 쓴다(쇼츠 자동 반영이 lastmod에 묻히지 않게).
-CONTENT_UPDATED = "2026-12-17"
+CONTENT_UPDATED = "2026-12-19"
 # IndexNow 인증 키 (파일명 {키}.txt 내용도 같은 값). 공개 검증용 값이라 비밀값 아님.
 INDEXNOW_KEY = "afeb475636e124a4d5e5ca10dc8dbd35"
 

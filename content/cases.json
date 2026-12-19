@@ -2,6 +2,59 @@
   "_readme": "시공사례 목록입니다. 한 건을 추가하려면 아래 형식으로 한 덩어리를 복사해 넣고 `python3 build.py`를 실행하세요. image가 없으면 마루 색상 견본 카드로 나옵니다.",
   "items": [
     {
+      "slug": "cheorwon-house",
+      "title": "철원 신축 개인주택",
+      "facility": "주택",
+      "region": "강원 철원",
+      "region_group": "강원",
+      "color": "내추럴오크",
+      "scale": "14평 · 4실",
+      "date": "2026-12",
+      "featured": true,
+      "summary": "강원도 철원군 김화의 신축 개인주택 14평(4실)을 내추럴오크로 하루 만에 시공했습니다. 시멘트 몰탈·온수배관 없이 단열재·난방·마루를 일체로 깔고, 안방·거실·작은방을 5개 구역으로 나눠 OTPS 스마트조절기를 설치했습니다.",
+      "image": "assets/img/cases/cheorwon-house/thumb.webp",
+      "image_alt": "내추럴오크로 마감한 철원 신축 개인주택 거실 바닥",
+      "photos": [
+        {
+          "src": "assets/img/cases/cheorwon-house/01.webp",
+          "alt": "시공 전 아이소핑크 단열재가 깔린 철원 신축 개인주택 거실",
+          "caption": "시공 전"
+        },
+        {
+          "src": "assets/img/cases/cheorwon-house/02.webp",
+          "alt": "은박 단열재 위에 온도센서 배선을 고정한 모습",
+          "caption": "단열·배선"
+        },
+        {
+          "src": "assets/img/cases/cheorwon-house/03.webp",
+          "alt": "내추럴오크로 마감한 철원 신축 개인주택 거실",
+          "caption": "시공 후 (거실)"
+        },
+        {
+          "src": "assets/img/cases/cheorwon-house/04.webp",
+          "alt": "내추럴오크로 마감한 철원 신축 개인주택 방",
+          "caption": "시공 후 (방)"
+        },
+        {
+          "src": "assets/img/cases/cheorwon-house/05.webp",
+          "alt": "벽면에 설치한 OTPS 스마트조절기",
+          "caption": "OTPS 스마트조절기"
+        },
+        {
+          "src": "assets/img/cases/cheorwon-house/06.webp",
+          "alt": "열화상 카메라로 확인한 거실 바닥 발열",
+          "caption": "열화상 검측"
+        }
+      ],
+      "detail": {
+        "현장 조건": "강원도 철원군 김화의 신축 개인주택(단독주택) 14평, 4실. 시공 전 바닥에는 아이소핑크 단열재가 깔려 있었습니다.",
+        "선택 이유": "시멘트 몰탈·온수배관 공정 없이 공정이 간편하고, 보일러 본체를 주기적으로 교체할 필요가 없는 일체형이라 유지보수가 쉽다는 점을 선택 이유로 꼽았습니다.",
+        "시공 내용": "아이소핑크 단열재 위에 구들 전용 은박 단열재를 깔고 온도센서 배선을 고정한 뒤, 집진기로 비산먼지를 줄이며 내추럴오크 판재를 접착제 없는 클릭 방식으로 조립했습니다. 안방 1개, 거실 2개, 작은방 각 1개로 총 5개 구역을 나눠 벽면에 OTPS 스마트조절기를 설치했습니다.",
+        "결과": "시멘트 몰탈·온수배관 공정 없이 14평·4실 시공을 하루에 마쳤습니다. 절연저항 측정과 열화상 카메라 점검으로 배선 상태와 바닥 발열을 확인했습니다."
+      },
+      "video": null
+    },
+    {
       "slug": "saesaengmyeong-church-chapel",
       "title": "서울 강동 새생명교회 소예배실",
       "facility": "종교",
