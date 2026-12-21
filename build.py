@@ -2,6 +2,7 @@
 """친절한마루닥터 정적 사이트 빌드.
 
 content/*.json  →  index.html · cases/index.html · faq/index.html
+                   brochure/index.html · 404.html
                    robots.txt · sitemap.xml · llms.txt
 
 사용법
@@ -610,7 +611,7 @@ def shell(seo, path, root, active, content, graph, og_extra=""):
 <title>{esc(seo['title'].replace('{count}', str(len(CASES))))}</title>
 <meta name="description" content="{a_esc(seo['description'])}">
 <link rel="canonical" href="{a_esc(url)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow">
 <meta name="author" content="{a_esc(BRAND['name'])}">
 <meta name="google-site-verification" content="CzJ-h3TreGogkzNd8BMIDyMhNL8vP8ofUNkeZkiQ3kM">
 <meta name="naver-site-verification" content="52759dac56e6b9a601c6660693502fa71ec0e990" />
@@ -949,7 +950,7 @@ def build_brochure():
 <title>{esc(title)}</title>
 <meta name="description" content="{a_esc(desc)}">
 <link rel="canonical" href="{a_esc(url)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow">
 <meta name="author" content="{a_esc(BRAND['name'])}">
 <meta name="naver-site-verification" content="52759dac56e6b9a601c6660693502fa71ec0e990" />
 <meta name="theme-color" content="#2a2927">
@@ -1059,6 +1060,79 @@ def build_brochure():
     print("brochure/index.html", len(html_out), "bytes")
 
 
+# ── 404 (없는 주소) ─────────────────────────────────────────────────────
+def build_404():
+    """Cloudflare Pages가 없는 주소에 내주는 404 페이지.
+
+    어느 경로에서 열려도 화면이 같도록 CSS·JS·링크는 모두 `/` 기준 절대 경로를 쓴다.
+    검색 결과에는 올리지 않되(noindex) 페이지 안 링크는 따라가도록(follow) 둔다.
+    """
+    content = f"""
+<section class="wrap nf" aria-labelledby="nf-title">
+  <p class="nf-code" aria-hidden="true">404</p>
+  <h1 id="nf-title">페이지를 찾을 수 없습니다</h1>
+  <p class="nf-lead">주소가 바뀌었거나 삭제된 페이지입니다. 아래 메뉴에서 원하시는 내용을 찾아보시거나, 전화로 바로 문의해 주세요.</p>
+  <nav class="nf-links" aria-label="주요 페이지">
+    <a class="nf-link" href="/"><b>홈</b><span>구들 전기온돌강화마루 소개</span></a>
+    <a class="nf-link" href="/cases/"><b>시공사례</b><span>현장 사진과 시공 정보</span></a>
+    <a class="nf-link" href="/faq/"><b>자주 묻는 질문</b><span>전기요금·화재·시공·A/S 20문항</span></a>
+    <a class="nf-link" href="/brochure/"><b>카탈로그</b><span>학교전용 전자브로셔 8쪽</span></a>
+  </nav>
+  <div class="nf-cta">
+    {call_button()}
+  </div>
+</section>"""
+    html_out = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>페이지를 찾을 수 없습니다 | {esc(BRAND['name'])}</title>
+<meta name="description" content="찾으시는 페이지가 없습니다. {esc(BRAND['name'])} 홈·시공사례·자주 묻는 질문·카탈로그로 안내해 드립니다.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#194B38">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="128x128">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
+<style>
+.nf {{ padding-block: 72px 88px; text-align: center; }}
+.nf-code {{ font-size: clamp(64px, 12vw, 112px); font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--green-soft); -webkit-text-stroke: 1.5px var(--green); }}
+.nf h1 {{ margin-top: 18px; font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -.035em; }}
+.nf-lead {{ margin: 14px auto 0; max-width: 620px; color: var(--sub); line-height: 1.8; }}
+.nf-links {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 880px; margin: 34px auto 0; }}
+.nf-link {{ display: block; padding: 18px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow-sm); transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease); }}
+.nf-link b {{ display: block; color: var(--green); font-size: 16.5px; font-weight: 800; }}
+.nf-link span {{ display: block; margin-top: 4px; color: var(--sub); font-size: 13px; line-height: 1.5; }}
+.nf-link:hover {{ border-color: var(--green); transform: translateY(-2px); box-shadow: var(--shadow); }}
+.nf-cta {{ margin-top: 34px; }}
+.nf-cta .call-btn {{ margin-inline: auto; }}
+@media (max-width: 720px) {{
+  .nf {{ padding-block: 48px 120px; }}
+  .nf-links {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }}
+  .nf-cta .call-btn {{ min-width: 0; width: 100%; padding: 14px 16px 14px 20px; column-gap: 14px; }}
+  .nf-cta .call-btn .cb-num {{ font-size: 26px; }}
+}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+{header(None, "/")}
+<main id="main">
+{content}
+</main>
+{footer("/")}
+{mobile_bar()}
+<script src="/assets/js/app.js?v={ASSET_V}" defer></script>
+</body>
+</html>
+"""
+    (ROOT / "404.html").write_text(html_out, encoding="utf-8")
+    print("404.html", len(html_out), "bytes")
+
+
 # ── 검색·AI 크롤러용 파일 ────────────────────────────────────────────────
 def build_static():
     robots = f"""User-agent: *
@@ -1138,6 +1212,7 @@ def main():
     build_cases()
     build_faq()
     build_brochure()
+    build_404()
     build_static()
 
 
