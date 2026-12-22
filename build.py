@@ -129,6 +129,14 @@ GLASS_ICON = (
     'stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
 )
 
+TRUST_ICONS = {
+    "shield": '<path d="M12 3.6l7 2.6v5.3c0 4.3-2.8 7.5-7 8.9-4.2-1.4-7-4.6-7-8.9V6.2l7-2.6z"/><path d="M8.6 12.1l2.3 2.3 4.5-4.6"/>',
+    "signal": '<circle cx="12" cy="15.4" r="1.5"/><path d="M8.5 12a5 5 0 0 1 7 0M5.8 9.2a8.8 8.8 0 0 1 12.4 0"/>',
+    "layers": '<path d="M12 4.2l8 4.2-8 4.2-8-4.2 8-4.2z"/><path d="M4 12l8 4.2 8-4.2M4 15.6l8 4.2 8-4.2"/>',
+    "grid": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>',
+    "doc": '<path d="M6.5 3.8h7l4 4v12.4h-11z"/><path d="M13.5 3.8v4h4M9.3 12.4h5.4M9.3 15.8h3.6"/>',
+}
+
 PLACE_ICONS = {
     "shop": '<path d="M4 9h16M4.8 9v10.5h14.4V9M9.4 19.5v-4.6h5.2v4.6M7.6 9V6.4h8.8V9"/>',
     "office": '<path d="M4.5 20V7.5h6.5V20M11 20V3.5h8.5V20M7 11h1.2M7 15h1.2M14.5 7.5h1.2M14.5 11.5h1.2M14.5 15.5h1.2"/>',
@@ -179,6 +187,7 @@ def footer(root):
     <div class="ftr-brand">
       <b>{esc(BRAND['name'])}</b>
       <p>{esc(SITE['footer']['line'])}</p>
+      <p class="ftr-mfg">{esc(SITE['footer']['mfg'])}</p>
     </div>
     <ul class="ftr-links">
       <li><a href="tel:{TEL}">{esc(TEL_DISPLAY)}</a></li>
@@ -481,6 +490,39 @@ def features_section():
 </section>"""
 
 
+def trust_section():
+    """구들 공식 인증·보증 배지 띠 — 제조사 표기·인증서 번호·하자보증·원판 보증."""
+    t = SITE["trust"]
+
+    def badge(b):
+        icon = TRUST_ICONS.get(b.get("icon", ""), TRUST_ICONS["shield"])
+        sub = ""
+        if b.get("code"):
+            sub = f'<span class="cb-code">{esc(b["code"])}</span>'
+        elif b.get("note"):
+            sub = f'<span class="cb-note">{esc(b["note"])}</span>'
+        return (
+            '<li class="cert-badge">'
+            '<span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{icon}</svg></span>'
+            f'<span class="cb-body"><strong class="cb-title">{esc(b["label"])}</strong>{sub}</span>'
+            '</li>'
+        )
+
+    badges = "".join(badge(b) for b in t["badges"])
+    return f"""
+<section class="wrap certs" id="certs" aria-labelledby="certs-title">
+  <div class="certs-box">
+    <div class="certs-head">
+      <p class="certs-mfg">{esc(t['mfg'])}</p>
+      <h2 id="certs-title">{esc(t['title'])}</h2>
+    </div>
+    <ul class="cert-badges">{badges}</ul>
+    <p class="certs-sub">{esc(t['sub'])}</p>
+  </div>
+</section>"""
+
+
 def shorts_section(root):
     s = SITE["shorts"]
     cards = ""
@@ -730,6 +772,7 @@ def build_home():
 {hero_section('./')}
 {reason_section()}
 {features_section()}
+{trust_section()}
 {compare_home_section()}
 {shorts_section('./')}
 {recent_cases('./')}
@@ -1267,13 +1310,14 @@ Sitemap: {BASE}/sitemap.txt
 - 시공 지역: 대한민국 전국 (경기도 화성·수원 인접)
 - 제품: 구들 전기온돌강화마루 4종 (mds11 스위트오크, mdo12 오크스트립, mdg13 그레이쏘컷, mdn14 내추럴오크)
 - 바닥 높이: 마루 10 mm + 단열 2 mm = 12 mm
+- 제조: (주)자연마루테크
 - 안전: 마루별 ST22 센서(60 ℃ 개별 차단) + OTPS 조절기(60 ℃ 전체 차단) 2중 구조
-- 보증: 제조사 기준 2년, 시공계약서 100% 작성·보관, 1.5억 원 하자보증
-- 인증: KTR 전기안전인증, RRA 전자파 적합성, ST22 KTL/UL, 강화마루 친환경건축자재(HB)
+- 보증: 제조사 기준 2년, 시공계약서 100% 작성·보관, 하자보증 1.5억 원(건설공제조합 정식 등록)
+- 인증: KTR 안전인증(JH07972-20001A) · RRA 적합등록(R-R-gmT-ONDOLTECH-01) · ST22 KTL/UL · 원판 HB 최우수(~2028) · 환경표지 제6791호(~2027) · KS F 3126(E₀) 정품 강화마루 사용
 - 전기료 참고(5평·28 ℃·하루 8시간): 가정용 누진 89,500원 / 상가 일반용 저압 47,300원 / 산업용 저압 42,400원 (2026년 12월 게시 단가)
 
 ## 페이지
-- [홈]({BASE}/): 히어로(전화·문자·카톡), 상담 안내(상담 시간·시공 지역·견적 안내), 구들 3특징, 전기필름·전기판넬 비교표, 쇼츠, 최근 시공사례, 적용 공간, FAQ 5문항, 5평 전기료 표
+- [홈]({BASE}/): 히어로(전화·문자·카톡), 상담 안내(상담 시간·시공 지역·견적 안내), 구들 3특징, 인증·보증 배지, 전기필름·전기판넬 비교표, 쇼츠, 최근 시공사례, 적용 공간, FAQ 5문항, 5평 전기료 표
 - [시공사례]({BASE}/cases/): {len(CASES)}건. 시설·지역·색상 필터
 - [자주 묻는 질문]({BASE}/faq/): 20문항 + 제품 제원·인증·시공 13단계·비교표
 - [학교전용 카탈로그]({BASE}/brochure/): 구들 학교전용 전자브로셔 8쪽 (넘겨 보기·확대·공유·PDF 내려받기)
