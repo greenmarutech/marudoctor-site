@@ -38,7 +38,7 @@ PHONE = SITE["phone"]
 BRAND = SITE["brand"]
 URLS = SITE["urls"]
 # 사이트 내용 기준일. 쇼츠·사례에 더 뒤 날짜가 있으면 그쪽을 쓴다(쇼츠 자동 반영이 lastmod에 묻히지 않게).
-CONTENT_UPDATED = "2026-12-19"
+CONTENT_UPDATED = "2026-12-22"
 # IndexNow 인증 키 (파일명 {키}.txt 내용도 같은 값). 공개 검증용 값이라 비밀값 아님.
 INDEXNOW_KEY = "afeb475636e124a4d5e5ca10dc8dbd35"
 
@@ -70,9 +70,13 @@ def _asset_version():
 
 ASSET_V = _asset_version()
 
-# 가격·문의는 전화 하나. 문자·폼·회사 정보 링크는 만들지 않는다.
+# 가격·상담은 전화·문자·카카오톡. 회사 정보(상호·홈페이지) 링크는 만들지 않는다.
 TEL = PHONE["tel"]
 TEL_DISPLAY = PHONE["display"]
+KAKAO = SITE.get("kakao") or {}
+KAKAO_CHAT = KAKAO.get("chat") or "https://pf.kakao.com/_xlxiiUxb/chat"
+SMS_BODY = SITE["hero"].get("sms_body") or ""
+SMS_HREF = f"sms:{TEL}?&body={quote(SMS_BODY, safe='')}"
 
 COLOR_SWATCH = {
     "스위트오크": ("#B07A4E", "#8A5B36"),
@@ -104,6 +108,20 @@ BOOK_ICON = (
     'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
     '<path d="M12 6.6C10.4 5.4 8.4 4.8 5.6 4.8H4.2v13.4h1.4c2.8 0 4.8.6 6.4 1.8 1.6-1.2 3.6-1.8 6.4-1.8h1.4V4.8h-1.4c-2.8 0-4.8.6-6.4 1.8z"/>'
     '<path d="M12 6.6v13.4"/></svg>'
+)
+
+SMS_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v8A1.5 1.5 0 0 1 19.5 16H10l-4.5 3.5V16h-1A1.5 1.5 0 0 1 3 14.5v-8A1.5 1.5 0 0 1 4.5 5z"/>'
+    '<path d="M7.5 9.2h9M7.5 12.2h6"/></svg>'
+)
+
+KAKAO_ICON = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="1.9" stroke-linejoin="round">'
+    '<path d="M12 4.2c-4.9 0-8.8 3-8.8 6.8 0 2.3 1.5 4.3 3.8 5.6-.2.7-.6 2.4-.6 2.8 0 .5.4.6.8.4.3-.2 2.5-1.7 3.5-2.4.4 0 .9.1 1.3.1 4.9 0 8.8-3 8.8-6.8s-3.9-6.5-8.8-6.5z"/>'
+    '</svg>'
 )
 
 GLASS_ICON = (
@@ -164,6 +182,8 @@ def footer(root):
     </div>
     <ul class="ftr-links">
       <li><a href="tel:{TEL}">{esc(TEL_DISPLAY)}</a></li>
+      <li><a href="{a_esc(SMS_HREF)}">문자로 견적 문의</a></li>
+      <li><a href="{a_esc(KAKAO_CHAT)}" target="_blank" rel="noopener">카카오톡 상담</a></li>
       <li><a href="{a_esc(URLS['youtube'])}" target="_blank" rel="noopener">유튜브 {esc(URLS['youtube_handle'])}</a></li>
       <li><a href="{a_esc(URLS['blog'])}" target="_blank" rel="noopener">블로그 {esc(URLS['blog_handle'])}</a></li>
     </ul>
@@ -176,10 +196,14 @@ def footer(root):
 def mobile_bar():
     return f"""
 <div class="mbar" id="mbar">
-  <a href="tel:{TEL}" aria-label="{a_esc(TEL_DISPLAY)}로 전화 걸기">
-    <span class="m-txt"><span class="m-label">{esc(PHONE['cta'])}</span><span class="m-num">{esc(TEL_DISPLAY)}</span></span>
-    {PHONE_ICON}
-  </a>
+  <div class="mbar-in">
+    <a class="m-call" href="tel:{TEL}" aria-label="{a_esc(TEL_DISPLAY)}로 전화 걸기">
+      <span class="m-txt"><span class="m-label">{esc(PHONE['cta'])}</span><span class="m-num">{esc(TEL_DISPLAY)}</span></span>
+      {PHONE_ICON}
+    </a>
+    <a class="m-short m-sms" href="{a_esc(SMS_HREF)}" aria-label="문자로 견적 문의">{SMS_ICON}<span>문자</span></a>
+    <a class="m-short m-kakao" href="{a_esc(KAKAO_CHAT)}" target="_blank" rel="noopener" aria-label="카카오톡 상담">{KAKAO_ICON}<span>카톡</span></a>
+  </div>
 </div>"""
 
 
@@ -191,13 +215,9 @@ def call_button(extra_class=""):
     </a>"""
 
 
-def brochure_button(root):
+def catalog_link(root):
     return f"""
-    <a class="hero-brochure" href="{root}brochure/">
-      <span class="hb-icon" aria-hidden="true">{BOOK_ICON}</span>
-      <span class="hb-label">{esc(SITE['hero']['brochure_cta'])}</span>
-      <span class="hb-arrow" aria-hidden="true">→</span>
-    </a>"""
+      <a class="hero-cat" href="{root}brochure/">{BOOK_ICON}<span>{esc(SITE['hero']['brochure_cta'])}</span><span aria-hidden="true">→</span></a>"""
 
 
 def jsonld(graph):
@@ -369,13 +389,21 @@ def hero_section(root):
         cls = "lh-accent" if i == len(h["title"]) - 1 else "lh-strong"
         parts.append(f'<span class="{cls}">{esc(t)}</span>')
     lines = " ".join(parts)
+    sms_label = h.get("sms_label") or "사진으로 문자 견적"
+    kakao_label = h.get("kakao_label") or "카카오톡 상담"
     return f"""
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero-txt">
     <p class="eyebrow">{esc(h['eyebrow'])}</p>
     <h1 id="hero-title">{lines}</h1>
-    {call_button()}
-    {brochure_button(root)}
+    <div class="hero-cta">
+      {call_button()}
+      <div class="hero-cta-row">
+        <a class="sms-btn" href="{a_esc(SMS_HREF)}">{SMS_ICON}<span>{esc(sms_label)}</span></a>
+        <a class="kakao-btn" href="{a_esc(KAKAO_CHAT)}" target="_blank" rel="noopener">{KAKAO_ICON}<span>{esc(kakao_label)}</span></a>
+      </div>
+      <p class="hero-cta-note">{catalog_link(root)}</p>
+    </div>
   </div>
   <figure class="hero-media" data-hero-slider data-interval="{interval}">
     <a class="hero-link" href="{root}{first['href']}" aria-label="{a_esc(first['label'])}">
@@ -386,6 +414,58 @@ def hero_section(root):
   </figure>
 </section>
 <script type="application/json" id="hero-slides">{payload}</script>"""
+
+
+def reason_section():
+    """"전화·문자로 상담하시는 이유" 고정 안내 박스 — 상담 시간·시공 지역·견적 안내 3줄."""
+    r = SITE["reason"]
+    steps = "".join(f'<li><b>{i}</b>{esc(v)}</li>' for i, v in enumerate(r["items"], 1))
+    return f"""
+<section class="wrap reason" aria-labelledby="reason-title">
+  <div class="reason-box">
+    <div class="reason-head">
+      <h2 id="reason-title">{esc(r['title'])}</h2>
+      <p>{esc(r['lead'])}</p>
+    </div>
+    <div class="reason-facts">
+      <div class="reason-fact"><span class="rk">{esc(r['hours_label'])}</span><strong>{esc(r['hours'])}</strong></div>
+      <div class="reason-fact"><span class="rk">{esc(r['area_label'])}</span><strong>{esc(r['area'])}</strong></div>
+    </div>
+    <div class="reason-quote">
+      <span class="rk">{esc(r['quote_label'])}</span>
+      <p>{esc(r['quote'])}</p>
+      <ol class="reason-steps">{steps}</ol>
+    </div>
+  </div>
+</section>"""
+
+
+def compare_home_section():
+    """홈 4열 비교표 — 전기필름 / 전기판넬 / 구들 전기온돌강화마루."""
+    c = SITE["compare_home"]
+    last = len(c["columns"]) - 1
+    head = "".join(
+        f'<th scope="col"{" class=\"is-ours\"" if i == last else ""}>{esc(x)}</th>'
+        for i, x in enumerate(c["columns"])
+    )
+    body = ""
+    for r in c["rows"]:
+        cells = f'<th scope="row">{esc(r[0])}</th>'
+        for i, v in enumerate(r[1:], 1):
+            cls = ' class="is-ours"' if i == last else ""
+            cells += f'<td{cls} data-label="{a_esc(c["columns"][i])}">{esc(v)}</td>'
+        body += f"<tr>{cells}</tr>"
+    return f"""
+<section class="sec wrap cmp" id="compare" aria-labelledby="cmp-title">
+  <div class="sec-head">
+    <h2 id="cmp-title">{esc(c['title'])}</h2>
+    <p class="sec-sub">{esc(c['sub'])}</p>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>
+  </div>
+  <p class="table-note">{esc(c['note'])}</p>
+</section>"""
 
 
 def features_section():
@@ -598,7 +678,7 @@ def shell(seo, path, root, active, content, graph, og_extra=""):
 <meta property="og:image" content="{BASE}/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{a_esc(BRAND['name'] + ' — 바닥난방공사, 한 번에 제대로')}">
+<meta property="og:image:alt" content="{a_esc(BRAND['name'] + ' — 전기온돌강화마루, 전국 무료 견적·시공 상담')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{a_esc(seo['og_title'])}">
 <meta name="twitter:description" content="{a_esc(seo['description'])}">
@@ -648,7 +728,9 @@ def build_home():
     ROOTDIR = './'
     content = f"""
 {hero_section('./')}
+{reason_section()}
 {features_section()}
+{compare_home_section()}
 {shorts_section('./')}
 {recent_cases('./')}
 {places_section('./')}
@@ -1179,7 +1261,9 @@ Sitemap: {BASE}/sitemap.txt
 
 ## 핵심 정보
 - 제품 정의: 전기판넬·전기필름의 단점(바닥 꺼짐·국부 과열·별도 마감재 필요 등)을 개선한 일체형 건식 난방재
-- 연락: {TEL_DISPLAY} (전화만 받습니다. 통화 가능 {PHONE['hours']})
+- 연락: {TEL_DISPLAY} (전화·문자·카카오톡 상담 · 상담 시간 {PHONE['hours']})
+- 문자 견적: 위 번호로 방 개수·방별 가로·세로 사이즈·층수·엘리베이터 사용 가능 유무·주소·현장 사진(출입구 & 전체구조) 6가지 항목과 사진 보내기
+- 카카오톡 상담: {KAKAO_CHAT}
 - 시공 지역: 대한민국 전국 (경기도 화성·수원 인접)
 - 제품: 구들 전기온돌강화마루 4종 (mds11 스위트오크, mdo12 오크스트립, mdg13 그레이쏘컷, mdn14 내추럴오크)
 - 바닥 높이: 마루 10 mm + 단열 2 mm = 12 mm
@@ -1189,7 +1273,7 @@ Sitemap: {BASE}/sitemap.txt
 - 전기료 참고(5평·28 ℃·하루 8시간): 가정용 누진 89,500원 / 상가 일반용 저압 47,300원 / 산업용 저압 42,400원 (2026년 12월 게시 단가)
 
 ## 페이지
-- [홈]({BASE}/): 히어로, 구들 3특징, 쇼츠, 최근 시공사례, 적용 공간, FAQ 5문항, 5평 전기료 표
+- [홈]({BASE}/): 히어로(전화·문자·카톡), 상담 안내(상담 시간·시공 지역·견적 안내), 구들 3특징, 전기필름·전기판넬 비교표, 쇼츠, 최근 시공사례, 적용 공간, FAQ 5문항, 5평 전기료 표
 - [시공사례]({BASE}/cases/): {len(CASES)}건. 시설·지역·색상 필터
 - [자주 묻는 질문]({BASE}/faq/): 20문항 + 제품 제원·인증·시공 13단계·비교표
 - [학교전용 카탈로그]({BASE}/brochure/): 구들 학교전용 전자브로셔 8쪽 (넘겨 보기·확대·공유·PDF 내려받기)
