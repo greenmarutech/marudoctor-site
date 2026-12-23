@@ -39,6 +39,8 @@ body.br-body {
   font-size: 15px;
   line-height: 1.6;
   letter-spacing: -.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;

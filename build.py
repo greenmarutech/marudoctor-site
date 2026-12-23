@@ -225,8 +225,17 @@ def call_button(extra_class=""):
 
 
 def catalog_link(root):
+    """히어로 전자카탈로그 강조 카드 버튼(전폭)."""
+    h = SITE["hero"]
+    sub = h.get("brochure_sub") or "제품·사양·시공사례 한눈에 보기"
     return f"""
-      <a class="hero-cat" href="{root}brochure/">{BOOK_ICON}<span>{esc(SITE['hero']['brochure_cta'])}</span><span aria-hidden="true">→</span></a>"""
+      <a class="hero-brochure" href="{root}brochure/" aria-label="{a_esc(h['brochure_cta'])} — {a_esc(sub)}">
+        <span class="hb-icon" aria-hidden="true">{BOOK_ICON}</span>
+        <span class="hb-txt">
+          <span class="hb-title">{esc(h['brochure_cta'])}</span>
+          <span class="hb-sub">{esc(sub)} <span class="hb-arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a>"""
 
 
 def jsonld(graph):
@@ -411,7 +420,7 @@ def hero_section(root):
         <a class="sms-btn" href="{a_esc(SMS_HREF)}">{SMS_ICON}<span>{esc(sms_label)}</span></a>
         <a class="kakao-btn" href="{a_esc(KAKAO_CHAT)}" target="_blank" rel="noopener">{KAKAO_ICON}<span>{esc(kakao_label)}</span></a>
       </div>
-      <p class="hero-cta-note">{catalog_link(root)}</p>
+      <div class="hero-cta-note">{catalog_link(root)}</div>
     </div>
   </div>
   <figure class="hero-media" data-hero-slider data-interval="{interval}">
@@ -449,31 +458,61 @@ def reason_section():
 </section>"""
 
 
+WARN_ICON = (
+    '<svg class="warn-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 4.2L21 19.8H3z"/><path d="M12 10v4.4M12 17.2v.1"/></svg>'
+)
+
+
 def compare_home_section():
-    """홈 4열 비교표 — 전기필름 / 전기판넬 / 구들 전기온돌강화마루."""
-    c = SITE["compare_home"]
-    last = len(c["columns"]) - 1
-    head = "".join(
-        f'<th scope="col"{" class=\"is-ours\"" if i == last else ""}>{esc(x)}</th>'
-        for i, x in enumerate(c["columns"])
-    )
+    """홈 3열 비교표(구분 · 구들 · 필름·판넬) + 3.3㎡당 전력 소비량 미니 막대.
+
+    모바일 360px에서 가로 스크롤 없이 1~2줄로 읽히게 압축한 10줄 표다.
+    구들 열은 굵은 테두리와 연한 배경으로 강조한다.
+    """
+    c = SITE["compare_mobile"]
     body = ""
     for r in c["rows"]:
-        cells = f'<th scope="row">{esc(r[0])}</th>'
-        for i, v in enumerate(r[1:], 1):
-            cls = ' class="is-ours"' if i == last else ""
-            cells += f'<td{cls} data-label="{a_esc(c["columns"][i])}">{esc(v)}</td>'
-        body += f"<tr>{cells}</tr>"
+        ours = esc(r["ours"])
+        if r.get("strong") and r["strong"] in r["ours"]:
+            s = esc(r["strong"])
+            ours = ours.replace(s, f'<strong class="cmp-strong">{s}</strong>', 1)
+        if r.get("tag"):
+            ours += f' <em class="tag">{esc(r["tag"])}</em>'
+        other = esc(r["other"])
+        if r.get("warn"):
+            other = f'{WARN_ICON}<span>{other}</span>'
+        body += (f'<tr><th scope="row">{esc(r["k"])}</th>'
+                 f'<td class="is-ours">{ours}</td>'
+                 f'<td class="is-other">{other}</td></tr>')
+    pmax = max(p["w"] for p in c["power"])
+    bars = ""
+    for p in c["power"]:
+        pct = round(p["w"] / pmax * 100, 1)
+        cls = " is-ours" if p.get("ours") else ""
+        bars += (f'<li class="pwr-row{cls}"><span class="pwr-name">{esc(p["name"])}</span>'
+                 f'<span class="pwr-track"><i style="width:{pct}%"></i></span>'
+                 f'<span class="pwr-val">{p["w"]}W</span></li>')
+    cols = c["columns"]
     return f"""
 <section class="sec wrap cmp" id="compare" aria-labelledby="cmp-title">
   <div class="sec-head">
     <h2 id="cmp-title">{esc(c['title'])}</h2>
     <p class="sec-sub">{esc(c['sub'])}</p>
   </div>
-  <div class="table-wrap">
-    <table class="cmp"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>
+  <div class="cmp3-wrap">
+    <table class="cmp3">
+      <colgroup><col class="c-key"><col class="c-ours"><col class="c-other"></colgroup>
+      <thead><tr><th scope="col">{esc(cols[0])}</th><th scope="col" class="is-ours">{esc(cols[1])}</th><th scope="col">{esc(cols[2])}</th></tr></thead>
+      <tbody>{body}</tbody>
+    </table>
   </div>
-  <p class="table-note">{esc(c['note'])}</p>
+  <div class="pwr">
+    <p class="pwr-head">{esc(c['power_title'])}<span>{esc(c['power_side'])}</span></p>
+    <ul class="pwr-rows">{bars}</ul>
+    <p class="pwr-note">{esc(c['power_note'])}</p>
+  </div>
 </section>"""
 
 

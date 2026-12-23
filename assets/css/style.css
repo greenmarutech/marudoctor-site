@@ -52,7 +52,7 @@ body {
   line-height: 1.65;
   letter-spacing: -.01em;
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -298,35 +298,67 @@ table { border-collapse: collapse; width: 100%; }
 }
 .call-btn .cb-icon svg { width: 24px; height: 24px; }
 
+/* 히어로 전자카탈로그 강조 카드 버튼 — 눈에 확 띄는 전폭 카드 */
 .hero-brochure {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 430px;
+  gap: 12px;
+  width: 100%;
   max-width: 100%;
-  margin-top: 14px;
-  padding: 13px 22px;
-  border: 1.5px solid rgba(25, 75, 56, .26);
+  padding: 13px 14px;
+  border: 2px solid var(--green);
   border-radius: 14px;
-  background: var(--card);
-  color: var(--green);
-  font-size: 15.5px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  white-space: nowrap;
+  background: linear-gradient(120deg, #FFFFFF 0%, #F2F9F4 55%, #DFF0E6 100%);
+  color: var(--green-dark);
+  box-shadow: 0 8px 20px rgba(25, 75, 56, .12);
   transition: border-color .2s var(--ease), background .2s var(--ease),
               transform .2s var(--ease), box-shadow .2s var(--ease);
 }
 .hero-brochure:hover {
-  border-color: var(--green);
+  border-color: var(--green-dark);
   background: var(--green-soft);
   transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(25, 75, 56, .10);
+  box-shadow: 0 12px 24px rgba(25, 75, 56, .16);
 }
-.hero-brochure .hb-icon { display: grid; place-items: center; width: 21px; height: 21px; flex: none; }
-.hero-brochure .hb-icon svg { width: 21px; height: 21px; }
-.hero-brochure .hb-arrow { transition: transform .2s var(--ease); }
+.hero-brochure .hb-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+}
+.hero-brochure .hb-icon svg { width: 26px; height: 26px; }
+.hero-brochure .hb-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.hero-brochure .hb-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+  color: var(--green-dark);
+}
+.hero-brochure .hb-sub {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.4;
+  color: #3D5B4E;
+}
+.hero-brochure .hb-arrow {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--green);
+  transition: transform .2s var(--ease);
+}
 .hero-brochure:hover .hb-arrow { transform: translateX(3px); }
 
 /* 히어로 3종 상담 CTA — 전화 · 문자 · 카카오톡 + 전자 카탈로그 텍스트 링크 */
@@ -352,20 +384,8 @@ table { border-collapse: collapse; width: 100%; }
 .sms-btn:hover { background: var(--green-soft); transform: translateY(-1px); }
 .kakao-btn { background: #FEE500; border: 1.5px solid #E6CF00; color: #191600; }
 .kakao-btn:hover { background: #F5DC00; transform: translateY(-1px); }
-.hero-cta-note { margin-top: 14px; }
-.hero-cat {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--green);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.hero-cat svg { width: 18px; height: 18px; }
-.hero-cat:hover { color: var(--green-dark); }
+.hero-cta-note { margin-top: 12px; }
+.hero-cta-note .hero-brochure { margin-top: 0; }
 
 /* ── 전화·문자로 상담하시는 이유 (고정 안내 박스) ────────────────────── */
 .reason { padding-bottom: 8px; }
@@ -564,7 +584,7 @@ table { border-collapse: collapse; width: 100%; }
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.5;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .cb-note { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--sub); }
 .certs-sub {
@@ -576,67 +596,164 @@ table { border-collapse: collapse; width: 100%; }
   color: var(--sub);
 }
 
-/* ── 4열 비교표 — 전기필름 · 전기판넬 · 구들 ──────────────────────────── */
+/* ── 모바일 진짜 비교표(3열) — 구분 · 구들(강조) · 필름·판넬 ──────────── */
 .cmp { background: var(--bg); }
-table.cmp { min-width: 780px; font-size: 14px; }
-table.cmp th, table.cmp td {
-  padding: 13px 14px;
+.cmp3-wrap {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+table.cmp3 {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+table.cmp3 col.c-key { width: 23%; }
+table.cmp3 col.c-ours { width: 45%; }
+table.cmp3 col.c-other { width: 32%; }
+table.cmp3 th, table.cmp3 td {
+  padding: 5px 6px;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   border-bottom: 1px solid var(--line-soft);
-  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
-table.cmp thead th {
-  background: #F8F6F1;
-  font-size: 13.5px;
-  font-weight: 800;
+table.cmp3 thead th {
+  padding: 7px 5px;
+  background: #F3EFE7;
   color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+table.cmp3 thead th.is-ours {
+  background: var(--green);
+  color: #fff;
+  font-size: 12.5px;
+  border: 2px solid var(--green);
+  border-bottom-color: var(--green-dark);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+table.cmp3 tbody th {
+  background: #FBF9F5;
+  color: var(--green-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+table.cmp3 td.is-ours {
+  background: var(--green-soft);
+  color: var(--ink);
+  font-weight: 600;
+  border-left: 2px solid var(--green);
+  border-right: 2px solid var(--green);
+}
+table.cmp3 tbody tr:last-child th,
+table.cmp3 tbody tr:last-child td { border-bottom: 0; }
+table.cmp3 tbody tr:last-child td.is-ours {
+  border-bottom: 2px solid var(--green);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+table.cmp3 .tag {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--green);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  vertical-align: 1px;
   white-space: nowrap;
 }
-table.cmp thead th.is-ours { background: var(--green); color: #fff; }
-table.cmp tbody th {
-  width: 108px;
-  background: #FBF9F5;
+table.cmp3 .cmp-strong { font-weight: 800; color: var(--green-dark); }
+table.cmp3 td.is-other {
+  color: var(--ink2);
+  font-size: 11px;
+  font-weight: 500;
+}
+table.cmp3 .warn-ico {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 2px;
+  vertical-align: -2px;
+  color: #C97A12;
+}
+
+/* 3.3㎡당 전력 소비량 미니 비교 막대 */
+.pwr {
+  margin-top: 10px;
+  padding: 11px 12px 9px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.pwr-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
   font-size: 13.5px;
   font-weight: 800;
-  color: var(--green);
-  white-space: nowrap;
+  letter-spacing: -.02em;
+  color: var(--ink);
 }
-table.cmp td.is-ours { background: var(--green-soft); color: var(--ink); }
-table.cmp tr:last-child th, table.cmp tr:last-child td { border-bottom: 0; }
+.pwr-head span { font-size: 11px; font-weight: 700; color: var(--green); }
+.pwr-rows { display: grid; gap: 4px; }
+.pwr-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--ink2);
+}
+.pwr-name { font-weight: 700; white-space: nowrap; }
+.pwr-track { height: 9px; border-radius: 5px; background: #ECE7DE; overflow: hidden; }
+.pwr-track i { display: block; height: 100%; border-radius: 5px; background: #B9C8BF; }
+.pwr-val {
+  text-align: right;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pwr-row.is-ours .pwr-name,
+.pwr-row.is-ours .pwr-val { color: var(--green-dark); font-weight: 800; }
+.pwr-row.is-ours .pwr-track i { background: var(--green); }
+.pwr-note { margin-top: 5px; font-size: 10.5px; line-height: 1.5; color: var(--sub); }
 
-/* 좁은 화면에서는 비교표를 항목별 카드로 펼쳐 구들 칸까지 바로 보이게 한다 */
-@media (max-width: 840px) {
-  .cmp .table-wrap { border: 0; background: none; overflow: visible; border-radius: 0; }
-  table.cmp, table.cmp tbody, table.cmp tr, table.cmp th, table.cmp td { display: block; }
-  table.cmp { min-width: 0; font-size: 14px; }
-  table.cmp thead { display: none; }
-  table.cmp tr {
-    margin-bottom: 12px;
-    padding: 16px 18px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--card);
-  }
-  table.cmp tbody th {
-    width: auto;
-    padding: 0 0 10px;
-    background: none;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--green);
-  }
-  table.cmp td { padding: 9px 0 0; border: 0; border-top: 1px solid var(--line-soft); }
-  table.cmp td::before {
-    content: attr(data-label);
-    display: block;
-    margin-bottom: 2px;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--sub);
-  }
-  table.cmp td.is-ours { background: none; }
-  table.cmp td.is-ours::before { color: var(--green); }
+/* 넓은 화면에서는 비교표를 한결 크게 */
+@media (min-width: 561px) {
+  table.cmp3 { font-size: 14px; line-height: 1.55; }
+  table.cmp3 th, table.cmp3 td { padding: 10px 12px; }
+  table.cmp3 thead th { padding: 11px 10px; font-size: 14px; }
+  table.cmp3 thead th.is-ours { font-size: 15px; }
+  table.cmp3 tbody th { font-size: 13px; }
+  table.cmp3 td.is-other { font-size: 13px; }
+  table.cmp3 .tag { font-size: 11px; padding: 1px 6px; }
+  table.cmp3 .warn-ico { width: 14px; height: 14px; }
+  .pwr { padding: 16px 18px 14px; }
+  .pwr-head { font-size: 16px; }
+  .pwr-head span { font-size: 12.5px; }
+  .pwr-row { grid-template-columns: 84px minmax(0, 1fr) 54px; font-size: 13.5px; }
+  .pwr-track { height: 11px; }
+  .pwr-note { font-size: 12px; }
 }
 
 /* ── 쇼츠 ─────────────────────────────────────────────────────────────── */
@@ -1152,12 +1269,12 @@ table.data td.num { font-variant-numeric: tabular-nums; }
   color: #fff;
   box-shadow: 0 6px 18px rgba(25, 75, 56, .22);
 }
-.mbar .m-txt { display: flex; flex-direction: column; flex: 1; }
+.mbar .m-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .mbar .m-label { font-size: 12px; font-weight: 600; color: var(--mint); line-height: 1.3; }
 .mbar .m-num {
-  font-size: clamp(1.05rem, 5vw, 1.4rem);
+  font-size: clamp(1rem, 4.4vw, 1.35rem);
   font-weight: 800;
-  letter-spacing: .01em;
+  letter-spacing: 0;
   line-height: 1.25;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -1334,12 +1451,18 @@ dialog.case-dialog::backdrop { background: rgba(16, 26, 21, .55); backdrop-filte
   .call-btn .cb-num { font-size: clamp(1.35rem, 5.8vw, 1.7rem); }
   .call-btn .cb-icon { width: 38px; height: 38px; }
   .call-btn .cb-icon svg { width: 21px; height: 21px; }
-  .hero-brochure { font-size: 14.5px; gap: 8px; padding: 12px 16px; }
+  .hero-brochure { gap: 10px; padding: 12px; }
+  .hero-brochure .hb-icon { width: 42px; height: 42px; border-radius: 10px; }
+  .hero-brochure .hb-icon svg { width: 24px; height: 24px; }
+  .hero-brochure .hb-title { font-size: 18px; }
+  .hero-brochure .hb-sub { font-size: 12.5px; }
   .sms-btn, .kakao-btn { font-size: 14px; gap: 6px; padding: 10px 8px; min-height: 48px; }
   .sms-btn svg, .kakao-btn svg { width: 18px; height: 18px; }
   .reason-facts { grid-template-columns: 1fr; }
   .reason-head h2 { font-size: 19px; }
   .reason-fact strong { font-size: 18px; }
+  .cmp .sec-head { row-gap: 2px; margin-bottom: 10px; }
+  .cmp .sec-head h2 { font-size: 22px; }
   .certs-head h2 { font-size: 19px; }
   .cert-badges { grid-template-columns: 1fr; gap: 8px; }
   .cert-badge { align-items: center; padding: 11px 14px; }
@@ -1357,14 +1480,25 @@ dialog.case-dialog::backdrop { background: rgba(16, 26, 21, .55); backdrop-filte
   .acc-panel { padding: 0 16px 18px; }
   .contact-box h2 { font-size: 19px; }
   .phone-big { font-size: clamp(1.35rem, 5.8vw, 1.6rem); }
-  .mbar .m-call { min-height: 56px; padding: 0 14px; gap: 8px; }
-  .mbar .m-short { width: 56px; }
+  .mbar .m-call { min-height: 56px; padding: 0 14px 0 14px; gap: 8px; }
+  .mbar .m-short { width: 52px; }
+  .mbar .m-num { font-size: clamp(1rem, 4.6vw, 1.3rem); }
+  .mbar .m-short svg { width: 18px; height: 18px; }
   .dlg-gallery { grid-template-columns: 1fr; }
   .filters { gap: 10px; padding: 14px; }
   .filter-field { flex: 1 1 46%; }
   .select-wrap { flex: 1; }
   select { width: 100%; min-width: 0; }
   .page-head { padding-top: 36px; }
+}
+
+@media (max-width: 400px) {
+  .mbar { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .mbar-in { gap: 6px; }
+  .mbar .m-call { padding: 0 16px 0 14px; gap: 6px; }
+  .mbar .m-short { width: 50px; }
+  .mbar .m-num { font-size: clamp(1rem, 4.4vw, 1.2rem); }
+  .mbar .m-call > svg { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
