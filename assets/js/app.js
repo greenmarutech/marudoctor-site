@@ -28,6 +28,21 @@
     });
   }
 
+  /* ── 시즌 인사 배너 닫기 (SEASON_BANNER_2026: 2027-01 초 제거 예정) ── */
+  var season = $(".season-banner");
+  if (season) {
+    try {
+      if (window.localStorage.getItem("md_season_2026_closed") === "1") season.classList.add("is-closed");
+    } catch (e) {}
+    var sbClose = $(".sb-close", season);
+    if (sbClose) {
+      sbClose.addEventListener("click", function () {
+        season.classList.add("is-closed");
+        try { window.localStorage.setItem("md_season_2026_closed", "1"); } catch (e) {}
+      });
+    }
+  }
+
   /* ── 하단 고정 전화 바 (화면 30% 이상 스크롤하면 표시) ───────── */
   var mbar = $("#mbar");
   if (mbar) {
