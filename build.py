@@ -445,7 +445,7 @@ def season_banner(root):
 <!-- SEASON_BANNER_2026: 2027-01 초 제거 예정 -->
 <section class="wrap season-banner" id="season-banner" aria-label="겨울 시즌 인사">
   <figure class="sb-card">
-    <img src="{root}assets/img/season_xmas_2026.webp" alt="Merry Christmas &amp; Happy New Year 2027. 따뜻한 성탄절, 감사한 한 해였습니다. 2027년 새해에도 건강과 번창을 기원합니다. 구들 전기온돌강화마루." width="1280" height="720" loading="lazy" decoding="async">
+    <img src="{root}assets/img/season_xmas_2026.webp" alt="Merry Christmas &amp; Happy New Year 2027. 따뜻한 성탄절, 감사한 한 해였습니다. 2027년 새해에도 건강과 번창을 기원합니다. 구들 전기온돌강화마루." width="1200" height="675" loading="lazy" decoding="async">
     <button type="button" class="sb-close" aria-label="시즌 인사 배너 닫기">×</button>
   </figure>
 </section>
