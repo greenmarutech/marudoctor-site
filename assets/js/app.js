@@ -28,18 +28,27 @@
     });
   }
 
-  /* ── 시즌 인사 배너 닫기 (SEASON_BANNER_2026: 2027-01 초 제거 예정) ── */
-  var season = $(".season-banner");
+  /* ── 2027 새해 인사 배너 (SEASON_BANNER_2027: 2027-01-11 이후 제거 예정) ──
+     KST 2027-01-01 00:00 ~ 2027-01-10 23:59 에만 보여 주고, 닫으면 기억한다. */
+  var season = $("#season-banner-2027");
   if (season) {
-    try {
-      if (window.localStorage.getItem("md_season_2026_closed") === "1") season.classList.add("is-closed");
-    } catch (e) {}
-    var sbClose = $(".sb-close", season);
-    if (sbClose) {
-      sbClose.addEventListener("click", function () {
-        season.classList.add("is-closed");
-        try { window.localStorage.setItem("md_season_2026_closed", "1"); } catch (e) {}
-      });
+    var SEASON_START = Date.UTC(2026, 11, 31, 15, 0, 0, 0);       /* 2027-01-01 00:00 KST */
+    var SEASON_END = Date.UTC(2027, 0, 10, 14, 59, 59, 999);      /* 2027-01-10 23:59:59 KST */
+    var seasonNow = Date.now();
+    var seasonIn = seasonNow >= SEASON_START && seasonNow <= SEASON_END;
+    var seasonClosed = false;
+    try { seasonClosed = window.localStorage.getItem("md_season_2027_closed") === "1"; } catch (e) {}
+    if (seasonIn && !seasonClosed) {
+      season.hidden = false;
+      var sbClose = $(".sb-close", season);
+      if (sbClose) {
+        sbClose.addEventListener("click", function () {
+          season.hidden = true;
+          try { window.localStorage.setItem("md_season_2027_closed", "1"); } catch (e) {}
+        });
+      }
+    } else {
+      season.hidden = true;
     }
   }
 

@@ -387,48 +387,98 @@ table { border-collapse: collapse; width: 100%; }
 .hero-cta-note { margin-top: 12px; }
 .hero-cta-note .hero-brochure { margin-top: 0; }
 
-/* ── 겨울 시즌 인사 배너 (SEASON_BANNER_2026: 2027-01 초 제거 예정) ────── */
+/* ── 2027 새해 인사 배너 (SEASON_BANNER_2027: 2027-01-11 이후 제거 예정) ──
+   안 2 · 따뜻한 캐릭터·겨울 일러스트형 — 이미지 1344×756 WebP, 글자는 CSS 오버레이 */
 .season-banner { padding-block: 0 36px; }
 .sb-card {
   position: relative;
   margin: 0;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #12293D;
+  background: #0C2118;
   box-shadow: var(--shadow);
   overflow: hidden;
+  container-type: inline-size;
 }
-.sb-card img {
+.sb27-b { aspect-ratio: 16 / 9; }
+.sb27-b img.sb27-bg {
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
+  height: 100%;
+  aspect-ratio: auto;
   object-fit: cover;
-  border-radius: 12px;
+  object-position: 50% 58%;
+}
+.sb27-b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(12, 33, 24, .80) 0%, rgba(12, 33, 24, .52) 18%, rgba(12, 33, 24, .10) 34%, rgba(12, 33, 24, 0) 44%,
+    rgba(12, 33, 24, 0) 56%, rgba(12, 33, 24, .52) 74%, rgba(12, 33, 24, .90) 100%);
+}
+.sb27-btop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  padding: 4.2cqw 6.6cqw 0;
+}
+.sb27-eyebrow { margin: 0; font-size: 2.9cqw; font-weight: 700; letter-spacing: .26em; line-height: 1; }
+.sb27-title { margin: 0; font-weight: 800; letter-spacing: -.02em; line-height: 1.18; word-break: keep-all; }
+.sb27-b .sb27-eyebrow { color: #F0D299; margin-bottom: 1.6cqw; }
+.sb27-b .sb27-title { font-size: 7.2cqw; color: #FFFFFF; text-shadow: 0 1px 8px rgba(8, 24, 16, .55); }
+.sb27-bbot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 0 6.6cqw 3.2cqw;
+  text-align: left;
+}
+.sb27-b .sb27-sub {
+  margin: 0;
+  font-size: 3.2cqw;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #FFFFFF;
+  text-shadow: 0 1px 6px rgba(8, 24, 16, .55);
+}
+.sb27-b .sb27-sign {
+  margin: 0.9cqw 0 0;
+  font-size: 2.5cqw;
+  font-weight: 500;
+  color: rgba(240, 210, 153, .95);
+  text-shadow: 0 1px 4px rgba(8, 24, 16, .55);
 }
 .sb-close {
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 2;
   width: 34px;
   height: 34px;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, .55);
   border-radius: 50%;
-  background: rgba(12, 24, 36, .58);
+  background: rgba(0, 0, 0, .52);
   color: #fff;
   font-size: 21px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .28);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
-  transition: background .2s var(--ease);
+  transition: background .2s var(--ease), border-color .2s var(--ease);
 }
-.sb-close:hover { background: rgba(12, 24, 36, .82); }
+.sb-close:hover { background: rgba(0, 0, 0, .72); border-color: rgba(255, 255, 255, .85); }
 .sb-close:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
-.season-banner.is-closed { display: none; }
 
 /* ── 전화·문자로 상담하시는 이유 (고정 안내 박스) ────────────────────── */
 .reason { padding-bottom: 8px; }

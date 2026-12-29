@@ -435,21 +435,31 @@ def hero_section(root):
 
 
 def season_banner(root):
-    """상단 겨울 시즌 인사 배너 (2026 성탄·새해).
+    """2027 새해 인사 배너 (안 2 · 캐릭터 일러스트형).
 
-    홈 히어로 바로 아래에 건다. 2027년 1월 초 시즌이 끝나면 이 함수와
-    build_home()의 호출, style.css의 .season-banner 블록,
-    assets/img/season_xmas_2026.webp 파일을 함께 지우면 된다.
+    홈 히어로 바로 아래에 건다. 처음에는 hidden이라 JS가 켜기 전에는 보이지 않고,
+    app.js가 KST 2027-01-01 00:00 ~ 2027-01-10 23:59에만 보여 준다(닫으면 기억).
+    2027-01-11 이후 시즌이 끝나면 이 함수와 build_home()의 호출,
+    style.css의 .season-banner·.sb27-b 블록, app.js의 season 블록,
+    assets/img/season_newyear_2027.webp 파일을 함께 지우면 된다.
     """
     return f"""
-<!-- SEASON_BANNER_2026: 2027-01 초 제거 예정 -->
-<section class="wrap season-banner" id="season-banner" aria-label="겨울 시즌 인사">
-  <figure class="sb-card">
-    <img src="{root}assets/img/season_xmas_2026.webp" alt="Merry Christmas &amp; Happy New Year 2027. 따뜻한 성탄절, 감사한 한 해였습니다. 2027년 새해에도 건강과 번창을 기원합니다. 구들 전기온돌강화마루." width="1200" height="675" loading="lazy" decoding="async">
-    <button type="button" class="sb-close" aria-label="시즌 인사 배너 닫기">×</button>
+<!-- SEASON_BANNER_2027: KST 2027-01-01 00:00 ~ 2027-01-10 23:59 자동 표시·숨김 (2027-01-11 이후 제거 예정) -->
+<section class="wrap season-banner" id="season-banner-2027" aria-label="2027 새해 인사" hidden>
+  <figure class="sb-card sb27-b">
+    <img class="sb27-bg" src="{root}assets/img/season_newyear_2027.webp" alt="눈 덮인 한옥 마당, 해돋이 아래 다섯 구들 캐릭터가 새해 인사를 전하는 그림" width="1344" height="756" loading="lazy" decoding="async">
+    <div class="sb27-btop">
+      <p class="sb27-eyebrow">2027 NEW YEAR · 새해 인사</p>
+      <p class="sb27-title">새해 복 많이 받으세요</p>
+    </div>
+    <div class="sb27-bbot">
+      <p class="sb27-sub">2027년에도 따뜻한 한 해 되시길 바랍니다</p>
+      <p class="sb27-sign">구들 전기온돌강화마루 · (주)자연마루테크 · 친절한마루닥터</p>
+    </div>
+    <button type="button" class="sb-close" aria-label="새해 인사 배너 닫기">×</button>
   </figure>
 </section>
-<!-- /SEASON_BANNER_2026 -->"""
+<!-- /SEASON_BANNER_2027 -->"""
 
 
 def reason_section():
