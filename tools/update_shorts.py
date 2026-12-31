@@ -12,6 +12,8 @@ API 키 없이 유튜브 공식 RSS 피드만 씁니다.
   · overrides— 카드에 보일 짧은 제목·현장·면적. 없으면 유튜브 제목 앞부분을 쓰고 현장·면적은 비웁니다.
   · limit    — 홈에 걸 개수.
   · require_shorts_tag — true 면 제목에 쇼츠 표시(#쇼츠·#Shorts)가 있는 영상만 고릅니다.
+  · include_keywords — 제목에 이 중 하나라도 들어 있는 영상만 고릅니다(비면 모두 통과).
+                          overrides 에 직접 넣은 영상은 키워드가 없어도 거릅니다.
 
 썸네일은 assets/img/shorts/{id}.webp 로 9:16(720×1280)으로 만듭니다. 이미 있는 파일은
 건드리지 않습니다(직접 잘라 둔 컷을 지키기 위해). 다시 만들려면 그 파일을 지우고 실행하세요.
@@ -98,6 +100,15 @@ def has_shorts_tag(title):
     return ("쇼츠" in low) or ("shorts" in low)
 
 
+def has_include_keyword(title, keywords):
+    """제목에 keywords 중 하나라도 들어 있으면 True. keywords 가 비면 모두 통과."""
+    kws = [str(k).strip().lower() for k in (keywords or []) if str(k).strip()]
+    if not kws:
+        return True
+    low = (title or "").lower()
+    return any(k in low for k in kws)
+
+
 def download_thumb(vid):
     for name in ("maxresdefault", "hq720", "sddefault", "hqdefault"):
         url = f"https://i.ytimg.com/vi/{vid}/{name}.jpg"
@@ -144,6 +155,7 @@ def main():
     exclude = {str(x) for x in cfg.get("exclude") or []}
     overrides = cfg.get("overrides") or {}
     require_tag = bool(cfg.get("require_shorts_tag", True))
+    include_keywords = [str(k) for k in cfg.get("include_keywords") or []]
 
     feed = parse_feed(fetch(cfg["feed_url"]))
     if not feed:
@@ -155,7 +167,7 @@ def main():
         existing = {i["id"]: i for i in old.get("items") or []}
 
     by_id = {e["id"]: e for e in feed}
-    chosen, skipped_tag = [], []
+    chosen, skipped_tag, skipped_kw = [], [], []
 
     def make_item(entry, old=None):
         ov = overrides.get(entry["id"]) or {}
@@ -189,6 +201,9 @@ def main():
             continue
         if require_tag and not has_shorts_tag(entry["title"]) and entry["id"] not in overrides:
             skipped_tag.append(entry["id"])
+            continue
+        if entry["id"] not in overrides and not has_include_keyword(entry["title"], include_keywords):
+            skipped_kw.append(entry["id"])
             continue
         chosen.append(make_item(entry, existing.get(entry["id"])))
 
@@ -230,6 +245,8 @@ def main():
         print("바뀔 내용 있음" if changed else "바뀐 내용 없음")
         for item in chosen:
             print(f"  {item['published']}  {item['id']}  {item['title']}")
+        if skipped_kw:
+            print(f"· 관련 키워드가 없어 건너뜀: {', '.join(skipped_kw)}")
         return
 
     if changed:
@@ -246,6 +263,9 @@ def main():
 
     if skipped_tag:
         print(f"· 쇼츠 표시가 없어 건너뜀: {', '.join(skipped_tag)}")
+
+    if skipped_kw:
+        print(f"· 관련 키워드가 없어 건너뜀: {', '.join(skipped_kw)}")
 
 
 if __name__ == "__main__":
